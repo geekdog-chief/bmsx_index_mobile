@@ -305,7 +305,7 @@ def collect_llm_sample(snapshot, n_dir=8, n_emo=8, n_mkt=4, n_calm=4):
     """抽羊驼评分样本进 data.js，供手机端人工抽检模型质量（2026-11-25）。
 
     确定性选取（同输入必得同输出）：强方向8 + 强情绪8 + 营销文4 + 平静帖4，
-    类别间不重复。只取近30自然日内发布、带 fear/greed 的条目——全 corpus 抽样
+    类别间不重复。类别内当次推送最新一天的帖子优先（2026-12-01）。只取近30自然日内发布、带 fear/greed 的条目——全 corpus 抽样
     会被历史极端帖占据，失去"质检当天打分"的意义。
     注意：样本含公开帖子标题，随 data.js 公开。
     """
@@ -332,9 +332,14 @@ def collect_llm_sample(snapshot, n_dir=8, n_emo=8, n_mkt=4, n_calm=4):
                               str(p0.get("publishTime") or "")[:10]))
     used, picked = set(), []
 
-    def take(seq, k):
+    def take(seq, k, metric):
+        # 2026-12-01 用户定：当次推送最新一天的帖子优先展示，不足再往前补；
+        # 同一天内部按类别指标排。确定性（稳定排序）不变。
+        if not seq:
+            return
+        newest = max(day for *_x, day in seq)
         got = 0
-        for e, t, pl, day in seq:
+        for e, t, pl, day in sorted(seq, key=lambda x: (x[3] != newest, metric(x))):
             if got >= k:
                 break
             if id(e) in used:
@@ -348,11 +353,11 @@ def collect_llm_sample(snapshot, n_dir=8, n_emo=8, n_mkt=4, n_calm=4):
                            "marketing": int(bool(e.get("ai_marketing"))),
                            "reason": str(e.get("reason", ""))})
 
-    take(sorted(cands, key=lambda x: -abs(int(x[0]["direction"]))), n_dir)
-    take(sorted(cands, key=lambda x: -(int(x[0]["fear"]) + int(x[0]["greed"]))), n_emo)
-    take([c for c in cands if c[0].get("ai_marketing")], n_mkt)
-    take(sorted((c for c in cands if not c[0].get("ai_marketing")),
-                key=lambda x: int(x[0]["fear"]) + int(x[0]["greed"])), n_calm)
+    take(cands, n_dir, lambda x: -abs(int(x[0]["direction"])))
+    take(cands, n_emo, lambda x: -(int(x[0]["fear"]) + int(x[0]["greed"])))
+    take([c for c in cands if c[0].get("ai_marketing")], n_mkt, lambda x: 0)
+    take([c for c in cands if not c[0].get("ai_marketing")], n_calm,
+         lambda x: int(x[0]["fear"]) + int(x[0]["greed"]))
     if picked:
         snapshot["llmSample"] = picked
 

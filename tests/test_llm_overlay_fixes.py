@@ -265,6 +265,39 @@ class TestLlmaudit(unittest.TestCase):
         self.assertEqual(a["llmSample"], b["llmSample"])  # 确定性
         self.assertTrue(any(r["marketing"] for r in rows))  # 营销类别被覆盖
 
+    def test_newest_day_priority(self):
+        """2026-12-01：当次推送最新一天的帖子优先进入抽检面板，不足再往前补。"""
+        import datetime as _dt
+        today = _dt.date.today().isoformat()
+        yesterday = (_dt.date.today() - _dt.timedelta(days=1)).isoformat()
+        posts, scores = [], []
+        # 昨天 12 帖：方向极值拉满、一条营销——旧规则下它们会占满面板
+        for i in range(12):
+            posts.append({"id": f"y{i}", "title": f"旧帖{i}", "source": "东财",
+                          "publishTime": f"{yesterday}T10:00:00"})
+            scores.append({"id": f"y{i}", "direction": 3, "fear": 3, "greed": 3,
+                           "ai_marketing": 1 if i == 0 else 0, "persona": "retail", "reason": "r"})
+        # 今天 6 帖：方向全 0（情绪极弱），按旧规则一轮都排不上
+        for i in range(6):
+            posts.append({"id": f"n{i}", "title": f"新帖{i}", "source": "东财",
+                          "publishTime": f"{today}T09:00:00"})
+            scores.append({"id": f"n{i}", "direction": 0, "fear": 1, "greed": 0,
+                           "ai_marketing": 1 if i == 0 else 0, "persona": "retail", "reason": "r"})
+        make_env(self.tmp.name, posts, scores)
+        uil.load_llm_scores()
+        snap = {"signals": {}}
+        uil.collect_llm_sample(snap)
+        rows = snap["llmSample"]
+        today_rows = [r for r in rows if r["day"] == today]
+        # 今天 6 帖必须全部进面板且排在昨天之前优先被选中（面板 24 槽，今天只有 6 条 → 全进）
+        self.assertEqual(len(today_rows), 6)
+        # 今天两条营销/非营销都要能被看到：新帖营销帖进面板
+        self.assertTrue(any(r["marketing"] and r["day"] == today for r in rows))
+        # 确定性
+        snap2 = {"signals": {}}
+        uil.collect_llm_sample(snap2)
+        self.assertEqual(rows, snap2["llmSample"])
+
     def test_fulltext_and_truncation(self):
         """全文进样：长帖截断到 300+省略号，短帖原样，日期字段存在。"""
         import datetime as _dt
