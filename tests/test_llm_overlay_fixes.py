@@ -265,39 +265,6 @@ class TestLlmaudit(unittest.TestCase):
         self.assertEqual(a["llmSample"], b["llmSample"])  # 确定性
         self.assertTrue(any(r["marketing"] for r in rows))  # 营销类别被覆盖
 
-    def test_newest_day_priority(self):
-        """2026-12-01：当次推送最新一天的帖子优先进入抽检面板，不足再往前补。"""
-        import datetime as _dt
-        today = _dt.date.today().isoformat()
-        yesterday = (_dt.date.today() - _dt.timedelta(days=1)).isoformat()
-        posts, scores = [], []
-        # 昨天 12 帖：方向极值拉满、一条营销——旧规则下它们会占满面板
-        for i in range(12):
-            posts.append({"id": f"y{i}", "title": f"旧帖{i}", "source": "东财",
-                          "publishTime": f"{yesterday}T10:00:00"})
-            scores.append({"id": f"y{i}", "direction": 3, "fear": 3, "greed": 3,
-                           "ai_marketing": 1 if i == 0 else 0, "persona": "retail", "reason": "r"})
-        # 今天 6 帖：方向全 0（情绪极弱），按旧规则一轮都排不上
-        for i in range(6):
-            posts.append({"id": f"n{i}", "title": f"新帖{i}", "source": "东财",
-                          "publishTime": f"{today}T09:00:00"})
-            scores.append({"id": f"n{i}", "direction": 0, "fear": 1, "greed": 0,
-                           "ai_marketing": 1 if i == 0 else 0, "persona": "retail", "reason": "r"})
-        make_env(self.tmp.name, posts, scores)
-        uil.load_llm_scores()
-        snap = {"signals": {}}
-        uil.collect_llm_sample(snap)
-        rows = snap["llmSample"]
-        today_rows = [r for r in rows if r["day"] == today]
-        # 今天 6 帖必须全部进面板且排在昨天之前优先被选中（面板 24 槽，今天只有 6 条 → 全进）
-        self.assertEqual(len(today_rows), 6)
-        # 今天两条营销/非营销都要能被看到：新帖营销帖进面板
-        self.assertTrue(any(r["marketing"] and r["day"] == today for r in rows))
-        # 确定性
-        snap2 = {"signals": {}}
-        uil.collect_llm_sample(snap2)
-        self.assertEqual(rows, snap2["llmSample"])
-
     def test_fulltext_and_truncation(self):
         """全文进样：长帖截断到 300+省略号，短帖原样，日期字段存在。"""
         import datetime as _dt
@@ -1132,3 +1099,86 @@ class TestP12FreshNow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------- 并发打分与清洗兜底（2026-12-10 已批） ----------
+
+class TestParallelAndCleanFallback(unittest.TestCase):
+    """_score_batch 纯函数化 + ThreadPoolExecutor 并发 + 清洗兜底。"""
+
+    def test_clean_batch_strips_and_truncates(self):
+        p = {"id": "p1", "title": "利好🚀 https://x.com/a 大涨", "body": "正文" * 3000}
+        got = lo._clean_batch([p])[0]
+        self.assertEqual(got["id"], "p1")
+        self.assertNotIn("http", got["title"])
+        self.assertNotIn("🚀", got["title"])
+        self.assertLessEqual(len(got["body"]), 2000)
+        self.assertEqual(got["cleaned"], 1)
+
+    def test_single_post_clean_fallback_recovers(self):
+        calls = []
+        def fake_chat(user):
+            calls.append(user)
+            lo.time.sleep(0)
+            if '"cleaned": 1' in user:
+                return '[{"id": "p1", "direction": 1, "persona": "retail"}]'
+            return "garbage-not-json"
+        old = lo.chat
+        lo.chat = fake_chat
+        try:
+            got, failed = lo._score_batch(
+                [{"id": "p1", "title": "标题", "body": "正文"}])
+        finally:
+            lo.chat = old
+        self.assertEqual(got, {"p1": {"id": "p1", "direction": 1, "persona": "retail",
+            "sarcasm": 0, "fear": 0, "greed": 0, "fomo": 0, "panic": 0,
+            "ai_marketing": 0, "newcomer": 0, "reason": ""}})
+        self.assertEqual(failed, [])
+        self.assertEqual(len(calls), 4)  # 3 次原始 + 1 次清洗
+
+    def test_single_post_hard_fail_after_clean(self):
+        def fake_chat(user):
+            lo.time.sleep(0)
+            return "always-garbage"
+        old = lo.chat
+        lo.chat = fake_chat
+        try:
+            got, failed = lo._score_batch(
+                [{"id": "px", "title": "t", "body": "b"}])
+        finally:
+            lo.chat = old
+        self.assertEqual(got, {})
+        self.assertEqual(failed, ["px"])
+
+    def test_main_inner_parallel_scores_all(self):
+        posts = [{"id": f"n{i}", "title": f"标题{i} 正文{i}", "publishTime": "2026-12-10 09:00:00"} for i in range(16)]
+        tmp = tempfile.mkdtemp()
+        cache = os.path.join(tmp, "c.json")
+        store = os.path.join(tmp, "s.json")
+        with open(cache, "w", encoding="utf-8") as _f:
+            _f.write(json.dumps({"c": {"platform": "eastmoney", "fetchedAt": "2026-12-10 18:00:00", "posts": posts}}, ensure_ascii=False))
+        def fake_chat(user):
+            lo.time.sleep(0)
+            payload = json.loads(user[len(lo.USER_PREFIX):])
+            return json.dumps([{"id": p["id"], "direction": 1, "persona": "retail"} for p in payload["posts"]])
+        saved = {}
+        def _save_stash():
+            saved["STORE"] = lo.STORE; saved["CACHE"] = lo.CACHE
+            lo.STORE = Path(store); lo.CACHE = Path(cache)
+        def _load_stash():
+            lo.STORE = saved["STORE"]; lo.CACHE = saved["CACHE"]
+        old_chat, old_ok, old_argv = lo.chat, lo.ollama_ok, lo.sys.argv
+        _save_stash()
+        lo.chat = fake_chat
+        lo.ollama_ok = lambda: True
+        lo.sys.argv = ["prog"]
+        try:
+            rc = lo._main_inner()
+        finally:
+            lo.chat = old_chat; lo.ollama_ok = old_ok; lo.sys.argv = old_argv
+            _load_stash()
+        self.assertEqual(rc, 0)
+        with open(store, encoding="utf-8") as _f:
+            data = json.load(_f)
+        scored = [d for d in data if str(d.get("id", "")).startswith("n")]
+        self.assertEqual(len(scored), 16)

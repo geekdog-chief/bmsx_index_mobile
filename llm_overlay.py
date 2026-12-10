@@ -8,7 +8,8 @@
 前置：Ollama 服务在跑，模型已 pull。Ollama 不在也不报错，直接跳过（不挡日常更新链）。
 """
 
-import json, os, sys, time, urllib.request
+import json, os, re, sys, threading, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
@@ -71,10 +72,13 @@ SYSTEM_PROMPT = """你是一名A股社区情绪标注员。接下来我会逐个
 USER_PREFIX = "请评分这个文件里的帖子，只输出JSON数组。\n\n"
 
 
+_LOG_LOCK = threading.Lock()
+
 def log(msg):
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     line = f"[{stamp}] {msg}"
-    print(line, flush=True)
+    with _LOG_LOCK:
+        print(line, flush=True)
     try:
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a", encoding="utf-8") as f:
@@ -129,9 +133,10 @@ def chat(user, retries=3):
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user}],
         "stream": False, "format": "json", "think": False,
-        # num_ctx 显式设 32K：Ollama 服务端默认仅 4096，超出部分整帖静默丢弃，
-        # 表现为"id 缺失"级联重试（2026-11-25 修复）。num_predict=16384 为冻结参数，勿动。
-        "options": {"temperature": 0, "num_predict": 16384, "num_ctx": 32768}}
+        # num_ctx 显式设置：Ollama 服务端默认仅 4096，超出部分整帖静默丢弃，表现为"id 缺失"
+        # 级联重试（2026-11-25 修复）。12-10 并发打分后 32K→16K 腾 KV 显存（B=7 每包
+        # 系统提示+帖子+输出上限约 10K token，16K 留有余量）。num_predict=16384 冻结，勿动。
+        "options": {"temperature": 0, "num_predict": 16384, "num_ctx": 16384}}
     last = None
     for attempt in range(retries):
         try:
@@ -333,6 +338,46 @@ def _release_lock() -> None:
         pass
 
 
+_JUNK_URL = re.compile(r"https?://\S+|www\.\S+")
+_JUNK_EMOJI = re.compile("[\\U0001F000-\\U0001FAFF\\U00002600-\\U000027BF\\U0001F1E6-\\U0001F1FF\\U00002B00-\\U00002BFF\\U0001F900-\\U0001F9FF\\u200D\\uFE0F]")
+
+def _clean_batch(batch):
+    """清洗兜底（2026-12-10 已批）：去链接/emoji、超长截断。id 不动，校验以原始 id 为准。"""
+    out = []
+    for p in batch:
+        q = dict(p)
+        q["title"] = _JUNK_EMOJI.sub(" ", _JUNK_URL.sub(" ", str(p.get("title", ""))))[:200]
+        q["body"] = _JUNK_EMOJI.sub(" ", _JUNK_URL.sub(" ", str(p.get("body", ""))))[:2000]
+        q["cleaned"] = 1
+        out.append(q)
+    return out
+
+def _score_batch(batch, cleaned=False):
+    """打一包，返回 (got_dict, failed_ids)。纯函数：不写全局 results，供并发调用。
+
+    失败链：3 次尝试 → 未清洗则清洗后重试一轮（一次生成，比直接拆包便宜）→
+    拆半递归。单帖清洗后仍失败才进失败列表（宁可漏标，不可错标）。"""
+    user = USER_PREFIX + json.dumps({"posts": batch}, ensure_ascii=False)
+    for attempt in range(3):
+        try:
+            arr = parse_scores(chat(user))
+            got = validate_batch(arr, batch)
+            return got, []
+        except Exception as e:
+            log(f"  解析失败({attempt + 1}/3): {str(e)[:100]}")
+            time.sleep(5)
+    if not cleaned:
+        log(f"  清洗兜底：去链接/emoji/截断后重试（{len(batch)} 条）")
+        return _score_batch(_clean_batch(batch), cleaned=True)
+    if len(batch) == 1:
+        return {}, [batch[0]["id"]]
+    half = len(batch) // 2
+    log(f"  拆包 {len(batch)} → {half}+{len(batch) - half}")
+    g1, f1 = _score_batch(batch[:half], cleaned=True)
+    g2, f2 = _score_batch(batch[half:], cleaned=True)
+    return {**g1, **g2}, f1 + f2
+
+
 def main():
     if not _acquire_lock():
         print("SCORE_BUSY 已有评分任务在运行，本轮退出（防并发互写 STORE）", flush=True)
@@ -369,31 +414,22 @@ def _main_inner():
     results = dict(done)
     failed = []
 
-    def score_batch(batch):
-        user = USER_PREFIX + json.dumps({"posts": batch}, ensure_ascii=False)
-        for attempt in range(3):
-            try:
-                arr = parse_scores(chat(user))
-                got = validate_batch(arr, batch)
-                results.update(got)
-                return []
-            except Exception as e:
-                log(f"  解析失败({attempt + 1}/3): {str(e)[:100]}")
-                time.sleep(5)
-        if len(batch) == 1:
-            return [batch[0]["id"]]
-        half = len(batch) // 2
-        log(f"  拆包 {len(batch)} → {half}+{len(batch) - half}")
-        return score_batch(batch[:half]) + score_batch(batch[half:])
-
     B = 7  # 2026-11-25 用户授权解冻：10→7。12B 一次管10条经常漏id级联拆包，
            # 烧的调用比直接喂7条还多；7条/包漏id率大降，总耗时反而回落。MAX=300 不动。
-    for s in range(0, len(todo), B):
-        failed.extend(score_batch(todo[s:s + B]))
-        STORE.parent.mkdir(parents=True, exist_ok=True)
-        _atomic_save_store(results)
-        log(f"  进度 {min(s + B, len(todo))}/{len(todo)}")
-        time.sleep(1)
+    WORKERS = 4  # 2026-12-10 已批：并发打分。需 Ollama 服务端 OLLAMA_NUM_PARALLEL>=WORKERS
+                 # （否则请求排队不提速）；STORE 写回集中在主线程，无写锁竞争。
+    batches = [todo[s:s + B] for s in range(0, len(todo), B)]
+    done_n = 0
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        futs = {pool.submit(_score_batch, b): len(b) for b in batches}
+        for fut in as_completed(futs):
+            got, fail = fut.result()
+            results.update(got)
+            failed.extend(fail)
+            done_n += futs[fut]
+            STORE.parent.mkdir(parents=True, exist_ok=True)
+            _atomic_save_store(results)
+            log(f"  进度 {done_n}/{len(todo)}")
 
     _atomic_save_store(results)
     log(f"覆盖层完成：新增 {len(results) - len(done)} 条，失败 {len(failed)} 条")
