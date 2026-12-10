@@ -1,10 +1,10 @@
 {
   "schemaVersion": 5,
-  "updatedAt": "2026-12-09T17:14:24.016732+08:00",
+  "updatedAt": "2026-12-10T21:17:40.514826+08:00",
   "startDate": "2026-11-24",
-  "endDate": "2026-12-09",
-  "count": 12,
-  "measuredCount": 12,
+  "endDate": "2026-12-10",
+  "count": 13,
+  "measuredCount": 13,
   "estimatedCount": 0,
   "usableEstimatedCount": 0,
   "provisionalEstimatedCount": 0,
@@ -13,8 +13,8 @@
       "type": "measured",
       "methodology": "community_text_four_channel_grassroots_three_trading_day_v3",
       "startDate": "2026-11-24",
-      "endDate": "2026-12-09",
-      "count": 12
+      "endDate": "2026-12-10",
+      "count": 13
     }
   ],
   "calendar": "A股交易日；2025/2026按上交所官方休市安排，其他年份按工作日回退。",
