@@ -132,7 +132,7 @@ def chat(user, retries=3):
     body = {"model": MODEL, "messages": [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user}],
-        "stream": False, "format": "json", "think": False,
+        "stream": False, "format": score_format(), "think": False,
         # num_ctx 显式设置：Ollama 服务端默认仅 4096，超出部分整帖静默丢弃，表现为"id 缺失"
         # 级联重试（2026-11-25 修复）。12-10 并发打分后 32K→16K 腾 KV 显存（B=7 每包
         # 系统提示+帖子+输出上限约 10K token，16K 留有余量）。num_predict=16384 冻结，勿动。
@@ -197,6 +197,37 @@ def parse_scores(text):
 
 
 PERSONA_CHOICES = ("baoma", "novice", "retail", "none")
+
+SCHEMA_ENV = "BMSX_OLLAMA_JSON_SCHEMA"
+
+
+def score_format():
+    if os.environ.get(SCHEMA_ENV, "").strip().lower() in ("0", "false", "no", "off"):
+        return "json"
+    return {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string"},
+                "direction": {"type": "integer", "minimum": -3, "maximum": 3},
+                "fear": {"type": "integer", "minimum": 0, "maximum": 3},
+                "greed": {"type": "integer", "minimum": 0, "maximum": 3},
+                "fomo": {"type": "integer", "enum": [0, 1]},
+                "panic": {"type": "integer", "enum": [0, 1]},
+                "newcomer": {"type": "integer", "enum": [0, 1]},
+                "sarcasm": {"type": "integer", "enum": [0, 1]},
+                "ai_marketing": {"type": "integer", "enum": [0, 1]},
+                "persona": {"type": "string", "enum": list(PERSONA_CHOICES)},
+                "reason": {"type": "string", "maxLength": 30},
+            },
+            "required": [
+                "id", "direction", "fear", "greed", "fomo", "panic",
+                "newcomer", "sarcasm", "ai_marketing", "persona", "reason",
+            ],
+            "additionalProperties": False,
+        },
+    }
 
 
 def strict_int(v, lo, hi, name, pid):

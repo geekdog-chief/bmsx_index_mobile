@@ -1,0 +1,9 @@
+[
+  {"id": "eastmoney:1807757125", "direction": -3, "fear": 2, "greed": 0, "fomo": 0, "panic": 1, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "强烈看空并警告避雷"},
+  {"id": "sina:84380", "direction": -2, "fear": 2, "greed": 0, "fomo": 0, "panic": 1, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "担忧暴跌表达恐惧"},
+  {"id": "sina:188713", "direction": -1, "fear": 1, "greed": 0, "fomo": 0, "panic": 0, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "失望情绪伴随轻度看空"},
+  {"id": "sina:66669", "direction": 0, "fear": 0, "greed": 0, "fomo": 0, "panic": 0, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "单纯后悔操作无明确方向"},
+  {"id": "ths:731211598:comment:2", "direction": 0, "fear": 0, "greed": 0, "fomo": 0, "panic": 0, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "中性评论板块现状"},
+  {"id": "eastmoney:1807655073", "direction": 2, "fear": 0, "greed": 1, "fomo": 0, "panic": 0, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "看好龙头股心态平稳"},
+  {"id": "eastmoney:1807781251", "direction": 3, "fear": 0, "greed": 3, "fomo": 1, "panic": 0, "newcomer": 0, "sarcasm": 0, "ai_marketing": 0, "persona": "retail", "reason": "狂热看多且有追涨倾向"}
+]

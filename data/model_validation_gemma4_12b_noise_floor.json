@@ -1,0 +1,80 @@
+{
+  "model": "gemma4:12b",
+  "sample_size": 80,
+  "same_fixed_sample": true,
+  "control": {
+    "schema_enabled": false,
+    "direction_sign_agreement": {
+      "matches": 64,
+      "total": 80,
+      "rate": 0.8
+    },
+    "persona_agreement": {
+      "matches": 70,
+      "total": 80,
+      "rate": 0.875
+    },
+    "direction_distribution": {
+      "mean": -0.2,
+      "std": 1.2083045973594573
+    },
+    "runtime": {
+      "wall_time_seconds": 875.8158632999985,
+      "chat_responses": 67,
+      "requested_id_slots": 304,
+      "missing_ids": 177,
+      "responses_with_missing_ids": 47,
+      "id_missing_density": 0.5822368421052632,
+      "malformed_responses": 0
+    }
+  },
+  "experiment": {
+    "schema_enabled": true,
+    "direction_sign_agreement": {
+      "matches": 64,
+      "total": 80,
+      "rate": 0.8
+    },
+    "persona_agreement": {
+      "matches": 70,
+      "total": 80,
+      "rate": 0.875
+    },
+    "direction_distribution": {
+      "mean": -0.175,
+      "std": 1.1808365678619543
+    },
+    "runtime": {
+      "wall_time_seconds": 336.7993029999925,
+      "chat_responses": 12,
+      "requested_id_slots": 80,
+      "missing_ids": 0,
+      "responses_with_missing_ids": 0,
+      "id_missing_density": 0.0,
+      "malformed_responses": 0
+    }
+  },
+  "schema_minus_control_distribution": {
+    "mean": 0.025000000000000022,
+    "std": -0.027468029497502933
+  },
+  "agreement_rate_delta_vs_control": {
+    "direction_sign": 0.0,
+    "persona": 0.0
+  },
+  "runtime_comparison": {
+    "speedup_vs_control": 2.600408776083536,
+    "wall_time_target_seconds": 150,
+    "wall_time_target_ratio": 2.2453286866666167,
+    "responses_expected_range": [
+      10,
+      15
+    ],
+    "direction_neutral_noise_band": [
+      0.75,
+      0.85
+    ]
+  },
+  "passed": true,
+  "conclusion": "分布落在无 schema 噪声带内、格式稳定且快于对照；schema 默认开启。"
+}

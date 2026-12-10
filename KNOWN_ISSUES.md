@@ -14,6 +14,8 @@
 | K10 | 情绪口径断代：2026-11-25 前无 fear/greed 历史（状态变量不可回溯） | — | 已入宪（RESEARCH_PLAN §2.1，研究只用之后数据） |
 | K11 | 文档漂移：PROJECT_ARCHITECTURE 记 sw v18/测试 66 用例，MODULE_MAP 残留 A7 编号与 sync_all 留档行，单文件交接状态段停在 11-25 | 低 | 开放（P2 文档项，下次出包覆盖，不阻塞运行） |
 | K12 | ~~cleanup 窗口推送的根 .cmd 为 UTF-8+LF~~ **误报撤销**（2026-11-27）：仓库 cmd 自始至终为 GBK；根因是验证侧抓包工具将 GBK 字节静默转码为 UTF-8，污染了编码判断。附带产物 fix_cmd_encoding.ps1 / 一键统一cmd编码.cmd 已无存在必要，随本次提交删除 | 低 | 已关闭（误报） |
+| K13 | Ollama JSON Schema 对照（2026-12-10，Gemma 4:12b，同一固定 seed/80 条）：无 schema 噪声底方向符号 64/80（80.0%）、persona 70/80（87.5%），均值 -0.200、标准差 1.2083；67 次响应、缺 id 177/304（58.22%）、875.8s。Schema 组方向符号 64/80（80.0%）、persona 70/80（87.5%），均值 -0.175、标准差 1.1808；12 次响应、缺 id 0/80（0%）、336.8s。相对噪声底分布偏移：均值 +0.025、标准差 -0.0275；一致率差均为 0，落入 75%–85% 噪声带；相较对照快 2.60x。150s 预期未达（实测为 2.25x），留待生产验收复核。结论：分布中性、schema 格式/速度收益成立，默认开启；报告见 data/model_validation_gemma4_12b_no_schema.json、data/model_validation_gemma4_12b_schema_repeat.json、data/model_validation_gemma4_12b_noise_floor.json。字段消费备注：LLM 的 sarcasm/newcomer 目前不被 update_index_llm 聚合消费（newcomer 另有词典/原生指标路径）。Qwen2.5:7b 80 条证伪归档：direction 符号 53.75%、persona 86.25%，未达到换模门槛，模型保持 Gemma | 中 | Schema 已开启；生产 .cmd 验收待用户审 diff 后进行 |
+| K14 | Windows unittest 基线：tests/test_concurrency_write.py 两项同路径并发写分别出现 PermissionError（Windows 文件锁/杀软瞬时拒绝）；本轮按用户要求不修。全量运行另在 update_index_llm 锁接管测试的死 PID 文件 unlink 处被 KeyboardInterrupt 中断，需与上述两项分开看待 | 低 | 已记录；不在本轮修 |
 
 ## 已修复待推送（在交付包中，用户覆盖推送后生效）
 二轮整改a+b（原子锁/评分锁/未来日期/成功率推断/CSV保护/发布暂存/覆盖字段等 12 项）/ P0-1 退出码链（cmd 阻断+UpdateSkipped+exit 2 契约）/ E2E 全链路测试 69 例 / 前端清理：立即更新按钮+进度条+死 CSS 删除（2026-11-27，sw v23）/ K12 撤销（编码误报，验证工具转码污染）
