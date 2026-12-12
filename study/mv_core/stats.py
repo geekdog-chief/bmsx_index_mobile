@@ -1,0 +1,179 @@
+"""统计检验（RESEARCH_PLAN §3/§6，一字不改）：滚动扩展分位、20 日事件间距、
+三项检验 + Bonferroni、区块自助法稳健性。纯 Python 实现，无第三方依赖。"""
+import math
+import random
+
+BONFERRONI_ALPHA = 0.05 / 3.0
+EXTREME_PCT = 0.90          # 前 10% 极端区间
+MIN_EVENTS = 10             # 有效独立事件下限
+EVENT_SPACING = 20          # 事件最小间隔（交易日）
+OBSERVATION_DAYS = 60       # 前 60 交易日只观察
+BLOCK_LEN = 20              # 区块自助法块长
+
+
+def expanding_percentile(values):
+    """第 i 日的分位 = values[0..i-1] 中 ≤ values[i] 的比例；首日 None（§6.3）。"""
+    out = []
+    hist = []
+    for v in values:
+        if v is None:
+            out.append(None)
+            continue
+        out.append(None if not hist else sum(1 for h in hist if h <= v) / len(hist))
+        hist.append(v)
+    return out
+
+
+def extreme_events(dates, values, side):
+    """side="high": 值进前 10% 高位；side="low": 前 10% 低位。返回 [{date, pct}]，
+    前 60 个交易日不判定（§6.2）。"""
+    pcts = expanding_percentile(values)
+    ev = []
+    for i, (d, v, p) in enumerate(zip(dates, values, pcts)):
+        if p is None or i < OBSERVATION_DAYS:
+            continue
+        hit = (side == "high" and p >= EXTREME_PCT) or (side == "low" and p <= 1 - EXTREME_PCT)
+        if hit:
+            ev.append({"date": d, "pct": round(p, 4)})
+    return ev
+
+
+def spacing_filter(events, dates, min_gap=EVENT_SPACING):
+    """按时间序取间隔 ≥ min_gap 交易日的独立事件（§6.4）。"""
+    idx = {d: i for i, d in enumerate(dates)}
+    picked, last = [], -10**9
+    for e in events:
+        i = idx.get(e["date"], -1)
+        if i - last >= min_gap:
+            picked.append(e)
+            last = i
+    return picked
+
+
+# ---- 纯 Python 的 t 分布双侧 p 值（Welch） ----
+def _betacf(a, b, x):
+    MAXIT, EPS, FPMIN = 200, 3e-14, 1e-300
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    if abs(d) < FPMIN: d = FPMIN
+    d = 1.0 / d
+    h = d
+    for m in range(1, MAXIT + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < FPMIN: d = FPMIN
+        c = 1.0 + aa / c
+        if abs(c) < FPMIN: c = FPMIN
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < FPMIN: d = FPMIN
+        c = 1.0 + aa / c
+        if abs(c) < FPMIN: c = FPMIN
+        d = 1.0 / d
+        de = d * c
+        h *= de
+        if abs(de - 1.0) < EPS:
+            break
+    return h
+
+
+def _betai(a, b, x):
+    if x <= 0: return 0.0
+    if x >= 1: return 1.0
+    bt = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+                  + a * math.log(x) + b * math.log(1.0 - x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return bt * _betacf(a, b, x) / a
+    return 1.0 - bt * _betacf(b, a, 1.0 - x) / b
+
+
+def t_p_value(t, df):
+    """双侧 p 值：p = I_{df/(df+t^2)}(df/2, 1/2)"""
+    if df <= 0: return None
+    x = df / (df + t * t)
+    return max(0.0, min(1.0, _betai(df / 2.0, 0.5, x)))
+
+
+def welch_t(sample, rest):
+    """Welch 双样本 t 检验（双侧）。返回 {n1, n2, mean1, mean2, diff, t, df, p}。"""
+    n1, n2 = len(sample), len(rest)
+    if n1 < 2 or n2 < 2:
+        return {"n1": n1, "n2": n2, "p": None}
+    m1, m2 = sum(sample) / n1, sum(rest) / n2
+    v1 = sum((x - m1) ** 2 for x in sample) / (n1 - 1)
+    v2 = sum((x - m2) ** 2 for x in rest) / (n2 - 1)
+    se2 = v1 / n1 + v2 / n2
+    if se2 <= 0:
+        return {"n1": n1, "n2": n2, "mean1": m1, "mean2": m2, "diff": m1 - m2, "p": None}
+    t = (m1 - m2) / math.sqrt(se2)
+    df = se2 ** 2 / ((v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1))
+    return {"n1": n1, "n2": n2, "mean1": round(m1, 6), "mean2": round(m2, 6),
+            "diff": round(m1 - m2, 6), "t": round(t, 4), "df": round(df, 1),
+            "p": t_p_value(t, df)}
+
+
+def _ranks(xs):
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    r = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        avg = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            r[order[k]] = avg
+        i = j + 1
+    return r
+
+
+def spearman(xs, ys):
+    """Spearman 秩相关 + 双侧 p（t 近似）。返回 {n, r, p}。"""
+    pairs = [(x, y) for x, y in zip(xs, ys) if x is not None and y is not None]
+    n = len(pairs)
+    if n < 3:
+        return {"n": n, "r": None, "p": None}
+    rx, ry = _ranks([p[0] for p in pairs]), _ranks([p[1] for p in pairs])
+    mx, my = sum(rx) / n, sum(ry) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    sxx = sum((a - mx) ** 2 for a in rx)
+    syy = sum((b - my) ** 2 for b in ry)
+    if sxx <= 0 or syy <= 0:
+        return {"n": n, "r": None, "p": None}
+    r = sxy / math.sqrt(sxx * syy)
+    if abs(r) >= 1.0:
+        return {"n": n, "r": round(r, 4), "p": 0.0}
+    t = r * math.sqrt((n - 2) / (1 - r * r))
+    return {"n": n, "r": round(r, 4), "p": t_p_value(t, n - 2)}
+
+
+def block_bootstrap_p(event_vals, rest_vals, alternative, reps=1000, seed=20261212):
+    """区块自助法（块长 20，循环块）：p = P(重采样 diff 方向与备择假设相反的比例)。
+
+    alternative="greater": 事件均值应更高（恐惧极值检验）；"less": 应更低（贪婪）。
+    """
+    import statistics
+    full = list(event_vals) + list(rest_vals)
+    n_ev = len(event_vals)
+    if not full or n_ev == 0 or n_ev == len(full):
+        return None
+    rng = random.Random(seed)
+    n = len(full)
+    count = 0
+    for _ in range(reps):
+        samp = []
+        while len(samp) < n:
+            b = rng.randrange(n)
+            for k in range(BLOCK_LEN):
+                samp.append(full[(b + k) % n])
+        ev = samp[:n_ev]
+        rest = samp[n_ev:n]
+        diff = statistics.mean(ev) - statistics.mean(rest)
+        if alternative == "greater" and diff <= 0:
+            count += 1
+        elif alternative == "less" and diff >= 0:
+            count += 1
+    return round(count / reps, 4)
