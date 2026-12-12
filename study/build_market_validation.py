@@ -6,6 +6,7 @@ market_validation.js 从冻结历史 + 行情生成，含收益/事件/统计/�
 只读 cache/STORE/CSV/日历；失败不触碰原指数任何文件。
 """
 import argparse
+import os
 import datetime as dt
 import json
 import math
@@ -23,7 +24,7 @@ from mv_core import history_store as hs
 from mv_core import research_store as rs                                  # noqa: E402
 import trading_calendar as cal                                           # noqa: E402
 
-RESEARCH_START = "2026-11-25"
+RESEARCH_START = os.environ.get("MV_RESEARCH_START", "2026-12-12")  # P1-5：有效研究数据起点（测试可用环境变量覆盖）
 HISTORY_PATH_REL = "data/research_emotion_history.json"
 
 
@@ -49,9 +50,37 @@ def _research_sector_posts(cache):
     return out
 
 
-def _compute_day(obs_date, pool, store, diag=None):
+def _compute_day(obs_date, pool, store, diag=None, coverage=None):
     flat = [(p, x) for p, lst in pool.items() for x in lst]
-    return em.aggregate_window(flat, obs_date, store, diag=diag)
+    return em.aggregate_window(flat, obs_date, store, diag=diag, coverage=coverage)
+
+
+def _build_record(obs_date, pool, sec_pool, store, coverage):
+    """计算单日的总体+八板块研究记录（补算与当日共用）。"""
+    diag = {}
+    agg = _compute_day(obs_date, pool, store, diag=diag, coverage=coverage)
+    sec_aggs = {}
+    for name, posts in sec_pool.items():
+        plat_posts = defaultdict(list)
+        for plat, p in posts:
+            plat_posts[plat].append(p)
+        sdiag = {}
+        s = em.aggregate_window(posts, obs_date, store, diag=sdiag, coverage=coverage)
+        sec_aggs[name] = s if s else {"fear": None, "greed": None, "composite": None,
+                                      "nScored": 0, "missing": True}
+        if sdiag.get("invalidScores"):
+            diag["invalidScores"] = diag.get("invalidScores", 0) + sdiag["invalidScores"]
+    return {
+        "date": obs_date,
+        "fear": agg["fear"] if agg else None,
+        "greed": agg["greed"] if agg else None,
+        "composite": agg["composite"] if agg else None,
+        "nScored": agg["nScored"] if agg else 0,
+        "missing": agg is None,
+        "sectors": {n: {k: s[k] for k in ("fear", "greed", "composite", "nScored", "missing")}
+                    for n, s in sec_aggs.items()},
+        "confirmedAt": dt.datetime.now().isoformat(timespec="seconds"),
+    }, diag
 
 
 def _finite(x):
@@ -72,12 +101,13 @@ def main(argv=None):
     today = dt.date.today()
     today_s = today.isoformat()
     market_date = cal.latest_trading_day(today_s).isoformat()  # 市场观察日
-    if market_date < RESEARCH_START:
-        raise RuntimeError(f"市场观察日 {market_date} 早于研究起点")
+    started = market_date >= RESEARCH_START   # 未到起点（如起点前的周末）不计算、不报错
 
     # 0) 研究原始数据留存同步（P0-1）：cache → JSONL 按 id 去重，保留 ≥40 日
     rs_path = root / "data" / "research_posts.jsonl"
-    rs_added, rs_removed = rs.sync(cache, rs_path, today)
+    rs_cov_path = root / "data" / "research_coverage.json"
+    rs_added, rs_removed = rs.sync(cache, rs_path, rs_cov_path, today)
+    coverage = rs.load_coverage(rs_cov_path)
     records_all = rs.load_records(rs_path)
 
     # 1) 当日研究情绪严格计算 → 历史 upsert（已确认日期冻结，整改 2）
@@ -95,28 +125,30 @@ def main(argv=None):
             if sec in cfg["catalog_sectors"]:
                 sec_pool[name].append((rec.get("platform") or "unknown", rec))
                 break
+    # 1b) 当日记录（未到研究起点则跳过，等首个交易日）
     new_records = {}
     _diag = {}
-    agg = _compute_day(market_date, pool, store, diag=_diag)
-    sec_aggs = {}
-    for name, posts in sec_pool.items():
-        plat_posts = defaultdict(list)
-        for plat, p in posts:
-            plat_posts[plat].append(p)
-        sec_aggs[name] = em.build_emotion_series([market_date], dict(plat_posts), store)[0]
-    new_records[market_date] = {
-        "date": market_date,
-        "fear": agg["fear"] if agg else None,
-        "greed": agg["greed"] if agg else None,
-        "composite": agg["composite"] if agg else None,
-        "nScored": agg["nScored"] if agg else 0,
-        "missing": agg is None,
-        "sectors": {n: {k: s[k] for k in ("fear", "greed", "composite", "nScored", "missing")}
-                    for n, s in sec_aggs.items()},
-        "confirmedAt": dt.datetime.now().isoformat(timespec="seconds"),
-    }
+    if started:
+        rec_today, diag_today = _build_record(market_date, pool, sec_pool, store, coverage)
+        new_records[market_date] = rec_today
+        _diag = diag_today
     hist, added, frozen, updated = hs.upsert_records(hist_path, new_records)
     records = hist["records"]
+
+    # 1c) 补算 pass：对历史中仍 missing 的日期（含当日新写入的），用当前留存重算
+    backfill = {}
+    for d in sorted(records):
+        rec = records[d]
+        need = rec.get("missing") or any(
+            (rec.get("sectors") or {}).get(n, {}).get("missing", True)
+            for n in loaders.FORMAL_SECTOR_NAMES)
+        if need:
+            rec_new, _ = _build_record(d, pool, sec_pool, store, coverage)
+            backfill[d] = rec_new
+    if backfill:
+        hist, added2, frozen2, updated2 = hs.upsert_records(hist_path, backfill)
+        records = hist["records"]
+        added += added2; frozen += frozen2; updated += updated2
 
     # 2) 行情：标准化基准=研究区间首个有效价格（整改 10）；marketDate 取真实可用日（整改 8）
     market_series, forward_rows = {}, []
@@ -147,7 +179,7 @@ def main(argv=None):
             cal_days.add(_d0.isoformat())
         _d0 += dt.timedelta(days=1)
     dates_all = sorted(d for d in records if d >= RESEARCH_START)
-    dates = [d for d in dates_all if d in cal_days and (not hs_dates or d in hs_dates)]
+    dates = [d for d in dates_all if d in cal_days and d in hs_dates]  # P0-3：行情为空不累计
     calendar_mode = ("official-2025-2026" if max(dates, default=today_s)[:4] <= "2026"
                      else "fallback-weekday-warning")
     emotion_series = [records[d] for d in dates]
@@ -250,7 +282,8 @@ def main(argv=None):
         generated_at=dt.datetime.now().isoformat(timespec="seconds"),
         market_date=market_date_avail or market_date,
         coverage={
-            "emotionStart": dates[0], "emotionEnd": dates[-1],
+            "emotionStart": dates[0] if dates else None,
+            "emotionEnd": dates[-1] if dates else None,
             "priceStart": min((r[0][0] for r in prices.values()), default=None),
             "priceEnd": max((r[-1][0] for r in prices.values()), default=None),
             "matchedTradingDays": len(matched),

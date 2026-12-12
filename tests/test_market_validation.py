@@ -327,10 +327,15 @@ class TestIsolation(unittest.TestCase):
             atomic_write({"bad": object()}, self.t/"mv.js")
         self.assertEqual((self.t/"mv.js").read_text(encoding="utf-8"), old)
 
+    def _env(self):
+        env = dict(os.environ)
+        env["MV_RESEARCH_START"] = "2026-11-01"   # 夹具观察日 12-11 早于真实起点
+        return env
+
     def test_missing_inputs_nonzero_exit(self):
         r = subprocess.run([sys.executable, str(REPO/"study/build_market_validation.py"),
                             "--repo", str(self.t/"nonexistent")],
-                           capture_output=True, text=True, cwd=REPO)
+                           capture_output=True, text=True, cwd=REPO, env=self._env())
         self.assertNotEqual(r.returncode, 0)
 
     def _make_repo(self, d, prices=True):
@@ -344,7 +349,11 @@ class TestIsolation(unittest.TestCase):
                 posts.append(make_post(f"{p}{i}", (d0 + _dt.timedelta(days=i)).isoformat(), plat=p))
         cache = {}
         for p in PLATS:
-            cache[f"{p}:x"] = {"posts": [x for x in posts if x["platform"] == p]}
+            for i in range(15):
+                day = (d0 + _dt.timedelta(days=i)).isoformat()
+                cache[f"{p}:x{i}"] = {"platform": p, "fetchedAt": f"{day}T18:00:00",
+                                      "coverageStatus": "third_trading_day_reached", "capHit": False,
+                                      "posts": [x for x in posts if x["platform"] == p and x["publishTime"][:10] == day]}
         (d/"data/forum_cache.json").write_text(json.dumps(cache), encoding="utf-8")
         (d/"data/llm_scores_ollama.json").write_text(
             json.dumps(make_store_array(posts)), encoding="utf-8")   # 数组格式
@@ -359,7 +368,7 @@ class TestIsolation(unittest.TestCase):
         """整改 8：行情日期缺失不得伪造最新市场日期。"""
         d = self.t/"r8"; self._make_repo(d, prices=False)
         r = subprocess.run([sys.executable, str(REPO/"study/build_market_validation.py"), "--repo", str(d)],
-                           capture_output=True, text=True, cwd=REPO)
+                           capture_output=True, text=True, cwd=REPO, env=self._env())
         content = json.loads((d/"market_validation.js").read_text(encoding="utf-8")
                              .replace("window.MV_DATA = ", "").rstrip(";" + chr(10)))
         self.assertIsNone(content["coverage"]["priceStart"])
@@ -370,7 +379,7 @@ class TestIsolation(unittest.TestCase):
         """整改 9：matchedTradingDays 为情绪与行情交集。"""
         d = self.t/"r9"; self._make_repo(d)
         subprocess.run([sys.executable, str(REPO/"study/build_market_validation.py"), "--repo", str(d)],
-                       capture_output=True, text=True, cwd=REPO)
+                       capture_output=True, text=True, cwd=REPO, env=self._env())
         content = json.loads((d/"market_validation.js").read_text(encoding="utf-8")
                              .replace("window.MV_DATA = ", "").rstrip(";" + chr(10)))
         self.assertEqual(content["coverage"]["matchedTradingDays"], 1)
@@ -379,7 +388,7 @@ class TestIsolation(unittest.TestCase):
         d = self.t/"r10"; self._make_repo(d)
         (d/"data.js").write_text("window.INDEX_DATA = {};", encoding="utf-8")
         subprocess.run([sys.executable, str(REPO/"study/build_market_validation.py"), "--repo", str(d)],
-                       capture_output=True, text=True, cwd=REPO)
+                       capture_output=True, text=True, cwd=REPO, env=self._env())
         self.assertEqual((d/"data.js").read_text(encoding="utf-8"), "window.INDEX_DATA = {};")
 
 
@@ -623,8 +632,140 @@ class TestInvalidScoreDiag(unittest.TestCase):
         self.assertEqual(diag["coverageDays"]["ths"], 15)
 
 
+
+class TestCoverageLedger(unittest.TestCase):
+    """P0-2：覆盖台账三态（成功零帖=有效/采集失败=缺失）。"""
+
+    def _sync(self, cov_map):
+        from mv_core import research_store as rs
+        import tempfile as _tf
+        tdir = _tf.TemporaryDirectory()
+        self.addCleanup(tdir.cleanup)
+        pp, cp = _P(tdir.name)/"p.jsonl", _P(tdir.name)/"c.json"
+        cache = {}
+        for plat, days in cov_map.items():
+            for day, ok in days.items():
+                cache[f"{plat}:{day}"] = {"platform": plat, "fetchedAt": f"{day}T18:00:00",
+                                          "coverageStatus": "third_trading_day_reached" if ok else "page_cap_reached_before_third_trading_day",
+                                          "capHit": not ok, "posts": []}
+        rs.sync(cache, pp, cp)
+        return pp, cp, rs
+
+    def test_zero_post_success_counts(self):
+        pp, cp, rs = self._sync({"ths": {f"2026-12-{d:02d}": True for d in range(1, 16)}})
+        cov = rs.load_coverage(cp)
+        self.assertEqual(len(rs.covered_days(cov, "ths", "2026-12-15")), 15)   # 零帖成功日=有效覆盖
+
+    def test_failed_day_not_covered(self):
+        days = {f"2026-12-{d:02d}": True for d in range(1, 16)}
+        days["2026-12-08"] = False                                            # 采集失败日
+        pp, cp, rs = self._sync({"ths": days})
+        cov = rs.load_coverage(cp)
+        self.assertNotIn("2026-12-08", rs.covered_days(cov, "ths", "2026-12-15"))
+        self.assertEqual(len(rs.covered_days(cov, "ths", "2026-12-15")), 14)  # 不足 15 → 缺失
+
+    def test_window_with_gap_not_complete(self):
+        days = {f"2026-12-{d:02d}": True for d in range(1, 16)}
+        del days["2026-12-05"]                                                # 缺失日不得自动当零帖
+        pp, cp, rs = self._sync({"ths": days})
+        cov = rs.load_coverage(cp)
+        self.assertEqual(len(rs.covered_days(cov, "ths", "2026-12-15")), 14)
+
+    def test_aggregate_uses_ledger(self):
+        pp, cp, rs = self._sync({p: {f"2026-12-{d:02d}": True for d in range(1, 16)} for p in PLATS})
+        cov = rs.load_coverage(cp)
+        pools = {p: pool15(p, base="2026-12-01") for p in PLATS}
+        posts = [x for v in pools.values() for x in v]
+        store = {x["id"]: {"fear": 1, "greed": 1} for x in posts}
+        r = em.aggregate_window([(p, x) for p, v in pools.items() for x in v],
+                                "2026-12-15", store, coverage=cov)
+        self.assertIsNotNone(r)
+
+
+class TestFormalDayCount(unittest.TestCase):
+    """P0-3：正式交易日按行情真值累计。"""
+
+    def test_empty_hs300_no_formal_days(self):
+        # 对齐函数：行情为空 → 序列空 → tradingDays=0
+        b = open(REPO/"study/build_market_validation.py", encoding="utf-8").read()
+        self.assertIn("d in hs_dates", b)                 # 无 not hs_dates 绕过
+        self.assertNotIn("not hs_dates or", b)
+
+    def test_formal_days_constant(self):
+        self.assertEqual(st.FORMAL_DAYS, 180)
+
+
+class TestBackfill(unittest.TestCase):
+    """P1-4：历史 missing 补算、有效不覆盖（编排器含补算 pass）。"""
+
+    def test_orchestrator_backfills_missing(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            d = _P(t)
+            (d/"data").mkdir(parents=True)
+            (d/"study/price").mkdir(parents=True)
+            import datetime as _dt
+            d0 = _dt.date(2026, 11, 28)
+            cache = {}
+            for p in PLATS:
+                for i in range(15):
+                    day = (d0 + _dt.timedelta(days=i)).isoformat()
+                    cache[f"{p}:x{i}"] = {"platform": p, "fetchedAt": f"{day}T18:00:00",
+                                          "coverageStatus": "third_trading_day_reached", "capHit": False,
+                                          "posts": [{"id": f"{p}{i}", "title": "a", "sourceCode": "300750",
+                                                     "publishTime": f"{day}T10:00:00"}]}
+            (d/"data/forum_cache.json").write_text(json.dumps(cache), encoding="utf-8")
+            allp = [x for s in cache.values() for x in s["posts"]]
+            (d/"data/llm_scores_ollama.json").write_text(
+                json.dumps([{"id": x["id"], "fear": 1, "greed": 1, "ai_marketing": False} for x in allp]),
+                encoding="utf-8")
+            with (d/"study/price/hs300_510300.csv").open("w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh); w.writerow(["日期", "开盘", "收盘"])
+                w.writerow(["2026-12-11", 1.0, 1.1]); w.writerow(["2026-12-12", 1.1, 1.1])
+            # 预置 12-12 missing 历史
+            hist = {"schemaVersion": 1, "records": {"2026-12-12": {
+                "date": "2026-12-12", "fear": None, "greed": None, "composite": None,
+                "nScored": 0, "missing": True, "sectors": {}}}}
+            (d/"data/research_emotion_history.json").write_text(json.dumps(hist), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(REPO/"study/build_market_validation.py"), "--repo", str(d)],
+                               capture_output=True, text=True, cwd=REPO, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr[-300:])
+            h2 = json.loads((d/"data/research_emotion_history.json").read_text(encoding="utf-8"))
+            rec = h2["records"]["2026-12-12"]
+            self.assertFalse(rec["missing"])          # 补算成功
+            self.assertAlmostEqual(rec["fear"], round(100/3, 2), places=2)  # 四平台均值/3*100（四舍五入2位）
+
+    def test_valid_record_not_overwritten(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-12": {"date": "2026-12-12", "missing": False, "fear": 1.0}})
+            hs.upsert_records(p, {"2026-12-12": {"date": "2026-12-12", "missing": False, "fear": 9.9}})
+            self.assertEqual(hs.load_history(p)["records"]["2026-12-12"]["fear"], 1.0)
+
+
+class TestClonePersistence(unittest.TestCase):
+    """P0-1：重新克隆环境能读已持久化研究数据（文件即真相）。"""
+
+    def test_read_persisted_jsonl(self):
+        from mv_core import research_store as rs
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            pp = _P(t)/"p.jsonl"
+            cache = {"ths:x": {"posts": [{"id": "a", "platform": "ths", "sourceCode": "300750",
+                                          "publishTime": "2026-12-10T10:00:00", "title": "t"}]}}
+            rs.sync(cache, pp)
+            # 模拟重克隆：新进程从同一文件读取
+            recs = rs.load_records(pp)
+            self.assertIn("a", recs)
+            self.assertEqual(rs.load_records(pp)["a"]["platform"], "ths")
+            win = rs.load_window(pp, "2026-12-10")
+            self.assertEqual(len(win), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
+
 
 
 

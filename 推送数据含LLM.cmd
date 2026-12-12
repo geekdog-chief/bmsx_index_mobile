@@ -45,8 +45,9 @@ if not defined GIT ( echo [错误] 找不到 git，请安装 GitHub Desktop 并登录 & paus
 
 REM ---- 4. 提交并推送 ----
 "%PY%" "%~dp0study\build_market_validation.py" || echo [警告]研究文件生成失败,沿用旧文件
-if exist "%~dp0data\research_emotion_history.json" ("%GIT%" add data.js market_validation.js data\research_emotion_history.json)
-if not exist "%~dp0data\research_emotion_history.json" ("%GIT%" add data.js market_validation.js)
+if exist "%~dp0data\research_posts.jsonl" ("%GIT%" add data.js market_validation.js data\research_emotion_history.json data\research_posts.jsonl data\research_coverage.json)
+if not exist "%~dp0data\research_posts.jsonl" if exist "%~dp0data\research_emotion_history.json" ("%GIT%" add data.js market_validation.js data\research_emotion_history.json)
+if not exist "%~dp0data\research_posts.jsonl" if not exist "%~dp0data\research_emotion_history.json" ("%GIT%" add data.js market_validation.js)
 "%GIT%" commit -m "更新指数 %date% %time%" --allow-empty
 "%GIT%" pull --rebase
 "%GIT%" push

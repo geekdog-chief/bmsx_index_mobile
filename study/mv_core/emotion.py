@@ -38,7 +38,7 @@ def _is_valid_score(e):
     return isinstance(e, dict) and "fear" in e and "greed" in e
 
 
-def aggregate_window(posts, obs_date, store, diag=None):
+def aggregate_window(posts, obs_date, store, diag=None, coverage=None):
     """posts=[(platform, post)] → {"fear":v,"greed":v,"composite":v,"nScored":n} 或 None(缺失)。
 
     只统计窗口内、有 STORE 评分、非营销帖的帖子。两道完整性防线：
@@ -48,6 +48,11 @@ def aggregate_window(posts, obs_date, store, diag=None):
     """
     from .windows import WINDOW_DAYS
     per = {p: {"fear": [], "greed": [], "days": set()} for p in PLATFORMS}
+    # P0-2：覆盖判定来自采集台账（传 coverage 时）；否则回退按帖子日（兼容旧调用）
+    cov_days = None
+    if coverage is not None:
+        from .research_store import covered_days
+        cov_days = {p: set(covered_days(coverage, p, obs_date)) for p in PLATFORMS}
     n_scored = 0
     n_invalid = 0
     for plat, post in posts:
@@ -69,9 +74,14 @@ def aggregate_window(posts, obs_date, store, diag=None):
         n_scored += 1
     if diag is not None:
         diag["invalidScores"] = diag.get("invalidScores", 0) + n_invalid
-        diag["coverageDays"] = {p: len(per[p]["days"]) for p in PLATFORMS}
+        diag["coverageDays"] = ({p: len(cov_days[p]) for p in PLATFORMS}
+                                if cov_days is not None
+                                else {p: len(per[p]["days"]) for p in PLATFORMS})
     for p in PLATFORMS:
-        if len(per[p]["days"]) < WINDOW_DAYS:   # 覆盖不足 15 天 → 缺失
+        if cov_days is not None:
+            if len(cov_days[p]) < WINDOW_DAYS:   # 台账口径：ok 日不足 15 → 缺失
+                return None
+        elif len(per[p]["days"]) < WINDOW_DAYS:  # 回退口径
             return None
         if not per[p]["fear"]:
             return None
