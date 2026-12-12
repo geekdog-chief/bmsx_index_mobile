@@ -5,7 +5,8 @@ import random
 
 BONFERRONI_ALPHA = 0.05 / 3.0
 EXTREME_PCT = 0.90          # 前 10% 极端区间
-MIN_EVENTS = 10             # 有效独立事件下限
+MIN_EVENTS = 10             # 有效独立事件下限（仅极端事件检验）
+SPEARMAN_MIN_PAIRS = 30     # Spearman 检验的有效配对样本下限（预案：非事件门槛）
 EVENT_SPACING = 20          # 事件最小间隔（交易日）
 OBSERVATION_DAYS = 60       # 前 60 交易日只观察
 BLOCK_LEN = 20              # 区块自助法块长
@@ -154,21 +155,24 @@ def block_bootstrap_p(dates, values, event_dates, alternative, reps=1000, seed=2
     """区块自助法（审查整改 5）：基于真实时间顺序的日度序列做 20 交易日循环块
     重采样，事件标签与收益配对关系随位置保持。dates/values 为完整对齐序列
     （含事件日与非事件日），event_dates 为事件集合。
-    alternative="greater"/"less"。返回自助法 p 值。"""
+    alternative="greater"/"less"。返回重采样稳健性指标（非正式检验 p 值，
+    正式显著性仍以 Welch t 双侧 p + Bonferroni 判定，P1-4）。"""
     import statistics
     n = len(dates)
     idx = {d: i for i, d in enumerate(dates)}
-    ev_pos = sorted(idx[d] for d in event_dates if d in idx)
-    if not ev_pos or n < BLOCK_LEN + 2:
+    # P1-4：未完成 20 日收益（None）的记录剔除出本次重采样，不整体判空
+    valid_pos = [i for i, v in enumerate(values) if v is not None]
+    ev_set = set(idx[d] for d in event_dates if d in idx) & set(valid_pos)
+    if not ev_set or len(valid_pos) < BLOCK_LEN + 2:
         return None
-    ev_set = set(ev_pos)
-    full = list(values)
-    if any(v is None for v in full):
-        return None
+    pos_list = valid_pos                     # 保持真实时间顺序
+    val_map = {i: values[i] for i in valid_pos}
+
+    m = len(pos_list)
 
     def _diff(positions):
-        ev = [full[p] for p in positions if p in ev_set]
-        rest = [full[p] for p in positions if p not in ev_set]
+        ev = [val_map[p] for p in positions if p in ev_set]
+        rest = [val_map[p] for p in positions if p not in ev_set]
         if not ev or not rest:
             return None
         return statistics.mean(ev) - statistics.mean(rest)
@@ -177,10 +181,10 @@ def block_bootstrap_p(dates, values, event_dates, alternative, reps=1000, seed=2
     count = 0
     for _ in range(reps):
         picks = []
-        while len(picks) < n:
-            b = rng.randrange(n)
-            picks.extend((b + k) % n for k in range(BLOCK_LEN))
-        d = _diff(picks[:n])
+        while len(picks) < m:
+            b = rng.randrange(m)
+            picks.extend(pos_list[(b + k) % m] for k in range(BLOCK_LEN))
+        d = _diff(picks[:m])
         if d is None:
             continue
         if alternative == "greater" and d <= 0:

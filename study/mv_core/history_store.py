@@ -33,17 +33,28 @@ def load_history(path):
     raise ValueError(f"历史研究记录格式非法: {p}")
 
 
+def _is_missing(rec):
+    return bool(rec.get("missing"))
+
+
 def upsert_records(history_path, new_records):
-    """new_records: {date: record}。已存在的 date 不覆盖（冻结）；
-    新 date 写入。返回 (history, added, frozen)。"""
+    """new_records: {date: record}。冻结规则（P1-2）：
+    - 有效完整记录：永久冻结，不覆盖；
+    - 临时缺失记录（missing=True）：允许被后续补齐的重算结果替换；
+    - 新日期：写入。返回 (history, added, frozen, updated)。"""
     hist = load_history(history_path)
     recs = hist["records"]
-    added, frozen = [], []
+    added, frozen, updated = [], [], []
     for d, rec in sorted(new_records.items()):
-        if d in recs:
-            frozen.append(d)          # 历史已确认记录，不随缓存变化
-        else:
+        if d not in recs:
             recs[d] = rec
             added.append(d)
+        elif _is_missing(recs[d]) and not _is_missing(rec):
+            recs[d] = rec              # 缺失 → 有效：解冻更新
+            updated.append(d)
+        elif _is_missing(recs[d]) and _is_missing(rec):
+            frozen.append(d)           # 缺失 → 缺失：不重复写
+        else:
+            frozen.append(d)           # 有效 → 任意：冻结
     _atomic_write(hist, history_path)
-    return hist, added, frozen
+    return hist, added, frozen, updated

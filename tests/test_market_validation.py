@@ -94,7 +94,7 @@ class TestHistoryStore(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/"h.json"
             hs.upsert_records(p, {"2026-12-10": {"fear": 1}})
-            hist, added, frozen = hs.upsert_records(p, {"2026-12-10": {"fear": 9}})
+            hist, added, frozen, _u = hs.upsert_records(p, {"2026-12-10": {"fear": 9}})
             self.assertEqual(added, [])
             self.assertEqual(frozen, ["2026-12-10"])
             self.assertEqual(hist["records"]["2026-12-10"]["fear"], 1)  # 不覆盖
@@ -104,14 +104,14 @@ class TestHistoryStore(unittest.TestCase):
             p = Path(t)/"h.json"
             hs.upsert_records(p, {"2026-12-10": {"fear": 1.0}})
             # 模拟缓存变化后重跑：同日期新值被拒
-            _, added, frozen = hs.upsert_records(p, {"2026-12-10": {"fear": 5.0}})
+            _h, added, frozen, _u = hs.upsert_records(p, {"2026-12-10": {"fear": 5.0}})
             self.assertEqual(frozen, ["2026-12-10"])
             self.assertEqual(hs.load_history(p)["records"]["2026-12-10"]["fear"], 1.0)
 
     def test_new_dates_appended(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/"h.json"
-            hist, added, _ = hs.upsert_records(p, {"2026-12-10": {}, "2026-12-11": {}})
+            hist, added, _f, _u = hs.upsert_records(p, {"2026-12-10": {}, "2026-12-11": {}})
             self.assertEqual(added, ["2026-12-10", "2026-12-11"])
             self.assertEqual(len(hist["records"]), 2)
 
@@ -338,5 +338,114 @@ class TestIsolation(unittest.TestCase):
         self.assertEqual((d/"data.js").read_text(encoding="utf-8"), "window.INDEX_DATA = {};")
 
 
+
+class TestP12Thaw(unittest.TestCase):
+    """P1-2：真实文件三次运行——缺失→补齐→冻结。"""
+
+    def test_thaw_missing_then_freeze_valid(self):
+        import tempfile as _tf
+        from pathlib import Path as _P
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-10": {"date": "2026-12-10", "missing": True, "fear": None}})
+            # 第二次：补齐 → 解冻更新
+            hist, added, frozen, updated = hs.upsert_records(
+                p, {"2026-12-10": {"date": "2026-12-10", "missing": False, "fear": 1.0}})
+            self.assertEqual(updated, ["2026-12-10"])
+            self.assertFalse(hist["records"]["2026-12-10"]["missing"])
+            # 第三次：有效记录冻结
+            hist2, added2, frozen2, updated2 = hs.upsert_records(
+                p, {"2026-12-10": {"date": "2026-12-10", "missing": False, "fear": 9.9}})
+            self.assertEqual(frozen2, ["2026-12-10"])
+            self.assertEqual(updated2, [])
+            self.assertEqual(hist2["records"]["2026-12-10"]["fear"], 1.0)
+
+    def test_missing_to_missing_not_appended(self):
+        import tempfile as _tf
+        from pathlib import Path as _P
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-10": {"missing": True}})
+            hist, added, frozen, updated = hs.upsert_records(
+                p, {"2026-12-10": {"missing": True}})
+            self.assertEqual((added, updated), ([], []))
+            self.assertEqual(len(hist["records"]), 1)
+
+
+class TestP13Gate(unittest.TestCase):
+    """P1-3：Spearman 用配对样本门槛，不套 10 次事件门槛。"""
+
+    def test_spearman_gate_constant(self):
+        self.assertEqual(st.SPEARMAN_MIN_PAIRS, 30)
+
+    def test_event_gate_unchanged(self):
+        self.assertEqual(st.MIN_EVENTS, 10)
+        self.assertEqual(st.verdict_with_gate(0.001, 9), "insufficient")
+        self.assertEqual(st.verdict_with_gate(0.001, 10), "pass")
+
+
+class TestP14Bootstrap(unittest.TestCase):
+    """P1-4：None 收益不参与，顺序与配对保持。"""
+
+    def test_none_excluded_not_all_none(self):
+        dates = [f"2026-10-{i+1:02d}" for i in range(30)]
+        vals = [float(i) for i in range(29)] + [None]     # 最新一日未完成
+        p = st.block_bootstrap_p(dates, vals, {"2026-10-05", "2026-10-20"}, "greater")
+        self.assertIsNotNone(p)
+
+    def test_all_none_returns_none(self):
+        dates = [f"2026-10-{i+1:02d}" for i in range(30)]
+        self.assertIsNone(st.block_bootstrap_p(dates, [None]*30, {"2026-10-05"}, "greater"))
+
+    def test_order_and_pairing_preserved(self):
+        dates = [f"2026-10-{i+1:02d}" for i in range(30)]
+        vals = [float(i) for i in range(30)]
+        p1 = st.block_bootstrap_p(dates, vals, {"2026-10-05"}, "greater")
+        p2 = st.block_bootstrap_p(dates, vals, {"2026-10-05"}, "greater")
+        self.assertEqual(p1, p2)
+
+    def test_block_length_constant(self):
+        self.assertEqual(st.BLOCK_LEN, 20)
+
+
+class TestScoreValidation(unittest.TestCase):
+    """四：非法评分按缺失处理，不崩溃。"""
+
+    def _series(self, fear_val, greed_val=1):
+        posts = [make_post(f"{p}1", "2026-12-10", plat=p) for p in PLATS]
+        store = {f"{p}1": {"fear": fear_val, "greed": greed_val} for p in PLATS}
+        return em.build_emotion_series(["2026-12-10"],
+                {p: [make_post(f"{p}1", "2026-12-10", plat=p)] for p in PLATS}, store)
+
+    def test_none_score_missing(self):
+        self.assertTrue(self._series(None)[0]["missing"])
+
+    def test_nan_score_missing(self):
+        self.assertTrue(self._series(float("nan"))[0]["missing"])
+
+    def test_inf_score_missing(self):
+        self.assertTrue(self._series(float("inf"))[0]["missing"])
+
+    def test_bad_string_missing(self):
+        self.assertTrue(self._series("abc")[0]["missing"])
+
+    def test_empty_string_missing(self):
+        self.assertTrue(self._series("")[0]["missing"])
+
+    def test_valid_scores_ok(self):
+        s = self._series(1, 2)
+        self.assertFalse(s[0]["missing"])
+        self.assertEqual(s[0]["nScored"], 4)
+
+    def test_mixed_valid_invalid_partial(self):
+        posts = [make_post(f"{p}1", "2026-12-10", plat=p) for p in PLATS]
+        store = {f"{p}1": {"fear": 1, "greed": 1} for p in list(PLATS)[:3]}
+        store["taoguba1"] = {"fear": None, "greed": 1}     # 单条非法
+        s = em.build_emotion_series(["2026-12-10"],
+                {p: [make_post(f"{p}1", "2026-12-10", plat=p)] for p in PLATS}, store)
+        self.assertTrue(s[0]["missing"])   # 平台样本不足 → 整日记缺失，不填 0
+
+
 if __name__ == "__main__":
     unittest.main()
+

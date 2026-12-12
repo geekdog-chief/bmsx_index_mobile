@@ -96,7 +96,7 @@ def main(argv=None):
                     for n, s in sec_aggs.items()},
         "confirmedAt": dt.datetime.now().isoformat(timespec="seconds"),
     }
-    hist, added, frozen = hs.upsert_records(hist_path, new_records)
+    hist, added, frozen, updated = hs.upsert_records(hist_path, new_records)
     records = hist["records"]
 
     # 2) 行情：标准化基准=研究区间首个有效价格（整改 10）；marketDate 取真实可用日（整改 8）
@@ -201,7 +201,7 @@ def main(argv=None):
         "cacheSources": len(cache), "storeEntries": len(store),
         "pricesLoaded": sorted(prices.keys()),
         "pricesMissing": sorted(set(loaders.ETF_MAP) - set(prices)),
-        "historyRecords": len(records), "historyAdded": added, "historyFrozen": frozen,
+        "historyRecords": len(records), "historyAdded": added, "historyFrozen": frozen, "historyUpdated": updated,
         "sectorMapping": "RESEARCH_SECTORS 细映射（sector_catalog 细分板块逐一对应）",
         "constituentWeights": "unavailable",
         "emotionMissingDays": sum(1 for e in emotion_series if e["missing"]),

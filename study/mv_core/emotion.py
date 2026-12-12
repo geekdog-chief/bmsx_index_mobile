@@ -9,6 +9,23 @@ from .loaders import PLATFORMS
 SCALE_MAX = 3
 
 
+def _clean_score(v):
+    """合法评分→float；None/NaN/±Inf/非法字符串→None（按缺失处理，不填0）。"""
+    import math
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        f = float(v)
+        return f if math.isfinite(f) else None
+    if isinstance(v, str):
+        try:
+            f = float(v)
+        except ValueError:
+            return None
+        return f if math.isfinite(f) else None
+    return None
+
+
 def _is_valid_score(e):
     return isinstance(e, dict) and "fear" in e and "greed" in e
 
@@ -28,8 +45,11 @@ def aggregate_window(posts, obs_date, store):
             continue
         if not in_window(str(post.get("publishTime", "")), obs_date):
             continue
-        per[plat]["fear"].append(float(e["fear"]))
-        per[plat]["greed"].append(float(e["greed"]))
+        f, g = _clean_score(e["fear"]), _clean_score(e["greed"])
+        if f is None or g is None:
+            continue                          # 非法评分按缺失跳过，单条不崩溃
+        per[plat]["fear"].append(f)
+        per[plat]["greed"].append(g)
         n_scored += 1
     f_means, g_means = [], []
     for p in PLATFORMS:
