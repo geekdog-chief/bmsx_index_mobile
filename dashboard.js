@@ -319,3 +319,170 @@
   bindTabs();
   if (DATA.updatedAt) setState("ok", "数据已更新");
 })();
+
+/* ===== 市场验证（数据源：window.MV_DATA，由 market_validation.js 注入，网络优先） ===== */
+(function () {
+  const MV = window.MV_DATA || null;
+  const A = (id) => document.getElementById(id);
+  if (!A("p-mv")) return;
+  if (!MV) { A("mv-progress").innerHTML = "<p>研究数据未生成或加载失败，显示最后可用版本。</p>"; return; }
+
+  const esc2 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const W = 340, H = 180, PAD = { l: 34, r: 34, t: 10, b: 22 };
+  const iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
+
+  function lineSvg(series, opts) {
+    // series: [{date, v, missing}] 单轴折线；缺失断档不连线
+    const vs = series.filter((p) => p.v != null && !p.missing);
+    if (vs.length < 2) return "<p class='sub'>数据积累中</p>";
+    const vmin = Math.min(...vs.map((p) => p.v)), vmax = Math.max(...vs.map((p) => p.v));
+    const span = (vmax - vmin) || 1;
+    const x = (i) => PAD.l + (i / (series.length - 1)) * iw;
+    const y = (v) => PAD.t + (1 - (v - vmin) / span) * ih;
+    let d = "", pen = false, gapMark = "";
+    series.forEach((p, i) => {
+      if (p.v == null || p.missing) { pen = false; gapMark += "<circle cx='" + x(i) + "' cy='" + (H - PAD.b) + "' r='1.6' fill='#c0392b'/>"; return; }
+      d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1);
+      pen = true;
+    });
+    return "<svg viewBox='0 0 " + W + " " + H + "' class='mv-svg'>" +
+      "<line x1='" + PAD.l + "' y1='" + (H - PAD.b) + "' x2='" + (W - PAD.r) + "' y2='" + (H - PAD.b) + "' stroke='#888' stroke-width='0.5'/>" +
+      "<path d='" + d + "' fill='none' stroke='" + (opts.color || "#2980b9") + "' stroke-width='1.6'/>" +
+      gapMark + "</svg>";
+  }
+
+  function dualChart(el, days, emo, price) {
+    // 左轴情绪 0-100，右轴价格标准化；双折线 + 缺失断档标记
+    const n = days.length;
+    if (n < 2) { el.innerHTML = "<p class='sub'>数据积累中</p>"; return; }
+    const x = (i) => PAD.l + (i / (n - 1)) * iw;
+    const yE = (v) => PAD.t + (1 - v / 100) * ih;
+    const pv = price.map((p) => p.norm).filter((v) => v != null);
+    const pmin = Math.min(...pv, 100), pmax = Math.max(...pv, 100);
+    const pspan = (pmax - pmin) || 1;
+    const yP = (v) => PAD.t + (1 - (v - pmin) / pspan) * ih;
+    let dE = "", penE = false, dP = "", penP = false, dots = "";
+    days.forEach((d, i) => {
+      const e = emo[i];
+      if (e && e.fear != null && !e.missing) { dE += (penE ? "L" : "M") + x(i).toFixed(1) + " " + yE(e.fear).toFixed(1); penE = true; }
+      else penE = false;
+      const pr = price[i];
+      if (pr && pr.norm != null) { dP += (penP ? "L" : "M") + x(i).toFixed(1) + " " + yP(pr.norm).toFixed(1); penP = true; }
+      else { penP = false; dots += "<circle cx='" + x(i) + "' cy='" + (H - PAD.b) + "' r='1.5' fill='#c0392b'/>"; }
+    });
+    el.innerHTML = "<svg viewBox='0 0 " + W + " " + H + "' class='mv-svg'>" +
+      "<line x1='" + PAD.l + "' y1='" + (H - PAD.b) + "' x2='" + (W - PAD.r) + "' y2='" + (H - PAD.b) + "' stroke='#888' stroke-width='0.5'/>" +
+      "<path d='" + dE + "' fill='none' stroke='#c0392b' stroke-width='1.6'/>" +
+      "<path d='" + dP + "' fill='none' stroke='#27ae60' stroke-width='1.6' stroke-dasharray='4 2'/>" +
+      dots + "</svg>" +
+      "<div class='mv-legend'><span style='color:#c0392b'>— Fear（左轴0-100）</span> " +
+      "<span style='color:#27ae60'>- - 价格标准化（右轴，基准=100）</span> <span style='color:#c0392b'>· 缺失</span></div>";
+  }
+
+  const emoByDate = {}; MV.emotionSeries.forEach((e) => (emoByDate[e.date] = e));
+
+  let range = "30", etf = "hs300";
+  function sliceDates() {
+    const ds = MV.emotionSeries.map((e) => e.date);
+    if (range === "all") return ds;
+    return ds.slice(-parseInt(range, 10));
+  }
+  function priceFor(key) {
+    const ms = MV.marketSeries[key];
+    if (!ms) return [];
+    return ms.data;
+  }
+  function compositeChart(el, days, emo, price) {
+    // C3：Composite(-100~+100 左轴) vs 沪深300标准化价(右轴) 肉眼叠加
+    const n = days.length;
+    if (n < 2) { el.innerHTML = "<p class='sub'>数据积累中</p>"; return; }
+    const x = (i) => PAD.l + (i / (n - 1)) * iw;
+    const yC = (v) => PAD.t + (1 - (v + 100) / 200) * ih;
+    const pv = price.map((p) => p.norm).filter((v) => v != null);
+    const pmin = Math.min(...pv, 100), pmax = Math.max(...pv, 100);
+    const pspan = (pmax - pmin) || 1;
+    const yP = (v) => PAD.t + (1 - (v - pmin) / pspan) * ih;
+    let dC = "", penC = false, dP = "", penP = false;
+    days.forEach((d, i) => {
+      const e = emo[i];
+      if (e && e.composite != null && !e.missing) { dC += (penC ? "L" : "M") + x(i).toFixed(1) + " " + yC(e.composite).toFixed(1); penC = true; }
+      else penC = false;
+      const pr = price[i];
+      if (pr && pr.norm != null) { dP += (penP ? "L" : "M") + x(i).toFixed(1) + " " + yP(pr.norm).toFixed(1); penP = true; }
+      else penP = false;
+    });
+    el.innerHTML = "<svg viewBox='0 0 " + W + " " + H + "' class='mv-svg'>" +
+      "<line x1='" + PAD.l + "' y1='" + (H - PAD.b) + "' x2='" + (W - PAD.r) + "' y2='" + (H - PAD.b) + "' stroke='#888' stroke-width='0.5'/>" +
+      "<line x1='" + PAD.l + "' y1='" + yC(0) + "' x2='" + (W - PAD.r) + "' y2='" + yC(0) + "' stroke='#bbb' stroke-width='0.5' stroke-dasharray='2 2'/>" +
+      "<path d='" + dC + "' fill='none' stroke='#8e44ad' stroke-width='1.6'/>" +
+      "<path d='" + dP + "' fill='none' stroke='#27ae60' stroke-width='1.4' stroke-dasharray='4 2'/></svg>" +
+      "<div class='mv-legend'><span style='color:#8e44ad'>— Composite（左轴 -100~+100）</span> " +
+      "<span style='color:#27ae60'>- - 沪深300标准化（右轴）</span></div>";
+  }
+  function renderA() {
+    const days = sliceDates();
+    const price = priceFor("hs300").filter((p) => days.includes(p.date));
+    const pmap = {}; price.forEach((p) => (pmap[p.date] = p));
+    dualChart(A("mv-chart-a"), days, days.map((d) => emoByDate[d]), days.map((d) => pmap[d] || { norm: null }));
+    compositeChart(A("mv-chart-c"), days, days.map((d) => emoByDate[d]), days.map((d) => pmap[d] || { norm: null }));
+    const last = days[days.length - 1], e = emoByDate[last] || {};
+    A("mv-tip-a").innerHTML = "<b>" + esc2(last) + "</b> Fear " + (e.fear ?? "—") + " · Greed " +
+      (e.greed ?? "—") + " · Composite " + (e.composite ?? "—") + (e.missing ? " · <i>数据缺失</i>" : "");
+  }
+  function renderB() {
+    const days = sliceDates();
+    const pmap = {}; priceFor(etf).forEach((p) => (pmap[p.date] = p));
+    dualChart(A("mv-chart-b"), days, days.map((d) => emoByDate[d]), days.map((d) => pmap[d] || { norm: null }));
+    const last = days[days.length - 1], e = emoByDate[last] || {};
+    A("mv-tip-b").innerHTML = "<b>" + esc2(last) + "</b> " + esc2(MV.marketSeries[etf].name) + " · " +
+      "Fear " + (e.fear ?? "—") + " · Greed " + (e.greed ?? "—") + (e.missing ? " · <i>数据缺失</i>" : "");
+  }
+  function renderEvents() {
+    const ev = MV.events || {};
+    const row = (e, kind) => "<tr><td>" + esc2(e.date) + "</td><td>" + kind + "</td><td>" +
+      (e.pct != null ? Math.round(e.pct * 100) + "%" : "—") + "</td></tr>";
+    let h = "<table class='mv-table'><tr><th>日期</th><th>类型</th><th>历史分位</th></tr>";
+    (ev.fear && ev.fear.raw || []).forEach((e) => (h += row(e, "恐惧极端")));
+    (ev.greed && ev.greed.raw || []).forEach((e) => (h += row(e, "贪婪极端")));
+    h += "</table>";
+    h += "<p class='sub'>恐惧有效独立事件 " + (ev.fear ? ev.fear.validCount : 0) + " 次 · 贪婪 " +
+         (ev.greed ? ev.greed.validCount : 0) + " 次（门槛 10 次，前 60 交易日不判定）</p>";
+    A("mv-events").innerHTML = h;
+  }
+  function renderProgress() {
+    const c = MV.coverage || {}, s = MV.statistics || {}, ov = s.overallVerdict || {};
+    const days = (MV.emotionSeries || []).length;
+    A("mv-progress").innerHTML =
+      "<p>研究进度：<b>" + days + "</b> 个交易日（60 日基线" + (days >= 60 ? "✓" : "未达") +
+      " · 180 日正式检验" + (days >= 180 ? "✓" : "未达") + "）</p>" +
+      "<p>三项检验：" + (ov.passes || 0) + "/3 通过（Bonferroni α=" + (s.bonferroniAlpha || 0.0167).toFixed(4) +
+      "）→ <b>" + esc2(ov.conclusion || "observing") + "</b>" + (ov.gateComplete ? "" : "（事件数不足，数据积累中）") + "</p>";
+  }
+  function renderCoverage() {
+    const c = MV.coverage || {};
+    A("mv-coverage").innerHTML = "<table class='mv-table'>" +
+      "<tr><td>情绪区间</td><td>" + esc2(c.emotionStart) + " ~ " + esc2(c.emotionEnd) + "</td></tr>" +
+      "<tr><td>行情区间</td><td>" + esc2(c.priceStart) + " ~ " + esc2(c.priceEnd) + "</td></tr>" +
+      "<tr><td>匹配交易日</td><td>" + (c.matchedTradingDays ?? 0) + "</td></tr>" +
+      "<tr><td>情绪缺失日</td><td>" + (c.missingEmotionDays ?? 0) + "</td></tr>" +
+      "<tr><td>行情缺失日</td><td>" + (c.missingPriceDays ?? 0) + "</td></tr>" +
+      "<tr><td>生成时间</td><td>" + esc2(MV.generatedAt) + "</td></tr></table>";
+  }
+  // ETF 选择器
+  const sel = A("mv-etf");
+  Object.keys(MV.marketSeries || {}).forEach((k) => {
+    const b = document.createElement("button");
+    b.className = "subtab" + (k === etf ? " on" : "");
+    b.textContent = MV.marketSeries[k].name;
+    b.onclick = () => { etf = k; renderB();
+      sel.querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on"); };
+    sel.appendChild(b);
+  });
+  A("mv-range").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    range = b.dataset.r;
+    A("mv-range").querySelectorAll("button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); renderA(); renderB();
+  });
+  renderA(); renderB(); renderEvents(); renderProgress(); renderCoverage();
+})();

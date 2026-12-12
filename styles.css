@@ -124,3 +124,13 @@ header.brand small{font-size:11px}
 .tcard .tval{font-size:26px}
 .note{font-size:11px}
 }
+
+/* ===== 市场验证 ===== */
+.mv-chart svg, svg.mv-svg { width: 100%; height: auto; display: block; }
+.mv-tip { font-size: 13px; margin-top: 6px; }
+.mv-legend { font-size: 11px; margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.mv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mv-table th, .mv-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eee; }
+.subtabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.subtab { padding: 4px 10px; border: 1px solid #ccc; background: #fafafa; border-radius: 4px; font-size: 13px; cursor: pointer; }
+.subtab.on { background: #2980b9; color: #fff; border-color: #2980b9; }

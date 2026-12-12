@@ -28,6 +28,7 @@
     <button class="tab on" data-p="p-all">总览</button>
     <button class="tab" data-p="p-trend">走势</button>
     <button class="tab" data-p="p-ref">参考</button>
+    <button class="tab" data-p="p-mv">市场验证</button>
   </div>
 
   <div class="panel on" id="p-all">
@@ -96,6 +97,31 @@
 
 </div>
 <script src="data.js"></script>
+
+  <div class="panel" id="p-mv">
+    <h2>市场验证</h2>
+    <p class="sub">研究级口径：严格 15 自然日窗重算，无产品兜底 · 样本不足只显示进度，不预下结论</p>
+    <div class="card" id="mv-progress"></div>
+    <div class="card">
+      <div class="subtabs" id="mv-range">
+        <button class="subtab on" data-r="30">30日</button>
+        <button class="subtab" data-r="60">60日</button>
+        <button class="subtab" data-r="all">全部</button>
+      </div>
+      <div id="mv-chart-a" class="mv-chart"></div>
+      <div id="mv-tip-a" class="mv-tip"></div>
+      <div id="mv-chart-c" class="mv-chart"></div>
+      <p class="sub">Composite 与大盘标准化叠加（C3 肉眼对照，样本 ≥60 日后可读）</p>
+    </div>
+    <div class="card">
+      <div class="subtabs" id="mv-etf"></div>
+      <div id="mv-chart-b" class="mv-chart"></div>
+      <div id="mv-tip-b" class="mv-tip"></div>
+    </div>
+    <div class="card"><h3>极端事件</h3><div id="mv-events"></div></div>
+    <div class="card"><h3>数据覆盖</h3><div id="mv-coverage"></div></div>
+  </div>
+<script src="market_validation.js"></script>
 <script src="dashboard.js"></script>
 <script>
 if ("serviceWorker" in navigator) {

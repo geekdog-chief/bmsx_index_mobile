@@ -446,6 +446,28 @@ class TestScoreValidation(unittest.TestCase):
         self.assertTrue(s[0]["missing"])   # 平台样本不足 → 整日记缺失，不填 0
 
 
+
+class TestFrontendContract(unittest.TestCase):
+    """前端契约：emit 包装 + tab 存在（防本次回归）。"""
+
+    def test_emit_wrapper(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = build_payload(generated_at="x", market_date="2026-12-10", coverage={},
+                              emotion_series=[], market_series={}, forward_returns=[],
+                              events={}, statistics={}, sectors={}, diagnostics={})
+            atomic_write(p, Path(t)/"mv.js")
+            raw = (Path(t)/"mv.js").read_text(encoding="utf-8")
+            self.assertTrue(raw.startswith("window.MV_DATA = "))
+            self.assertTrue(raw.endswith(";"))
+
+    def test_dashboard_has_mv_tab(self):
+        html = (REPO/"dashboard.html").read_text(encoding="utf-8")
+        self.assertIn('data-p="p-mv"', html)
+        self.assertIn('market_validation.js', html)
+        self.assertIn('mv-chart-c', html)
+
+
 if __name__ == "__main__":
     unittest.main()
+
 

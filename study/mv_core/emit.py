@@ -33,10 +33,12 @@ def atomic_write(payload, target_path):
     target = Path(target_path)
     fd, tmp = tempfile.mkstemp(dir=str(target.parent), prefix=".mv_", suffix=".tmp")
     try:
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        json.loads(body)                           # 自校验（包装前纯 JSON）
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
-        with open(tmp, encoding="utf-8") as fh:   # 自校验
-            json.load(fh)
+            fh.write("window.MV_DATA = " + body + ";")
+        with open(tmp, encoding="utf-8") as fh:    # 校验包装后可还原
+            json.loads(fh.read().removeprefix("window.MV_DATA = ").removesuffix(";"))
         os.replace(tmp, str(target))
     except Exception:
         try: os.unlink(tmp)
