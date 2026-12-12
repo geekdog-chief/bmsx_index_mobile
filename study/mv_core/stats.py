@@ -173,8 +173,8 @@ def block_bootstrap_p(dates, values, event_dates, alternative, reps=1000, seed=2
     for _ in range(reps):
         picks = []
         while len(picks) < n:
-            b = rng.randrange(n)
-            picks.extend((b + k) % n for k in range(BLOCK_LEN))
+            b = rng.randrange(n - BLOCK_LEN + 1)   # 七 批：非循环块，真实连续20交易日
+            picks.extend(b + k for k in range(BLOCK_LEN))
         ev, rest = [], []
         for p in picks[:n]:
             v = values[p]

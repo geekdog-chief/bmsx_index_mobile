@@ -213,14 +213,14 @@ def main(argv=None):
 
     fear_set = {e["date"] for e in fear_valid}
     sample = [r20[d] for d in fear_set if d in r20]
-    rest = [v for d, v in r20.items() if d not in fear_set]
+    rest = list(r20.values())   # 6.1 批：对照组=全样本无条件均值（含事件段）
     t1 = st.welch_t(sample, rest)
     t1_boot = st.block_bootstrap_p(dates, [r20.get(d) for d in dates], fear_set, "greater")
     t1v = st.verdict_with_gate(t1.get("p"), len(sample))
 
     greed_set = {e["date"] for e in greed_valid}
     sample_g = [r20[d] for d in greed_set if d in r20]
-    rest_g = [v for d, v in r20.items() if d not in greed_set]
+    rest_g = list(r20.values())   # 6.1 批：全样本无条件均值
     t2 = st.welch_t(sample_g, rest_g)
     t2_boot = st.block_bootstrap_p(dates, [r20.get(d) for d in dates], greed_set, "less")
     t2v = st.verdict_with_gate(t2.get("p"), len(sample_g))
