@@ -19,7 +19,8 @@ sys.path.insert(0, str(REPO / "study"))
 
 from mv_core import loaders, emotion as em, returns as rt, stats as st  # noqa: E402
 from mv_core.emit import build_payload, atomic_write                     # noqa: E402
-from mv_core import history_store as hs                                  # noqa: E402
+from mv_core import history_store as hs
+from mv_core import research_store as rs                                  # noqa: E402
 import trading_calendar as cal                                           # noqa: E402
 
 RESEARCH_START = "2026-11-25"
@@ -48,9 +49,9 @@ def _research_sector_posts(cache):
     return out
 
 
-def _compute_day(obs_date, pool, store):
+def _compute_day(obs_date, pool, store, diag=None):
     flat = [(p, x) for p, lst in pool.items() for x in lst]
-    return em.aggregate_window(flat, obs_date, store)
+    return em.aggregate_window(flat, obs_date, store, diag=diag)
 
 
 def _finite(x):
@@ -74,11 +75,29 @@ def main(argv=None):
     if market_date < RESEARCH_START:
         raise RuntimeError(f"市场观察日 {market_date} 早于研究起点")
 
+    # 0) 研究原始数据留存同步（P0-1）：cache → JSONL 按 id 去重，保留 ≥40 日
+    rs_path = root / "data" / "research_posts.jsonl"
+    rs_added, rs_removed = rs.sync(cache, rs_path, today)
+    records_all = rs.load_records(rs_path)
+
     # 1) 当日研究情绪严格计算 → 历史 upsert（已确认日期冻结，整改 2）
-    pool = _collect_platform_posts(cache)
-    sec_pool = _research_sector_posts(cache)
+    # 数据源 = research_store 留存（可证明覆盖），不用裸 cache 充数
+    pool = {}
+    for rec in records_all.values():
+        pool.setdefault(rec.get("platform") or "unknown", []).append(rec)
+    sec_pool = {name: [] for name in loaders.FORMAL_SECTOR_NAMES}
+    code2sec = loaders.load_catalog_code_map()
+    for rec in records_all.values():
+        sec = code2sec.get(str(rec.get("sourceCode", "")))
+        if not sec:
+            continue
+        for name, cfg in loaders.RESEARCH_SECTORS.items():
+            if sec in cfg["catalog_sectors"]:
+                sec_pool[name].append((rec.get("platform") or "unknown", rec))
+                break
     new_records = {}
-    agg = _compute_day(market_date, pool, store)
+    _diag = {}
+    agg = _compute_day(market_date, pool, store, diag=_diag)
     sec_aggs = {}
     for name, posts in sec_pool.items():
         plat_posts = defaultdict(list)
@@ -118,15 +137,25 @@ def main(argv=None):
                 if m:
                     forward_rows.append({"etf": key, "date": d, **m})
 
-    # 3) 冻结历史 → 对齐序列（仅历史内日期，不再依赖当前 cache 重建，整改 2）
-    dates = sorted(d for d in records if d >= RESEARCH_START)
+    # 3) 冻结历史 → 对齐序列。交易日真值 = 沪深300 行情 CSV 的有效日期
+    #    （审查四：2027 年日历退化为工作日时不得冒充真实交易日；calendarMode 标记回退）
+    hs_dates = price_dates.get("hs300", set())
+    cal_days = set()
+    _d0 = dt.date.fromisoformat(RESEARCH_START)
+    while _d0 <= today:
+        if cal.is_trading_day(_d0.isoformat()):
+            cal_days.add(_d0.isoformat())
+        _d0 += dt.timedelta(days=1)
+    dates_all = sorted(d for d in records if d >= RESEARCH_START)
+    dates = [d for d in dates_all if d in cal_days and (not hs_dates or d in hs_dates)]
+    calendar_mode = ("official-2025-2026" if max(dates, default=today_s)[:4] <= "2026"
+                     else "fallback-weekday-warning")
     emotion_series = [records[d] for d in dates]
     fear_vals = [e["fear"] for e in emotion_series]
     greed_vals = [e["greed"] for e in emotion_series]
     comp_vals = [e["composite"] for e in emotion_series]
 
     # marketDate/matched 按真实数据可用性（整改 8/9）
-    hs_dates = price_dates.get("hs300", set())
     matched = [d for d in dates if not records[d]["missing"] and d in hs_dates]
     market_date_avail = matched[-1] if matched else None
 
@@ -165,25 +194,30 @@ def main(argv=None):
     t2v = st.verdict_with_gate(t2.get("p"), len(sample_g))
 
     xs, ys = [], []
-    for e in emotion_series:
+    for e in emotion_series[st.OBSERVATION_DAYS:]:   # P1-5：前 60 观察日不进正式检验
         v = next_ret.get(e["date"])
         if e["composite"] is not None and v is not None:
             xs.append(e["composite"]); ys.append(v)
     t3 = st.spearman(xs, ys)
-    t3v = st.verdict_with_gate(t3.get("p"), len(xs))   # 样本以配对数计门槛
+    t3v = ("insufficient" if t3.get("p") is None    # P1-3：不套事件门槛，可计算即可
+           else ("pass" if t3["p"] < st.BONFERRONI_ALPHA else "fail"))
 
     passes = sum(1 for v in (t1v, t2v, t3v) if v == "pass")
     all_gated = all(v != "insufficient" for v in (t1v, t2v, t3v))
+    formal_ready = len(dates) >= st.FORMAL_DAYS          # P0-3：180 真实交易日
+    t1_boot_out = t1_boot or {"oppositeSignRate": None, "validReps": 0}
+    t2_boot_out = t2_boot or {"oppositeSignRate": None, "validReps": 0}
     statistics_out = {
         "bonferroniAlpha": st.BONFERRONI_ALPHA, "observationDays": st.OBSERVATION_DAYS,
+        "formalDays": st.FORMAL_DAYS, "tradingDays": len(dates),
         "minEvents": st.MIN_EVENTS, "eventSpacing": st.EVENT_SPACING, "blockLength": st.BLOCK_LEN,
-        "test1_fear_contrarian": {**t1, "nEvents": len(sample), "bootstrapP": t1_boot, "verdict": t1v},
-        "test2_greed_reversal": {**t2, "nEvents": len(sample_g), "bootstrapP": t2_boot, "verdict": t2v},
+        "test1_fear_contrarian": {**t1, "nEvents": len(sample), "bootstrap": t1_boot_out, "verdict": t1v},
+        "test2_greed_reversal": {**t2, "nEvents": len(sample_g), "bootstrap": t2_boot_out, "verdict": t2v},
         "test3_composite_nextday_spearman": {**t3, "nPairs": len(xs), "verdict": t3v},
         "overallVerdict": {
-            "passes": passes, "needed": 2, "gateComplete": all_gated,
-            "conclusion": ("effective" if (all_gated and passes >= 2) else
-                           "not_effective" if all_gated else "observing"),
+            "passes": passes, "needed": 2, "gateComplete": all_gated, "formalReady": formal_ready,
+            "conclusion": ("effective" if (formal_ready and all_gated and passes >= 2) else
+                           "not_effective" if (formal_ready and all_gated) else "observing"),
         },
     }
 
@@ -206,6 +240,10 @@ def main(argv=None):
         "constituentWeights": "unavailable",
         "emotionMissingDays": sum(1 for e in emotion_series if e["missing"]),
         "researchStart": RESEARCH_START, "build": "study/build_market_validation.py",
+        "calendarMode": calendar_mode,
+        "invalidScores": _diag.get("invalidScores", 0),
+        "coverageDays": _diag.get("coverageDays", {}),
+        "researchStore": {"added": rs_added, "removed": rs_removed, "path": "data/research_posts.jsonl"},
     }
 
     payload = build_payload(

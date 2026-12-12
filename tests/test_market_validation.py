@@ -15,6 +15,7 @@ sys.path.insert(0, str(REPO))
 from mv_core import loaders, windows, emotion as em, returns as rt, stats as st
 from mv_core.emit import build_payload, atomic_write
 from mv_core import history_store as hs
+from pathlib import Path as _P
 
 PLATS = ("ths", "eastmoney", "sina", "taoguba")
 
@@ -23,6 +24,14 @@ def make_post(pid, day, plat="ths", hour=10, code="300750"):
     return {"id": pid, "title": pid, "platform": plat, "sourceCode": code,
             "publishTime": f"{day}T{hour:02d}:00:00"}
 
+
+
+def pool15(plat="ths", base="2026-11-26", code="300750"):
+    """15 个不同自然日各 1 帖（覆盖证明通过的最小集）。"""
+    import datetime as _dt
+    d0 = _dt.date.fromisoformat(base)
+    return [make_post(f"{plat}{i}", (d0 + _dt.timedelta(days=i)).isoformat(), plat=plat, code=code)
+            for i in range(15)]
 
 def make_store_array(posts, fear=1, greed=1, marketing=False):
     """生产真实格式：JSON 数组，每项含 id（整改 1）。"""
@@ -122,24 +131,37 @@ class TestCalc(unittest.TestCase):
         return {p: [make_post(f"{p}1", day, plat=p)] for p in PLATS}, store_dict(make_store_array(posts))
 
     def test_strict_15d_window(self):
-        p_in = make_post("x", "2026-11-26")
-        p_out = make_post("y", "2026-11-25")
-        s = em.build_emotion_series(["2026-12-10"],
-                {p: [p_in] for p in PLATS}, store_dict(make_store_array([p_in, p_out])))
+        # P0-1：覆盖证明——每平台窗口内 ≥15 个不同自然日才算完整
+        pools, posts = {}, []
+        for p in PLATS:
+            pp = pool15(p)
+            pools[p] = pp
+            posts += pp
+        s = em.build_emotion_series(["2026-12-10"], pools, store_dict(make_store_array(posts)))
         self.assertFalse(s[0]["missing"])
-        self.assertEqual(s[0]["nScored"], 4)
+        self.assertEqual(s[0]["nScored"], 60)
+
+    def test_incomplete_coverage_is_missing(self):
+        # 只有几天数据 → 不得当作完整 15 天窗口
+        pools = {p: pool15(p)[:5] for p in PLATS}
+        posts = [x for v in pools.values() for x in v]
+        s = em.build_emotion_series(["2026-12-10"], pools, store_dict(make_store_array(posts)))
+        self.assertTrue(s[0]["missing"])
 
     def test_no_fallback_values(self):
-        s = em.build_emotion_series(["2026-12-10"], {"ths": [make_post("z", "2026-12-09")]}, {})
+        pools = {p: pool15(p)[:5] for p in PLATS}   # 覆盖不足 → 缺失；绝不兜 30/60 天
+        s = em.build_emotion_series(["2026-12-10"], pools, {})
         self.assertTrue(s[0]["missing"])
 
     def test_no_future_posts(self):
-        p_future = make_post("f", "2026-12-11")
-        p_now = make_post("n", "2026-12-10")
-        s = em.build_emotion_series(["2026-12-10"],
-                {p: [p_now, p_future] for p in PLATS},
-                store_dict(make_store_array([p_now] * 4 + [p_future] * 4)))
-        self.assertEqual(s[0]["nScored"], 4)
+        pools, posts = {}, []
+        for p in PLATS:
+            pp = pool15(p) + [make_post(f"fx{p}", "2026-12-11", plat=p)]
+            pools[p] = pp
+            posts += pp[:-1]
+        s = em.build_emotion_series(["2026-12-10"], pools,
+                store_dict(make_store_array(posts)))   # 未来帖无评分也不进窗
+        self.assertEqual(s[0]["nScored"], 60)
 
     def test_percentile_excludes_current(self):
         pcts = st.expanding_percentile([10, 20, 30, 40, 50])
@@ -172,9 +194,9 @@ class TestCalc(unittest.TestCase):
         self.assertAlmostEqual(st.BONFERRONI_ALPHA, 0.016666, places=5)
 
     def test_missing_not_zero(self):
-        s = em.build_emotion_series(["2026-12-10"],
-                {p: [make_post(f"{p}m", "2026-12-10")] for p in PLATS},
-                {f"{p}m": {"fear": None} for p in PLATS})
+        pools = {p: pool15(p) for p in PLATS}
+        store = {x["id"]: {"fear": None} for v in pools.values() for x in v}
+        s = em.build_emotion_series(["2026-12-10"], pools, store)
         self.assertTrue(s[0]["missing"])
 
 
@@ -209,14 +231,29 @@ class TestBlockBootstrap(unittest.TestCase):
     def test_deterministic_and_shape(self):
         dates = [f"2026-10-{i+1:02d}" for i in range(30)]
         vals = [float(i % 7) for i in range(30)]
-        p1 = st.block_bootstrap_p(dates, vals, {"2026-10-05", "2026-10-20"}, "greater")
-        p2 = st.block_bootstrap_p(dates, vals, {"2026-10-05", "2026-10-20"}, "greater")
-        self.assertEqual(p1, p2)          # 确定性
-        self.assertTrue(0.0 <= p1 <= 1.0)
+        r1 = st.block_bootstrap_p(dates, vals, {"2026-10-05", "2026-10-20"}, "greater")
+        r2 = st.block_bootstrap_p(dates, vals, {"2026-10-05", "2026-10-20"}, "greater")
+        self.assertEqual(r1, r2)                    # 确定性
+        self.assertIn("oppositeSignRate", r1)
+        self.assertIn("validReps", r1)
+        self.assertTrue(0.0 <= r1["oppositeSignRate"] <= 1.0)
+        self.assertTrue(r1["validReps"] > 0)
 
-    def test_none_returns(self):
+    def test_none_in_middle_not_compressed(self):
+        # P1-6：缺失收益原位跳过，不压缩序列，块仍对应真实连续交易日
+        dates = [f"2026-10-{i+1:02d}" for i in range(30)]
+        vals = [float(i) for i in range(30)]
+        vals[15] = None                              # 中间一日未完成
+        r = st.block_bootstrap_p(dates, vals, {"2026-10-05", "2026-10-20"}, "greater")
+        self.assertIsNotNone(r)
+        self.assertTrue(r["validReps"] > 0)
+
+    def test_all_none_returns_none(self):
         dates = [f"2026-10-{i+1:02d}" for i in range(30)]
         self.assertIsNone(st.block_bootstrap_p(dates, [None]*30, {"2026-10-05"}, "greater"))
+
+    def test_block_length_constant(self):
+        self.assertEqual(st.BLOCK_LEN, 20)
 
 
 class TestSectorMapping(unittest.TestCase):
@@ -298,8 +335,16 @@ class TestIsolation(unittest.TestCase):
 
     def _make_repo(self, d, prices=True):
         (d/"data").mkdir(parents=True, exist_ok=True)
-        posts = [make_post(f"a{p}", "2026-12-10", plat=p) for p in PLATS]   # 四平台齐全才有效
-        cache = {f"{p}:x": {"posts": [pp]} for p, pp in zip(PLATS, posts)}
+        # 每平台 15 个不同自然日（覆盖证明通过），末日=市场观察日 12-11
+        import datetime as _dt
+        d0 = _dt.date(2026, 11, 27)
+        posts = []
+        for p in PLATS:
+            for i in range(15):
+                posts.append(make_post(f"{p}{i}", (d0 + _dt.timedelta(days=i)).isoformat(), plat=p))
+        cache = {}
+        for p in PLATS:
+            cache[f"{p}:x"] = {"posts": [x for x in posts if x["platform"] == p]}
         (d/"data/forum_cache.json").write_text(json.dumps(cache), encoding="utf-8")
         (d/"data/llm_scores_ollama.json").write_text(
             json.dumps(make_store_array(posts)), encoding="utf-8")   # 数组格式
@@ -373,10 +418,7 @@ class TestP12Thaw(unittest.TestCase):
 
 
 class TestP13Gate(unittest.TestCase):
-    """P1-3：Spearman 用配对样本门槛，不套 10 次事件门槛。"""
-
-    def test_spearman_gate_constant(self):
-        self.assertEqual(st.SPEARMAN_MIN_PAIRS, 30)
+    """P1-3：Spearman 不套 10 次事件门槛（常量已按审查删除）。"""
 
     def test_event_gate_unchanged(self):
         self.assertEqual(st.MIN_EVENTS, 10)
@@ -412,10 +454,9 @@ class TestScoreValidation(unittest.TestCase):
     """四：非法评分按缺失处理，不崩溃。"""
 
     def _series(self, fear_val, greed_val=1):
-        posts = [make_post(f"{p}1", "2026-12-10", plat=p) for p in PLATS]
-        store = {f"{p}1": {"fear": fear_val, "greed": greed_val} for p in PLATS}
-        return em.build_emotion_series(["2026-12-10"],
-                {p: [make_post(f"{p}1", "2026-12-10", plat=p)] for p in PLATS}, store)
+        pools = {p: pool15(p) for p in PLATS}
+        store = {x["id"]: {"fear": fear_val, "greed": greed_val} for v in pools.values() for x in v}
+        return em.build_emotion_series(["2026-12-10"], pools, store)
 
     def test_none_score_missing(self):
         self.assertTrue(self._series(None)[0]["missing"])
@@ -435,14 +476,24 @@ class TestScoreValidation(unittest.TestCase):
     def test_valid_scores_ok(self):
         s = self._series(1, 2)
         self.assertFalse(s[0]["missing"])
-        self.assertEqual(s[0]["nScored"], 4)
+        self.assertEqual(s[0]["nScored"], 60)
+
+    def test_non_integer_rejected(self):
+        self.assertTrue(self._series(1.5)[0]["missing"])      # 非整数拒绝
+
+    def test_out_of_range_rejected(self):
+        self.assertTrue(self._series(4)[0]["missing"])        # >3 拒绝
+        self.assertTrue(self._series(-1)[0]["missing"])       # 负数拒绝
+
+    def test_bool_rejected(self):
+        self.assertTrue(self._series(True)[0]["missing"])     # 布尔拒绝
 
     def test_mixed_valid_invalid_partial(self):
-        posts = [make_post(f"{p}1", "2026-12-10", plat=p) for p in PLATS]
-        store = {f"{p}1": {"fear": 1, "greed": 1} for p in list(PLATS)[:3]}
-        store["taoguba1"] = {"fear": None, "greed": 1}     # 单条非法
-        s = em.build_emotion_series(["2026-12-10"],
-                {p: [make_post(f"{p}1", "2026-12-10", plat=p)] for p in PLATS}, store)
+        pools = {p: pool15(p) for p in PLATS}
+        store = {x["id"]: {"fear": 1, "greed": 1} for p in list(PLATS)[:3] for x in pools[p]}
+        for x in pools["taoguba"]:
+            store[x["id"]] = {"fear": None, "greed": 1}     # 整平台非法 → 平台缺失
+        s = em.build_emotion_series(["2026-12-10"], pools, store)
         self.assertTrue(s[0]["missing"])   # 平台样本不足 → 整日记缺失，不填 0
 
 
@@ -467,7 +518,113 @@ class TestFrontendContract(unittest.TestCase):
         self.assertIn('mv-chart-c', html)
 
 
+
+class TestResearchStore(unittest.TestCase):
+    """P0-1：留存去重与窗口重算（真实 JSONL 读写）。"""
+
+    def test_dedupe_and_window(self):
+        from mv_core import research_store as rs
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"r.jsonl"
+            cache = {"ths:x": {"posts": [
+                {"id": "a", "platform": "ths", "sourceCode": "300750",
+                 "publishTime": "2026-12-01T10:00:00", "title": "t"},
+                {"id": "a", "platform": "ths", "sourceCode": "300750",
+                 "publishTime": "2026-12-01T10:00:00", "title": "t"}]}}
+            rs.sync(cache, p)
+            added, _ = rs.sync(cache, p)          # 二次同步无新增
+            self.assertEqual(added, 0)
+            recs = rs.load_records(p)
+            self.assertEqual(len(recs), 1)          # 按 id 去重
+            win = rs.load_window(p, "2026-12-10")
+            self.assertEqual(len(win), 1)
+            self.assertEqual(rs.load_window(p, "2026-12-20"), [])   # 40 天外剪除+窗口外
+
+    def test_fields_minimal(self):
+        from mv_core import research_store as rs
+        self.assertEqual(rs.FIELDS, ("id", "platform", "sourceCode", "publishTime", "title"))
+
+
+class TestSectorFreeze(unittest.TestCase):
+    """P0-2：总体与八板块独立冻结（真实文件）。"""
+
+    def _rec(self, missing, **secs):
+        r = {"date": "2026-12-10", "missing": missing,
+             "fear": None if missing else 1.0, "greed": None if missing else 1.0,
+             "composite": None if missing else 0.0, "nScored": 0 if missing else 4,
+             "sectors": secs}
+        return r
+
+    def _sec(self, missing):
+        return {"fear": None if missing else 1.0, "greed": None if missing else 1.0,
+                "composite": None if missing else 0.0, "nScored": 0 if missing else 1,
+                "missing": missing}
+
+    def test_overall_valid_chip_missing_then_filled(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-10": self._rec(False, 芯片=self._sec(True), 通信=self._sec(False))})
+            # 芯片补齐 → 只更新芯片，通信不动
+            hs.upsert_records(p, {"2026-12-10": self._rec(False, 芯片=self._sec(False), 通信=self._sec(False))})
+            rec = hs.load_history(p)["records"]["2026-12-10"]
+            self.assertFalse(rec["sectors"]["芯片"]["missing"])   # 芯片补齐
+            self.assertFalse(rec["sectors"]["通信"]["missing"])   # 通信保持
+
+    def test_valid_sector_not_overwritten(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-10": self._rec(False, 通信=self._sec(False))})
+            hs.upsert_records(p, {"2026-12-10": self._rec(False, 通信={**self._sec(False), "fear": 9.9})})
+            rec = hs.load_history(p)["records"]["2026-12-10"]
+            self.assertEqual(rec["sectors"]["通信"]["fear"], 1.0)  # 有效板块冻结
+
+    def test_overall_missing_then_filled(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-10": self._rec(True)})
+            _, _, _, updated = hs.upsert_records(p, {"2026-12-10": self._rec(False)})
+            self.assertEqual(updated, ["2026-12-10"])
+            self.assertFalse(hs.load_history(p)["records"]["2026-12-10"]["missing"])
+
+    def test_no_duplicate_dates(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = _P(t)/"h.json"
+            hs.upsert_records(p, {"2026-12-10": self._rec(False)})
+            hs.upsert_records(p, {"2026-12-10": self._rec(False)})
+            self.assertEqual(len(hs.load_history(p)["records"]), 1)
+
+
+class TestFormalGate(unittest.TestCase):
+    """P0-3：180 真实交易日门槛常量。"""
+
+    def test_formal_days(self):
+        self.assertEqual(st.FORMAL_DAYS, 180)
+        self.assertEqual(st.OBSERVATION_DAYS, 60)
+
+
+class TestInvalidScoreDiag(unittest.TestCase):
+    """四：非法评分计数进 diag，不崩溃。"""
+
+    def test_diag_counts_invalid(self):
+        pools = {p: pool15(p) for p in PLATS}
+        store = {}
+        for p in PLATS:
+            for i, x in enumerate(pools[p]):
+                store[x["id"]] = {"fear": None if i == 0 else 1, "greed": 1}   # 每平台 1 条非法
+        diag = {}
+        em.aggregate_window([(p, x) for p, v in pools.items() for x in v],
+                            "2026-12-10", store, diag=diag)
+        self.assertEqual(diag["invalidScores"], 4)
+        self.assertEqual(diag["coverageDays"]["ths"], 15)
+
+
 if __name__ == "__main__":
     unittest.main()
+
 
 

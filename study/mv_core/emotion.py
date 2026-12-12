@@ -10,19 +10,27 @@ SCALE_MAX = 3
 
 
 def _clean_score(v):
-    """合法评分→float；None/NaN/±Inf/非法字符串→None（按缺失处理，不填0）。"""
+    """严格评分校验（P1）：fear/greed 协议为 0~3 整数。
+    拒绝 None/NaN/±Inf/负数/>3/非整数/布尔/非法字符串 → None（按缺失处理）。
+    不自动截断或修正。"""
     import math
     if isinstance(v, bool) or v is None:
         return None
-    if isinstance(v, (int, float)):
-        f = float(v)
-        return f if math.isfinite(f) else None
+    if isinstance(v, int):
+        return float(v) if 0 <= v <= 3 else None
+    if isinstance(v, float):
+        if not math.isfinite(v) or v < 0 or v > 3 or not v.is_integer():
+            return None
+        return v
     if isinstance(v, str):
+        s = v.strip()
+        if not s:
+            return None
         try:
-            f = float(v)
+            f = float(s)
         except ValueError:
             return None
-        return f if math.isfinite(f) else None
+        return _clean_score(f)
     return None
 
 
@@ -30,33 +38,45 @@ def _is_valid_score(e):
     return isinstance(e, dict) and "fear" in e and "greed" in e
 
 
-def aggregate_window(posts, obs_date, store):
+def aggregate_window(posts, obs_date, store, diag=None):
     """posts=[(platform, post)] → {"fear":v,"greed":v,"composite":v,"nScored":n} 或 None(缺失)。
 
-    只统计窗口内、有 STORE 评分、非营销帖的帖子。平台均值缺失即整体缺失。
+    只统计窗口内、有 STORE 评分、非营销帖的帖子。两道完整性防线：
+    1) 覆盖证明（P0-1）：每平台在窗口内覆盖的不同自然日必须 ≥15 天，
+       否则无法证明 15 天窗口完整 → 整日记缺失，绝不按日期范围认定完整；
+    2) 平台均值缺失即整体缺失。非法评分按缺失跳过并计数，不填 0 不截断。
     """
-    per = {p: {"fear": [], "greed": []} for p in PLATFORMS}
+    from .windows import WINDOW_DAYS
+    per = {p: {"fear": [], "greed": [], "days": set()} for p in PLATFORMS}
     n_scored = 0
+    n_invalid = 0
     for plat, post in posts:
         if plat not in per:
             continue
+        pt = str(post.get("publishTime", ""))
+        if not in_window(pt, obs_date):
+            continue
+        per[plat]["days"].add(pt[:10])          # 覆盖证明：先记日，不等评分
         e = store.get(str(post.get("id")))
         if not _is_valid_score(e) or e.get("ai_marketing"):
             continue
-        if not in_window(str(post.get("publishTime", "")), obs_date):
-            continue
         f, g = _clean_score(e["fear"]), _clean_score(e["greed"])
         if f is None or g is None:
-            continue                          # 非法评分按缺失跳过，单条不崩溃
+            n_invalid += 1                      # 非法评分：None/NaN/Inf/越界/非整数
+            continue
         per[plat]["fear"].append(f)
         per[plat]["greed"].append(g)
         n_scored += 1
-    f_means, g_means = [], []
+    if diag is not None:
+        diag["invalidScores"] = diag.get("invalidScores", 0) + n_invalid
+        diag["coverageDays"] = {p: len(per[p]["days"]) for p in PLATFORMS}
     for p in PLATFORMS:
+        if len(per[p]["days"]) < WINDOW_DAYS:   # 覆盖不足 15 天 → 缺失
+            return None
         if not per[p]["fear"]:
-            return None  # 平台样本不足 → 缺失，严禁填充
-        f_means.append(sum(per[p]["fear"]) / len(per[p]["fear"]))
-        g_means.append(sum(per[p]["greed"]) / len(per[p]["greed"]))
+            return None
+    f_means = [sum(per[p]["fear"]) / len(per[p]["fear"]) for p in PLATFORMS]
+    g_means = [sum(per[p]["greed"]) / len(per[p]["greed"]) for p in PLATFORMS]
     fear = sum(f_means) / len(f_means) / SCALE_MAX * 100
     greed = sum(g_means) / len(g_means) / SCALE_MAX * 100
     return {"fear": round(fear, 2), "greed": round(greed, 2),

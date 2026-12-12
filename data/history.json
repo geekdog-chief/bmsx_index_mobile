@@ -47149,7 +47149,7 @@
           "fomo": 47.3,
           "panic": 14.0,
           "newcomer": 52.0,
-          "intensity": 50.6,
+          "intensity": 50.7,
           "attention": 52.7,
           "heat": 50.5
         },
@@ -47596,7 +47596,7 @@
       "freshSourceRatio": 86.5
     },
     "asOf": "2026-12-11T23:59:59.999999+08:00",
-    "capturedAt": "2026-12-12T16:29:34.256746+08:00",
+    "capturedAt": "2026-12-12T17:13:54.049609+08:00",
     "methodology": "community_text_four_channel_grassroots_three_trading_day_v3",
     "tradingDay": true,
     "calendarMode": "official_sse",
