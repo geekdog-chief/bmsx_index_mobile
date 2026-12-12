@@ -636,43 +636,51 @@ class TestInvalidScoreDiag(unittest.TestCase):
 class TestCoverageLedger(unittest.TestCase):
     """P0-2：覆盖台账三态（成功零帖=有效/采集失败=缺失）。"""
 
-    def _sync(self, cov_map):
+    def _sync(self, cov_map, posts=None):
+        """cov_map: {plat: {day: [(status, capHit), ...]}} 每值可多条（多源）。"""
         from mv_core import research_store as rs
         import tempfile as _tf
         tdir = _tf.TemporaryDirectory()
         self.addCleanup(tdir.cleanup)
         pp, cp = _P(tdir.name)/"p.jsonl", _P(tdir.name)/"c.json"
         cache = {}
+        n = 0
         for plat, days in cov_map.items():
-            for day, ok in days.items():
-                cache[f"{plat}:{day}"] = {"platform": plat, "fetchedAt": f"{day}T18:00:00",
-                                          "coverageStatus": "third_trading_day_reached" if ok else "page_cap_reached_before_third_trading_day",
-                                          "capHit": not ok, "posts": []}
+            for day, srcs in days.items():
+                for st, cap in srcs:
+                    cache[f"{plat}:{day}:{n}"] = {"platform": plat, "fetchedAt": f"{day}T18:00:00",
+                                                  "coverageStatus": st, "capHit": cap, "posts": []}
+                    n += 1
+        for p in (posts or []):
+            cache.setdefault(f"{p['platform']}:p", {"platform": p["platform"], "fetchedAt": p["publishTime"][:10]+"T18:00:00",
+                                                    "coverageStatus": "third_trading_day_reached", "capHit": False, "posts": []})["posts"].append(p)
         rs.sync(cache, pp, cp)
         return pp, cp, rs
 
+    OK = ("third_trading_day_reached", False)
+
     def test_zero_post_success_counts(self):
-        pp, cp, rs = self._sync({"ths": {f"2026-12-{d:02d}": True for d in range(1, 16)}})
+        pp, cp, rs = self._sync({"ths": {f"2026-12-{d:02d}": [self.OK] for d in range(1, 16)}})
         cov = rs.load_coverage(cp)
         self.assertEqual(len(rs.covered_days(cov, "ths", "2026-12-15")), 15)   # 零帖成功日=有效覆盖
 
     def test_failed_day_not_covered(self):
-        days = {f"2026-12-{d:02d}": True for d in range(1, 16)}
-        days["2026-12-08"] = False                                            # 采集失败日
+        days = {f"2026-12-{d:02d}": [self.OK] for d in range(1, 16)}
+        days["2026-12-08"] = [("page_cap_reached_before_third_trading_day", True)]  # 采集失败日
         pp, cp, rs = self._sync({"ths": days})
         cov = rs.load_coverage(cp)
         self.assertNotIn("2026-12-08", rs.covered_days(cov, "ths", "2026-12-15"))
         self.assertEqual(len(rs.covered_days(cov, "ths", "2026-12-15")), 14)  # 不足 15 → 缺失
 
     def test_window_with_gap_not_complete(self):
-        days = {f"2026-12-{d:02d}": True for d in range(1, 16)}
-        del days["2026-12-05"]                                                # 缺失日不得自动当零帖
+        days = {f"2026-12-{d:02d}": [self.OK] for d in range(1, 16)}
+        days["2026-12-05"] = [("legacy_cache_unknown", False)]                # 未知状态日
         pp, cp, rs = self._sync({"ths": days})
         cov = rs.load_coverage(cp)
         self.assertEqual(len(rs.covered_days(cov, "ths", "2026-12-15")), 14)
 
     def test_aggregate_uses_ledger(self):
-        pp, cp, rs = self._sync({p: {f"2026-12-{d:02d}": True for d in range(1, 16)} for p in PLATS})
+        pp, cp, rs = self._sync({p: {f"2026-12-{d:02d}": [self.OK] for d in range(1, 16)} for p in PLATS})
         cov = rs.load_coverage(cp)
         pools = {p: pool15(p, base="2026-12-01") for p in PLATS}
         posts = [x for v in pools.values() for x in v]
@@ -763,8 +771,96 @@ class TestClonePersistence(unittest.TestCase):
             self.assertEqual(len(win), 1)
 
 
+
+class TestStrictCoverage(unittest.TestCase):
+    """P0-2：严格白名单 + 平台多源规则（7 场景）。"""
+
+    OK = ("third_trading_day_reached", False)
+
+    def _sync(self, cache):
+        from mv_core import research_store as rs
+        import tempfile as _tf
+        tdir = _tf.TemporaryDirectory()
+        self.addCleanup(tdir.cleanup)
+        pp, cp = _P(tdir.name)/"p.jsonl", _P(tdir.name)/"c.json"
+        rs.sync(cache, pp, cp)
+        return cp, rs
+
+    def _src(self, plat, day, status, cap=False, posts=None):
+        return {f"{plat}:{day}:{status}": {"platform": plat, "fetchedAt": f"{day}T18:00:00",
+                                           "coverageStatus": status, "capHit": cap, "posts": posts or []}}
+
+    def test_empty_status_not_ok(self):
+        cache = self._src("ths", "2026-12-10", "")
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "partial")
+
+    def test_unknown_status_not_ok(self):
+        cache = self._src("ths", "2026-12-10", "some_future_status")
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "partial")
+
+    def test_hot_feed_not_ok(self):
+        cache = self._src("ths", "2026-12-10", "non_chronological_hot_feed")
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "partial")
+
+    def test_cap_hit_not_ok(self):
+        cache = self._src("ths", "2026-12-10", "third_trading_day_reached", cap=True)
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "partial")
+
+    def test_one_of_two_sources_ok_is_partial(self):
+        cache = {}
+        cache.update(self._src("ths", "2026-12-10", "third_trading_day_reached"))
+        cache.update(self._src("ths", "2026-12-10", "page_cap_reached_before_third_trading_day", cap=True))
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "partial")
+
+    def test_all_sources_ok_is_ok(self):
+        cache = {}
+        cache.update(self._src("ths", "2026-12-10", "third_trading_day_reached"))
+        cache.update(self._src("ths", "2026-12-10", "source_exhausted_before_third_trading_day"))
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "ok")
+
+    def test_zero_post_success_ok(self):
+        cache = self._src("ths", "2026-12-10", "third_trading_day_reached", posts=[])
+        cp, rs = self._sync(cache)
+        self.assertEqual(rs.load_coverage(cp)["ths"]["2026-12-10"], "ok")
+
+
+class TestAlwaysPersist(unittest.TestCase):
+    """P0-1：零新增也创建文件；断点续跑去重。"""
+
+    def test_first_run_creates_files(self):
+        from mv_core import research_store as rs
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            pp, cp = _P(t)/"p.jsonl", _P(t)/"c.json"
+            added, _ = rs.sync({}, pp, cp)          # 空 cache 也要落盘
+            self.assertTrue(pp.exists())
+            self.assertTrue(cp.exists())
+            self.assertEqual(added, 0)
+
+    def test_resume_no_duplicates(self):
+        from mv_core import research_store as rs
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            pp, cp = _P(t)/"p.jsonl", _P(t)/"c.json"
+            post = {"id": "x", "platform": "ths", "sourceCode": "300750",
+                    "publishTime": "2026-12-10T10:00:00", "title": "t"}
+            cache = {"ths:a": {"platform": "ths", "fetchedAt": "2026-12-10T18:00:00",
+                               "coverageStatus": "third_trading_day_reached", "capHit": False,
+                               "posts": [post]}}
+            rs.sync(cache, pp, cp)
+            rs.sync(cache, pp, cp)                  # 断点续跑
+            self.assertEqual(len(rs.load_records(pp)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
+
 
 
 

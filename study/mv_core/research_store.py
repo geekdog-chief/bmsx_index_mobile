@@ -1,11 +1,13 @@
-"""研究原始数据留存 + 采集覆盖台账（四轮整改 P0-1/P0-2）。
+"""研究原始数据留存 + 采集覆盖台账（五轮整改 P0-1/P0-2）。
 
-- research_posts.jsonl：原子重写保存，只存研究字段
-  （id/platform/sourceCode/publishTime/title），按 id 去重，保留 >=40 自然日。
-- research_coverage.json：每平台每日采集完整性状态（ok/partial）。
-  "成功采集但零帖子"记 ok——零帖不等于采集失败；"采集失败/分页触顶无法
-  确认完整"记 partial。15 天窗口按覆盖台账判断，不按帖子数推断。
-评分仍从现有 STORE 读取，不复制不修改原评分库。不新增数据库。
+- research_posts.jsonl：原子重写，只存研究字段，按 id 去重，保留 >=40 自然日。
+  任何运行都保证文件存在（含零新增场景），支持断点续跑。
+- research_coverage.json：每平台每日覆盖状态，独立保存，不依赖 JSONL。
+  判定规则（严格白名单）：源状态属于 OK_STATUSES 且未触顶才算该源成功；
+  空/未知/capHit/热帖流(non_chronological_hot_feed)全部算失败；
+  平台当日覆盖 = 该平台当日所有有记录的源全部成功才记 ok，任一失败记 partial；
+  零帖成功日 = 有效覆盖。绝不因单源成功宣布平台完整。
+评分仍从现有 STORE 读取。不新增数据库。
 """
 import datetime as dt
 import json
@@ -15,8 +17,8 @@ from pathlib import Path
 
 KEEP_DAYS = 40
 FIELDS = ("id", "platform", "sourceCode", "publishTime", "title")
-FULL_STATUSES = ("third_trading_day_reached", "source_exhausted_before_third_trading_day",
-                 "third_day_reached", "non_chronological_hot_feed", "full")
+OK_STATUSES = ("third_trading_day_reached", "source_exhausted_before_third_trading_day",
+               "third_day_reached")
 
 
 def _atomic_write_json(obj, path):
@@ -64,13 +66,10 @@ def load_coverage(path):
 
 
 def merge_from_cache(records, coverage, cache, today=None):
-    """cache -> 留存记录 + 覆盖台账。返回新增帖子数。
-
-    覆盖判定：源未触顶且状态属"完整" -> 该源当日 ok；任一平台当日有 ok 源
-    即该 (platform,day) 覆盖有效（零帖日也算）。capHit 或 partial 状态 ->
-    partial（不证明完整）。ok 优先，partial 不降级已有 ok。"""
+    """cache -> 留存记录 + 覆盖台账。返回新增帖子数。"""
     from .loaders import iter_posts
     added = 0
+    day_sources = {}
     for key, src in cache.items():
         if not isinstance(src, dict):
             continue
@@ -81,15 +80,19 @@ def merge_from_cache(records, coverage, cache, today=None):
                     plat = p
                     break
         fdate = str(src.get("fetchedAt", ""))[:10]
-        if plat and fdate:
-            status = str(src.get("coverageStatus", ""))
-            cap = bool(src.get("capHit"))
-            day_ok = (not cap) and (status in FULL_STATUSES or status == "")
-            cov = coverage.setdefault(plat, {})
-            if day_ok:
-                cov[fdate] = "ok"
-            else:
-                cov.setdefault(fdate, "partial")
+        if not (plat and fdate):
+            continue
+        status = str(src.get("coverageStatus", ""))
+        cap = bool(src.get("capHit"))
+        ok = (not cap) and status in OK_STATUSES
+        ds = day_sources.setdefault((plat, fdate), {"ok": 0, "fail": 0})
+        ds["ok" if ok else "fail"] += 1
+    for (plat, fdate), ds in day_sources.items():
+        cov = coverage.setdefault(plat, {})
+        if ds["fail"] == 0 and ds["ok"] > 0:
+            cov[fdate] = "ok"
+        else:
+            cov[fdate] = "partial"
     for _key, plat, post in iter_posts(cache):
         pid = post.get("id")
         pt = post.get("publishTime")
@@ -133,13 +136,12 @@ def save(records, path):
 
 
 def sync(cache, posts_path, coverage_path=None, today=None):
-    """merge + prune + save，返回 (added, removed)。"""
+    """merge + prune + 保存。P0-1：无论是否有新增，两个文件都保证落盘。"""
     records = load_records(posts_path)
     coverage = load_coverage(coverage_path) if coverage_path else {}
     added = merge_from_cache(records, coverage, cache, today)
     removed = prune(records, coverage, today)
-    if added or removed:
-        save(records, posts_path)
+    save(records, posts_path)
     if coverage_path:
         _atomic_write_json(coverage, coverage_path)
     return added, removed
@@ -153,7 +155,6 @@ def load_window(path, obs_date, window_days=15):
 
 
 def covered_days(coverage, platform, obs_date, window_days=15):
-    """该平台在窗口内覆盖有效（ok）的自然日列表。"""
     from .windows import window_start
     lo = window_start(obs_date)
     return sorted(d for d, s in (coverage.get(platform) or {}).items()
