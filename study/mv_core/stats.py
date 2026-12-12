@@ -150,30 +150,49 @@ def spearman(xs, ys):
     return {"n": n, "r": round(r, 4), "p": t_p_value(t, n - 2)}
 
 
-def block_bootstrap_p(event_vals, rest_vals, alternative, reps=1000, seed=20261212):
-    """区块自助法（块长 20，循环块）：p = P(重采样 diff 方向与备择假设相反的比例)。
-
-    alternative="greater": 事件均值应更高（恐惧极值检验）；"less": 应更低（贪婪）。
-    """
+def block_bootstrap_p(dates, values, event_dates, alternative, reps=1000, seed=20261212):
+    """区块自助法（审查整改 5）：基于真实时间顺序的日度序列做 20 交易日循环块
+    重采样，事件标签与收益配对关系随位置保持。dates/values 为完整对齐序列
+    （含事件日与非事件日），event_dates 为事件集合。
+    alternative="greater"/"less"。返回自助法 p 值。"""
     import statistics
-    full = list(event_vals) + list(rest_vals)
-    n_ev = len(event_vals)
-    if not full or n_ev == 0 or n_ev == len(full):
+    n = len(dates)
+    idx = {d: i for i, d in enumerate(dates)}
+    ev_pos = sorted(idx[d] for d in event_dates if d in idx)
+    if not ev_pos or n < BLOCK_LEN + 2:
         return None
+    ev_set = set(ev_pos)
+    full = list(values)
+    if any(v is None for v in full):
+        return None
+
+    def _diff(positions):
+        ev = [full[p] for p in positions if p in ev_set]
+        rest = [full[p] for p in positions if p not in ev_set]
+        if not ev or not rest:
+            return None
+        return statistics.mean(ev) - statistics.mean(rest)
+
     rng = random.Random(seed)
-    n = len(full)
     count = 0
     for _ in range(reps):
-        samp = []
-        while len(samp) < n:
+        picks = []
+        while len(picks) < n:
             b = rng.randrange(n)
-            for k in range(BLOCK_LEN):
-                samp.append(full[(b + k) % n])
-        ev = samp[:n_ev]
-        rest = samp[n_ev:n]
-        diff = statistics.mean(ev) - statistics.mean(rest)
-        if alternative == "greater" and diff <= 0:
+            picks.extend((b + k) % n for k in range(BLOCK_LEN))
+        d = _diff(picks[:n])
+        if d is None:
+            continue
+        if alternative == "greater" and d <= 0:
             count += 1
-        elif alternative == "less" and diff >= 0:
+        elif alternative == "less" and d >= 0:
             count += 1
     return round(count / reps, 4)
+
+
+def verdict_with_gate(p, n_events):
+    """审查整改 3：有效独立事件 < 10 → 一律 insufficient/observing，
+    不得凭 p 值提前宣布有效，也不得因样本不足宣布无效。"""
+    if n_events < MIN_EVENTS:
+        return "insufficient"
+    return "pass" if (p is not None and p < BONFERRONI_ALPHA) else "fail"

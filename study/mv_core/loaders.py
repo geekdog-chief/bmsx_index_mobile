@@ -1,6 +1,7 @@
 """研究模块数据读取层：只读，绝不修改任何原始数据（规范 2.1/5.1）。"""
 import csv
 import json
+import math
 from pathlib import Path
 
 PLATFORMS = ("ths", "eastmoney", "sina", "taoguba")  # 固定四平台（25% 权重）
@@ -21,14 +22,28 @@ ETF_MAP = {
     "robot":    {"code": "159770", "name": "机器人",    "file": "robot_159770.csv",  "group": "redundant"},
 }
 
-# C8：细分板块缺映射定义，暂以宽板块近似（diagnostics 标注 approximation）
-SECTOR_ETF_MAP = {
-    "科技与数字经济":   {"etfs": ["chip", "comm"], "research_sectors": ["芯片", "通信"]},
-    "消费":            {"etfs": ["wine"],          "research_sectors": ["酒"]},
-    "金融地产基建":     {"etfs": ["broker", "estate", "bank", "infra"],
-                        "research_sectors": ["证券保险", "房地产", "银行", "基建"]},
-    "资源化工与公用":   {"etfs": ["power"],         "research_sectors": ["电力"]},
+# 八大正式研究板块 → SECTORS 细分板块名（逐一核对 sector_catalog.py，C8 已解决）
+RESEARCH_SECTORS = {
+    "芯片":   {"catalog_sectors": ["芯片设计", "半导体设备材料"], "etfs": ["chip"]},
+    "通信":   {"catalog_sectors": ["通信设备与运营"],              "etfs": ["comm"]},
+    "酒":     {"catalog_sectors": ["白酒"],                        "etfs": ["wine"]},
+    "证券保险": {"catalog_sectors": ["券商保险"],                    "etfs": ["broker"]},
+    "房地产": {"catalog_sectors": ["房地产开发"],                  "etfs": ["estate"]},
+    "银行":   {"catalog_sectors": ["银行"],                        "etfs": ["bank"]},
+    "基建":   {"catalog_sectors": ["基建央企"],                    "etfs": ["infra"]},
+    "电力":   {"catalog_sectors": ["电力运营", "电网设备"],         "etfs": ["power"]},
 }
+FORMAL_SECTOR_NAMES = tuple(RESEARCH_SECTORS.keys())
+
+
+def load_catalog_code_map():
+    """sector_catalog.SECTORS → {个股代码: 细分板块名}（冻结模块，只读）。"""
+    from sector_catalog import SECTORS
+    m = {}
+    for _key, sec in SECTORS.items():
+        for code, _name in sec["sourceStocks"]:
+            m[str(code)] = str(sec["name"])
+    return m
 
 
 def load_cache(path):
@@ -55,15 +70,24 @@ def iter_posts(cache):
 
 
 def load_store(path):
-    """llm_scores_ollama.json → {post_id: entry}。fear/greed 是评分唯一事实来源。"""
+    """llm_scores_ollama.json → {post_id: entry}。fear/greed 是评分唯一事实来源。
+
+    真实生产格式是 JSON 数组（llm_overlay._atomic_save_store:
+    json.dumps(list(results.values()))），每项含 id。绝不修改原评分库结构。
+    """
     p = Path(path)
     if not p.exists():
         raise FileNotFoundError(str(p))
     data = json.loads(p.read_text(encoding="utf-8"))
     out = {}
-    for k, v in (data.get("entries") or data).items():
-        if isinstance(v, dict):
-            out[str(k)] = v
+    if isinstance(data, list):                      # 生产真实格式
+        for e in data:
+            if isinstance(e, dict) and e.get("id") is not None:
+                out[str(e["id"])] = e
+    elif isinstance(data, dict):                    # 兼容旧 dict（仅测试遗留）
+        for k, v in data.items():
+            if isinstance(v, dict):
+                out[str(k)] = v
     return out
 
 
@@ -79,9 +103,12 @@ def load_prices(price_dir):
         with f.open(encoding="utf-8-sig", newline="") as fh:
             for r in csv.DictReader(fh):
                 try:
-                    rows.append((r["日期"], float(r["开盘"]), float(r["收盘"])))
+                    o, c = float(r["开盘"]), float(r["收盘"])
                 except (KeyError, ValueError):
                     continue
+                if not (math.isfinite(o) and math.isfinite(c)):  # NaN/Infinity 过滤
+                    continue
+                rows.append((r["日期"], o, c))
         rows.sort(key=lambda x: x[0])
         out[key] = rows
     return out

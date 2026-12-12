@@ -44,8 +44,8 @@ if not defined GIT (
 if not defined GIT ( echo [错误] 找不到 git，请安装 GitHub Desktop 并登录 & pause & exit /b 1 )
 
 REM ---- 4. 提交并推送 ----
-python "%~dp0study\build_market_validation.py" || echo [警告]研究文件生成失败,沿用旧文件
-"%GIT%" add data.js market_validation.js study/price
+"%PY%" "%~dp0study\build_market_validation.py" || echo [警告]研究文件生成失败,沿用旧文件
+"%GIT%" add data.js market_validation.js
 "%GIT%" commit -m "更新指数 %date% %time%" --allow-empty
 "%GIT%" pull --rebase
 "%GIT%" push
