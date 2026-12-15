@@ -20,7 +20,20 @@ STORE = DATA_DIR / "llm_scores_ollama.json"
 LOG = DATA_DIR / "llm_overlay.log"
 API = "http://localhost:11434/api/chat"
 
-MODEL = "gemma4:12b"
+DEFAULT_MODEL = "gemma4:12b"
+
+
+def load_model(path=None):
+    """本地模型配置：仓库根 llm_model.txt 存在则以其内容为准（本地切换，不推送）。"""
+    p = Path(path) if path else Path(__file__).resolve().parent / "llm_model.txt"
+    try:
+        name = p.read_text(encoding="utf-8").strip()
+        return name or DEFAULT_MODEL
+    except OSError:
+        return DEFAULT_MODEL
+
+
+MODEL = load_model()
 for i, a in enumerate(sys.argv):
     if a == "--model" and i + 1 < len(sys.argv):
         MODEL = sys.argv[i + 1]
@@ -455,6 +468,8 @@ def _main_inner():
         futs = {pool.submit(_score_batch, b): len(b) for b in batches}
         for fut in as_completed(futs):
             got, fail = fut.result()
+            for _e in got.values():
+                _e["model"] = MODEL          # 模型戳：混合评分库可追溯
             results.update(got)
             failed.extend(fail)
             done_n += futs[fut]

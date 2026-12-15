@@ -329,7 +329,8 @@ class TestIsolation(unittest.TestCase):
 
     def _env(self):
         env = dict(os.environ)
-        env["MV_RESEARCH_START"] = "2026-11-01"   # 夹具观察日 12-11 早于真实起点
+        env["MV_RESEARCH_START"] = "2026-11-01"   # 夹具观察日早于真实起点
+        env["MV_TODAY_OVERRIDE"] = "2026-12-12"       # 冻结今天，夹具日期不漂移
         return env
 
     def test_missing_inputs_nonzero_exit(self):
@@ -858,8 +859,28 @@ class TestAlwaysPersist(unittest.TestCase):
             self.assertEqual(len(rs.load_records(pp)), 1)
 
 
+
+class TestModelSwitch(unittest.TestCase):
+    """本地模型切换：配置文件优先，缺省回退。"""
+
+    def test_load_model_default(self):
+        import llm_overlay as lo
+        self.assertEqual(lo.load_model(Path("/nonexistent/x.txt")), "gemma4:12b")
+
+    def test_load_model_override(self):
+        import llm_overlay as lo
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            p = Path(t)/"m.txt"
+            p.write_text("llama3.2", encoding="utf-8")
+            self.assertEqual(lo.load_model(p), "llama3.2")
+            p.write_text("  \n", encoding="utf-8")   # 空白=回退默认
+            self.assertEqual(lo.load_model(p), "gemma4:12b")
+
+
 if __name__ == "__main__":
     unittest.main()
+
 
 
 
