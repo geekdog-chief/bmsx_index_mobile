@@ -5,7 +5,7 @@ window.INDEX_DATA = {
   "methodology": "community_text_four_channel_grassroots_three_trading_day_v3",
   "scoringModel": "four_channels_equal_then_units_equal_grassroots_50_30_20_v3",
   "marketDate": "2026-12-15",
-  "updatedAt": "2026-12-15T15:33:24.250079+08:00",
+  "updatedAt": "2026-12-15T15:49:19.002816+08:00",
   "confidence": 94,
   "scores": {
     "baoma": 54,
@@ -14,29 +14,43 @@ window.INDEX_DATA = {
     "composite": 54
   },
   "signals": {
-    "optimism": 50.3,
+    "optimism": 50.0,
     "fomo": 49.4,
     "newcomer": 50.1,
-    "intensity": 51.5,
+    "intensity": 52.6,
     "attention": 53.3,
-    "panic": 9.1,
+    "panic": 10.6,
     "breadth": 68.8,
-    "heat": 53.1
+    "heat": 53.3,
+    "llmFear": 17.8,
+    "llmGreed": 20.8,
+    "llmValidPostCount": 329,
+    "llmPlatformCount": 3,
+    "llmPlatformSamples": {
+      "eastmoney": 230,
+      "sina": 54,
+      "ths": 0,
+      "taoguba": 45
+    },
+    "llmWindowDays": "15",
+    "llmHistoryDays": 0,
+    "llmFearPct": null,
+    "llmGreedPct": null
   },
-  "heat": 53.1,
-  "direction": 50.3,
+  "heat": 53.3,
+  "direction": 50.0,
   "diagnostics": {
     "totalPosts": 694,
     "recentPosts": 678,
     "recent7Posts": 684,
     "samplePosts": 683,
-    "bullishPosts": 77,
-    "bearishPosts": 80,
-    "neutralPosts": 527,
-    "bullishRatio": 11.3,
-    "bearishRatio": 11.7,
+    "bullishPosts": 84,
+    "bearishPosts": 101,
+    "neutralPosts": 499,
+    "bullishRatio": 12.3,
+    "bearishRatio": 14.8,
     "fomoRate": 8.3,
-    "panicRate": 9.4,
+    "panicRate": 9.8,
     "newcomerRate": 1.1,
     "platformCount": 4,
     "sourceCount": 272,
@@ -124,7 +138,7 @@ window.INDEX_DATA = {
           "platformCount": 2,
           "maskedDirectionRaw": 76.1,
           "evidenceWeight": 0.258,
-          "candidateShrunkDirection": 56.7
+          "candidateShrunkDirection": 54.6
         },
         "novice": {
           "available": true,
@@ -133,7 +147,7 @@ window.INDEX_DATA = {
           "platformCount": 3,
           "maskedDirectionRaw": 54.3,
           "evidenceWeight": 0.65,
-          "candidateShrunkDirection": 52.8
+          "candidateShrunkDirection": 51.8
         },
         "retail": {
           "available": true,
@@ -142,7 +156,7 @@ window.INDEX_DATA = {
           "platformCount": 3,
           "maskedDirectionRaw": 49.2,
           "evidenceWeight": 0.65,
-          "candidateShrunkDirection": 49.4
+          "candidateShrunkDirection": 48.5
         }
       }
     },
@@ -506,17 +520,17 @@ window.INDEX_DATA = {
         "eastmoney": {
           "optimism": 49.2,
           "fomo": 44.5,
-          "panic": 22.6,
+          "panic": 22.7,
           "newcomer": 48.7,
-          "intensity": 54.3,
+          "intensity": 54.2,
           "attention": 62.3
         },
         "sina": {
-          "optimism": 49.0,
-          "fomo": 47.2,
-          "panic": 4.3,
+          "optimism": 45.7,
+          "fomo": 47.4,
+          "panic": 19.7,
           "newcomer": 45.6,
-          "intensity": 49.6,
+          "intensity": 59.7,
           "attention": 62.1
         },
         "ths": {
@@ -746,39 +760,6 @@ window.INDEX_DATA = {
           "capHit": true,
           "coverageStatus": "anonymous_page_cap_lower_bound"
         },
-        "sina:300308": {
-          "key": "sina:300308",
-          "platform": "sina",
-          "name": "中际旭创新浪股吧",
-          "status": "empty",
-          "reason": "无有效帖子列表",
-          "rawRows": 47,
-          "coverageDays": [
-            "2026-12-15",
-            "2026-11-24",
-            "2026-11-22",
-            "2026-11-19",
-            "2026-11-08",
-            "2026-11-06",
-            "2026-10-24",
-            "2026-10-23",
-            "2026-09-26",
-            "2026-09-25",
-            "2026-09-07",
-            "2026-09-02",
-            "2026-09-01",
-            "2026-08-24",
-            "2026-08-23",
-            "2026-08-22",
-            "2026-08-21",
-            "2026-08-14",
-            "2026-08-05",
-            "2026-07-30",
-            "2026-07-29"
-          ],
-          "capHit": false,
-          "coverageStatus": "third_trading_day_reached"
-        },
         "taoguba:300502": {
           "key": "taoguba:300502",
           "platform": "taoguba",
@@ -791,36 +772,6 @@ window.INDEX_DATA = {
           ],
           "capHit": true,
           "coverageStatus": "anonymous_page_cap_lower_bound"
-        },
-        "taoguba:sh000001": {
-          "key": "taoguba:sh000001",
-          "platform": "taoguba",
-          "name": "淘股吧上证指数讨论",
-          "status": "empty",
-          "reason": "无有效帖子列表",
-          "rawRows": 20,
-          "coverageDays": [
-            "2026-10-29",
-            "2026-10-28",
-            "2026-10-27",
-            "2026-10-11",
-            "2026-08-03",
-            "2026-08-02",
-            "2026-07-29",
-            "2026-07-28",
-            "2026-07-23",
-            "2026-06-25",
-            "2026-06-09",
-            "2026-06-08",
-            "2026-05-16",
-            "2026-05-14",
-            "2026-03-31",
-            "2026-03-16",
-            "2026-03-12",
-            "2026-03-05"
-          ],
-          "capHit": true,
-          "coverageStatus": "third_day_reached"
         },
         "taoguba:002463": {
           "key": "taoguba:002463",
@@ -4907,34 +4858,6 @@ window.INDEX_DATA = {
           "capHit": false,
           "coverageStatus": "third_trading_day_reached"
         },
-        "taoguba:600741": {
-          "key": "taoguba:600741",
-          "platform": "taoguba",
-          "name": "淘股吧华域汽车讨论",
-          "status": "empty",
-          "reason": "无有效帖子列表",
-          "rawRows": 20,
-          "coverageDays": [
-            "2026-12-02",
-            "2026-11-25",
-            "2026-10-23",
-            "2026-10-09",
-            "2026-10-08",
-            "2026-10-07",
-            "2026-09-29",
-            "2026-09-28",
-            "2026-09-25",
-            "2026-09-17",
-            "2026-09-07",
-            "2026-09-06",
-            "2026-09-05",
-            "2026-08-03",
-            "2026-07-02",
-            "2026-06-30"
-          ],
-          "capHit": true,
-          "coverageStatus": "third_day_reached"
-        },
         "sina:002142": {
           "key": "sina:002142",
           "platform": "sina",
@@ -5428,33 +5351,6 @@ window.INDEX_DATA = {
           ],
           "capHit": true,
           "coverageStatus": "page_cap_reached_before_third_trading_day"
-        },
-        "taoguba:000002": {
-          "key": "taoguba:000002",
-          "platform": "taoguba",
-          "name": "淘股吧万科A讨论",
-          "status": "empty",
-          "reason": "无有效帖子列表",
-          "rawRows": 20,
-          "coverageDays": [
-            "2026-12-01",
-            "2026-11-17",
-            "2026-10-09",
-            "2026-10-07",
-            "2026-09-30",
-            "2026-09-23",
-            "2026-09-21",
-            "2026-09-18",
-            "2026-09-02",
-            "2026-07-24",
-            "2026-05-14",
-            "2026-04-13",
-            "2026-03-25",
-            "2026-01-12",
-            "2026-01-07"
-          ],
-          "capHit": true,
-          "coverageStatus": "third_day_reached"
         },
         "sina:000002": {
           "key": "sina:000002",
@@ -7818,6 +7714,124 @@ window.INDEX_DATA = {
           ],
           "capHit": true,
           "coverageStatus": "non_chronological_hot_feed"
+        },
+        "sina:300308": {
+          "key": "sina:300308",
+          "platform": "sina",
+          "name": "中际旭创新浪股吧",
+          "status": "empty",
+          "reason": "无有效帖子列表",
+          "rawRows": 47,
+          "coverageDays": [
+            "2026-12-15",
+            "2026-11-24",
+            "2026-11-22",
+            "2026-11-19",
+            "2026-11-08",
+            "2026-11-06",
+            "2026-10-24",
+            "2026-10-23",
+            "2026-09-26",
+            "2026-09-25",
+            "2026-09-07",
+            "2026-09-02",
+            "2026-09-01",
+            "2026-08-24",
+            "2026-08-23",
+            "2026-08-22",
+            "2026-08-21",
+            "2026-08-14",
+            "2026-08-05",
+            "2026-07-30",
+            "2026-07-29"
+          ],
+          "capHit": false,
+          "coverageStatus": "third_trading_day_reached"
+        },
+        "taoguba:600741": {
+          "key": "taoguba:600741",
+          "platform": "taoguba",
+          "name": "淘股吧华域汽车讨论",
+          "status": "empty",
+          "reason": "无有效帖子列表",
+          "rawRows": 20,
+          "coverageDays": [
+            "2026-12-02",
+            "2026-11-25",
+            "2026-10-23",
+            "2026-10-09",
+            "2026-10-08",
+            "2026-10-07",
+            "2026-09-29",
+            "2026-09-28",
+            "2026-09-25",
+            "2026-09-17",
+            "2026-09-07",
+            "2026-09-06",
+            "2026-09-05",
+            "2026-08-03",
+            "2026-07-02",
+            "2026-06-30"
+          ],
+          "capHit": true,
+          "coverageStatus": "third_day_reached"
+        },
+        "taoguba:000002": {
+          "key": "taoguba:000002",
+          "platform": "taoguba",
+          "name": "淘股吧万科A讨论",
+          "status": "empty",
+          "reason": "无有效帖子列表",
+          "rawRows": 20,
+          "coverageDays": [
+            "2026-12-01",
+            "2026-11-17",
+            "2026-10-09",
+            "2026-10-07",
+            "2026-09-30",
+            "2026-09-23",
+            "2026-09-21",
+            "2026-09-18",
+            "2026-09-02",
+            "2026-07-24",
+            "2026-05-14",
+            "2026-04-13",
+            "2026-03-25",
+            "2026-01-12",
+            "2026-01-07"
+          ],
+          "capHit": true,
+          "coverageStatus": "third_day_reached"
+        },
+        "taoguba:sh000001": {
+          "key": "taoguba:sh000001",
+          "platform": "taoguba",
+          "name": "淘股吧上证指数讨论",
+          "status": "empty",
+          "reason": "无有效帖子列表",
+          "rawRows": 20,
+          "coverageDays": [
+            "2026-10-29",
+            "2026-10-28",
+            "2026-10-27",
+            "2026-10-11",
+            "2026-08-03",
+            "2026-08-02",
+            "2026-07-29",
+            "2026-07-28",
+            "2026-07-23",
+            "2026-06-25",
+            "2026-06-09",
+            "2026-06-08",
+            "2026-05-16",
+            "2026-05-14",
+            "2026-03-31",
+            "2026-03-16",
+            "2026-03-12",
+            "2026-03-05"
+          ],
+          "capHit": true,
+          "coverageStatus": "third_day_reached"
         }
       }
     },
@@ -7864,12 +7878,12 @@ window.INDEX_DATA = {
         "childWeight": 0.125,
         "missingChildrenNeutralised": 0,
         "signals": {
-          "optimism": 50.4,
-          "fomo": 51.0,
+          "optimism": 50.5,
+          "fomo": 50.6,
           "newcomer": 50.8,
-          "intensity": 52.6,
+          "intensity": 52.8,
           "attention": 54.2,
-          "panic": 14.9,
+          "panic": 14.6,
           "heat": 52.3
         }
       },
@@ -7884,7 +7898,7 @@ window.INDEX_DATA = {
         "missingChildrenNeutralised": 0,
         "signals": {
           "optimism": 50.5,
-          "fomo": 49.8,
+          "fomo": 49.9,
           "newcomer": 49.1,
           "intensity": 49.6,
           "attention": 51.0,
@@ -7902,7 +7916,7 @@ window.INDEX_DATA = {
         "childWeight": 0.333333,
         "missingChildrenNeutralised": 0,
         "signals": {
-          "optimism": 50.1,
+          "optimism": 50.0,
           "fomo": 47.0,
           "newcomer": 49.9,
           "intensity": 49.5,
@@ -7941,9 +7955,9 @@ window.INDEX_DATA = {
         "missingChildrenNeutralised": 0,
         "signals": {
           "optimism": 52.3,
-          "fomo": 53.6,
+          "fomo": 53.5,
           "newcomer": 51.5,
-          "intensity": 53.9,
+          "intensity": 53.8,
           "attention": 53.4,
           "panic": 10.3,
           "heat": 53.3
@@ -7959,12 +7973,12 @@ window.INDEX_DATA = {
         "childWeight": 0.25,
         "missingChildrenNeutralised": 0,
         "signals": {
-          "optimism": 50.2,
+          "optimism": 50.1,
           "fomo": 49.5,
           "newcomer": 50.1,
           "intensity": 51.2,
           "attention": 52.8,
-          "panic": 10.1,
+          "panic": 10.0,
           "heat": 51.0
         }
       },
@@ -8008,9 +8022,9 @@ window.INDEX_DATA = {
       }
     ],
     "coverage": 95.8,
-    "archiveAddedPosts": 9998,
-    "archiveExistingPosts": 13039,
-    "sqliteArchiveAddedPosts": 10909,
+    "archiveAddedPosts": 60,
+    "archiveExistingPosts": 22977,
+    "sqliteArchiveAddedPosts": 0,
     "sqliteArchiveTotalPosts": 284041,
     "sectorHeatModel": {
       "version": "sector_community_heat_v4_company_equal",
@@ -8018,7 +8032,7 @@ window.INDEX_DATA = {
       "sectorCount": 30,
       "rankEligibleSectorCount": 30,
       "rankedSectorCount": 30,
-      "marketAnchor": 53.1,
+      "marketAnchor": 53.3,
       "latentMedian": 51.29,
       "absoluteMedian": 51.25,
       "crossSectionMAD": 1.35,
@@ -8026,7 +8040,7 @@ window.INDEX_DATA = {
       "noiseFloor": 1.732,
       "dispersionGate": 1.0,
       "relativeRange": 26.8,
-      "finalRange": 19.1,
+      "finalRange": 19.0,
       "usesMarketPrice": false,
       "formalPersonaScoresChanged": false,
       "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
@@ -8087,8 +8101,8 @@ window.INDEX_DATA = {
             "2026-10-22"
           ],
           "thirdTradingDayReached": false,
-          "freshFetchedNow": true,
-          "cacheAge": 0,
+          "freshFetchedNow": false,
+          "cacheAge": 953,
           "coverageStatus": "page_cap_reached_before_third_trading_day",
           "paginationMode": "page"
         }
@@ -8125,8 +8139,8 @@ window.INDEX_DATA = {
             "2026-10-22"
           ],
           "thirdTradingDayReached": false,
-          "freshFetchedNow": true,
-          "cacheAge": 0,
+          "freshFetchedNow": false,
+          "cacheAge": 953,
           "coverageStatus": "page_cap_reached_before_third_trading_day",
           "paginationMode": "page"
         }
@@ -8160,8 +8174,8 @@ window.INDEX_DATA = {
             "2026-10-22"
           ],
           "thirdTradingDayReached": false,
-          "freshFetchedNow": true,
-          "cacheAge": 0,
+          "freshFetchedNow": false,
+          "cacheAge": 953,
           "coverageStatus": "page_cap_reached_before_third_trading_day",
           "paginationMode": "page"
         }
@@ -8184,8 +8198,8 @@ window.INDEX_DATA = {
             "2026-12-15"
           ],
           "thirdTradingDayReached": false,
-          "freshFetchedNow": true,
-          "cacheAge": 0,
+          "freshFetchedNow": false,
+          "cacheAge": 952,
           "coverageStatus": "non_chronological_hot_feed",
           "paginationMode": "last_score_cursor_bounded"
         }
@@ -8208,8 +8222,8 @@ window.INDEX_DATA = {
             "2026-12-15"
           ],
           "thirdTradingDayReached": false,
-          "freshFetchedNow": true,
-          "cacheAge": 0,
+          "freshFetchedNow": false,
+          "cacheAge": 953,
           "coverageStatus": "source_exhausted_before_third_trading_day",
           "paginationMode": "cursor"
         }
@@ -8258,6 +8272,28 @@ window.INDEX_DATA = {
     ],
     "samplePosts": [
       {
+        "title": "他不怕你赢多少，就怕你们不来了，一起团结起来远离股市人人有责",
+        "label": "看空",
+        "score": -3,
+        "comments": 0,
+        "clicks": 15,
+        "source": "上证指数新浪股吧",
+        "platform": "sina",
+        "platformName": "新浪股吧",
+        "publishTime": "2026-12-15T15:25:08+08:00"
+      },
+      {
+        "title": "都别来玩，看他自己表演，他就怕你们不来，逼空主力，一起团结起来远离股市人人有责，远离股市吃香喝辣",
+        "label": "看空",
+        "score": -3,
+        "comments": 0,
+        "clicks": 22,
+        "source": "上证指数新浪股吧",
+        "platform": "sina",
+        "platformName": "新浪股吧",
+        "publishTime": "2026-12-15T15:23:02+08:00"
+      },
+      {
         "title": "加仓买入机会来的，不到10原不行",
         "label": "看多",
         "score": 6,
@@ -8271,7 +8307,7 @@ window.INDEX_DATA = {
       {
         "title": "明天涨停吧！",
         "label": "看多",
-        "score": 3,
+        "score": 4,
         "comments": 0,
         "clicks": 26,
         "source": "上证指数新浪股吧",
@@ -8280,37 +8316,15 @@ window.INDEX_DATA = {
         "publishTime": "2026-12-15T15:15:56+08:00"
       },
       {
-        "title": "12月15日上证指数复盘： 1. 盘面：沪指收3627.56，跌0.14%；成交13605亿，缩量1385亿；超3200股下跌，指数微跌但个股偏弱，存量腾挪、轮动",
-        "label": "看空",
-        "score": -2,
+        "title": "牛，六连阳",
+        "label": "看多",
+        "score": 4,
         "comments": 0,
-        "clicks": 13,
+        "clicks": 11,
         "source": "上证指数新浪股吧",
         "platform": "sina",
         "platformName": "新浪股吧",
-        "publishTime": "2026-12-15T15:12:50+08:00"
-      },
-      {
-        "title": "垃圾，演了一天，拉了一大坨",
-        "label": "看空",
-        "score": -2,
-        "comments": 0,
-        "clicks": 43,
-        "source": "上证指数新浪股吧",
-        "platform": "sina",
-        "platformName": "新浪股吧",
-        "publishTime": "2026-12-15T15:12:44+08:00"
-      },
-      {
-        "title": "缩量下跌还会下跌",
-        "label": "看空",
-        "score": -2,
-        "comments": 0,
-        "clicks": 10,
-        "source": "上证指数新浪股吧",
-        "platform": "sina",
-        "platformName": "新浪股吧",
-        "publishTime": "2026-12-15T15:09:55+08:00"
+        "publishTime": "2026-12-15T15:04:28+08:00"
       },
       {
         "title": "又是亏损的一天，以后回本一点立马清仓，等大盘暴跌再进买一点",
@@ -8415,1356 +8429,6 @@ window.INDEX_DATA = {
   },
   "sectorIndices": [
     {
-      "key": "optical_interconnect",
-      "name": "CPO/光模块",
-      "parentKey": "technology",
-      "parentName": "科技与数字经济",
-      "description": "观察高速光模块、光器件及数据中心光互连；不包含普通通信设备、服务器和PCB。CPO是其中的产业主题子集，不代表三家公司全部收入均来自CPO。",
-      "representativeCompanies": [
-        {
-          "code": "300308",
-          "name": "中际旭创",
-          "role": "高速光模块龙头"
-        },
-        {
-          "code": "300502",
-          "name": "新易盛",
-          "role": "高性能光模块"
-        },
-        {
-          "code": "300394",
-          "name": "天孚通信",
-          "role": "光器件与光引擎平台"
-        }
-      ],
-      "catalogVersion": 3,
-      "available": true,
-      "expectedSourceCount": 10,
-      "scores": {
-        "baoma": 56,
-        "novice": 56,
-        "retail": 59,
-        "composite": 57
-      },
-      "signals": {
-        "optimism": 50.9,
-        "fomo": 55.2,
-        "panic": 20.9,
-        "newcomer": 51.0,
-        "intensity": 55.0,
-        "attention": 58.5,
-        "heat": 55.5
-      },
-      "heat": 66.1,
-      "direction": 50.9,
-      "metrics": {
-        "recentPosts": 713,
-        "recent7Posts": 914,
-        "samplePosts": 903,
-        "bullishRatio": 17.4,
-        "bearishRatio": 11.2,
-        "fomoRate": 10.7,
-        "panicRate": 3.8,
-        "newcomerRate": 4.8,
-        "activityIndex": 58.5,
-        "estimatedDailyPosts": 399.78,
-        "weightedDailyPosts3d": 399.78,
-        "weightedVolumeLowerBound": 399.78,
-        "volumeCoverage": 0.888889,
-        "effectiveSample": 452.322,
-        "tradingDays": [
-          "2026-12-15",
-          "2026-12-14",
-          "2026-12-11"
-        ],
-        "dailyPostCounts": [
-          {
-            "date": "2026-12-15",
-            "rawWeight": 0.5,
-            "effectiveWeight": 0.5,
-            "postCount": 713,
-            "equivalentPosts": 697.9,
-            "uniqueAuthors": 560,
-            "available": true
-          },
-          {
-            "date": "2026-12-14",
-            "rawWeight": 0.3,
-            "effectiveWeight": 0.3,
-            "postCount": 84,
-            "equivalentPosts": 79.3,
-            "uniqueAuthors": 74,
-            "available": true
-          },
-          {
-            "date": "2026-12-11",
-            "rawWeight": 0.2,
-            "effectiveWeight": 0.2,
-            "postCount": 117,
-            "equivalentPosts": 111.0,
-            "uniqueAuthors": 99,
-            "available": true
-          }
-        ],
-        "currentTradingDayPosts": 713,
-        "tradingWindowPosts": 914,
-        "uniqueAuthors24": 560,
-        "uniqueAuthors3d": 701,
-        "activityLowerBoundSourceCount": 0,
-        "sourceCount": 9,
-        "platformCount": 4,
-        "personaEvidence": {
-          "status": "experimental_not_used_in_formal_scores",
-          "formalScoresUnchanged": true,
-          "interpretation": {
-            "baoma": "家庭/生活资金或稳健长期型表达，不推断真实身份",
-            "novice": "明确提问、求教或首次入市型表达",
-            "retail": "明确买卖、仓位或主动交易型表达"
-          },
-          "exclusivePriority": [
-            "baoma",
-            "novice",
-            "retail"
-          ],
-          "maskedBeforeCandidateScoring": true,
-          "evidenceCounts": {
-            "baoma": 4,
-            "novice": 41,
-            "retail": 155
-          },
-          "reasonCounts": {
-            "baoma": {
-              "explicit_household": 2,
-              "cautious_household_style": 2
-            },
-            "novice": {
-              "explicit_question_or_learning": 30,
-              "market_question": 11
-            },
-            "retail": {
-              "active_trading_language": 155
-            }
-          },
-          "candidates": {
-            "baoma": {
-              "available": true,
-              "evidencePosts": 4,
-              "sourceCount": 2,
-              "platformCount": 1,
-              "maskedDirectionRaw": 54.8,
-              "evidenceWeight": 0.258,
-              "candidateShrunkDirection": 53.8
-            },
-            "novice": {
-              "available": true,
-              "evidencePosts": 41,
-              "sourceCount": 8,
-              "platformCount": 4,
-              "maskedDirectionRaw": 45.8,
-              "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 48.5
-            },
-            "retail": {
-              "available": true,
-              "evidencePosts": 155,
-              "sourceCount": 9,
-              "platformCount": 4,
-              "maskedDirectionRaw": 50.1,
-              "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 51.3
-            }
-          }
-        },
-        "samplingPolicy": {
-          "mode": "measured",
-          "capPerSourcePublishedDay": null,
-          "postsBefore": 916,
-          "postsAfterAuthorLimit": 914,
-          "postsSelected": 914,
-          "activityPosts": 914,
-          "sourceDayBucketsCapped": 0,
-          "selectionUsesSentiment": false
-        },
-        "attentionBaseline": {
-          "mode": "measured",
-          "method": "three_trading_day_weighted_post_volume",
-          "sourceStatusCounts": {
-            "applied": 9
-          },
-          "fallbackReasons": {},
-          "missingDaysAssumedZero": false,
-          "tradingDayWeights": [
-            0.5,
-            0.3,
-            0.2
-          ],
-          "usesFutureDates": false,
-          "usesInteractions": false
-        },
-        "fairness": {
-          "method": "fixed_four_channels_then_fixed_units_then_fixed_50_30_20",
-          "channelWeights": [
-            {
-              "key": "eastmoney",
-              "channel": "eastmoney",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.138387,
-              "neutralisedWeight": 0.111613,
-              "reliability": 0.553547,
-              "reliabilityPercent": 55.4,
-              "available": true
-            },
-            {
-              "key": "sina",
-              "channel": "sina",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.080547,
-              "neutralisedWeight": 0.169453,
-              "reliability": 0.322188,
-              "reliabilityPercent": 32.2,
-              "available": true
-            },
-            {
-              "key": "ths",
-              "channel": "ths",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.127632,
-              "neutralisedWeight": 0.122368,
-              "reliability": 0.425439,
-              "reliabilityPercent": 42.5,
-              "available": true
-            },
-            {
-              "key": "taoguba",
-              "channel": "taoguba",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.138151,
-              "neutralisedWeight": 0.111849,
-              "reliability": 0.552606,
-              "reliabilityPercent": 55.3,
-              "available": true
-            }
-          ],
-          "unitWeights": {
-            "eastmoney": [
-              {
-                "key": "300308",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.04263,
-                "neutralisedWeight": 0.040704,
-                "name": "中际旭创"
-              },
-              {
-                "key": "300502",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.049057,
-                "neutralisedWeight": 0.034276,
-                "name": "新易盛"
-              },
-              {
-                "key": "300394",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.0467,
-                "neutralisedWeight": 0.036633,
-                "name": "天孚通信"
-              }
-            ],
-            "sina": [
-              {
-                "key": "300308",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.0,
-                "neutralisedWeight": 0.083333,
-                "name": "中际旭创"
-              },
-              {
-                "key": "300502",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.055179,
-                "neutralisedWeight": 0.028154,
-                "name": "新易盛"
-              },
-              {
-                "key": "300394",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.025368,
-                "neutralisedWeight": 0.057966,
-                "name": "天孚通信"
-              }
-            ],
-            "ths": [
-              {
-                "key": "886033",
-                "mode": "sector",
-                "targetWithinChannel": 1.0,
-                "targetFinalWeight": 0.25,
-                "formalInfluence": 0.127632,
-                "neutralisedWeight": 0.122368,
-                "name": "CPO概念"
-              }
-            ],
-            "taoguba": [
-              {
-                "key": "300308",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.05006,
-                "neutralisedWeight": 0.033274,
-                "name": "中际旭创"
-              },
-              {
-                "key": "300502",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.050198,
-                "neutralisedWeight": 0.033135,
-                "name": "新易盛"
-              },
-              {
-                "key": "300394",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.037893,
-                "neutralisedWeight": 0.04544,
-                "name": "天孚通信"
-              }
-            ]
-          },
-          "effectiveDayWeights": [
-            {
-              "date": "2026-12-15",
-              "weight": 0.5,
-              "channelTargetWeights": {
-                "eastmoney": 0.25,
-                "sina": 0.25,
-                "ths": 0.25,
-                "taoguba": 0.25
-              },
-              "channelFormalInfluence": {
-                "eastmoney": 0.118217,
-                "sina": 0.036842,
-                "ths": 0.1,
-                "taoguba": 0.058532
-              },
-              "channels": {
-                "eastmoney": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.94574,
-                    "fomo": 0.94574,
-                    "panic": 0.94574,
-                    "newcomer": 0.94574,
-                    "intensity": 0.94574,
-                    "attention": 0.94574
-                  }
-                },
-                "sina": {
-                  "status": "observed",
-                  "observedUnitCount": 2,
-                  "unitCoverage": 0.666667,
-                  "signalReliability": {
-                    "optimism": 0.294737,
-                    "fomo": 0.294737,
-                    "panic": 0.294737,
-                    "newcomer": 0.294737,
-                    "intensity": 0.294737,
-                    "attention": 0.294737
-                  }
-                },
-                "ths": {
-                  "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.8,
-                    "fomo": 0.8,
-                    "panic": 0.8,
-                    "newcomer": 0.8,
-                    "intensity": 0.8,
-                    "attention": 0.0
-                  }
-                },
-                "taoguba": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.468254,
-                    "fomo": 0.468254,
-                    "panic": 0.468254,
-                    "newcomer": 0.468254,
-                    "intensity": 0.468254,
-                    "attention": 0.468254
-                  }
-                }
-              }
-            },
-            {
-              "date": "2026-12-14",
-              "weight": 0.3,
-              "channelTargetWeights": {
-                "eastmoney": 0.25,
-                "sina": 0.25,
-                "ths": 0.25,
-                "taoguba": 0.25
-              },
-              "channelFormalInfluence": {
-                "eastmoney": 0.013173,
-                "sina": 0.020905,
-                "ths": 0.027632,
-                "taoguba": 0.047423
-              },
-              "channels": {
-                "eastmoney": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.175641,
-                    "fomo": 0.175641,
-                    "panic": 0.175641,
-                    "newcomer": 0.175641,
-                    "intensity": 0.175641,
-                    "attention": 0.175641
-                  }
-                },
-                "sina": {
-                  "status": "observed",
-                  "observedUnitCount": 2,
-                  "unitCoverage": 0.666667,
-                  "signalReliability": {
-                    "optimism": 0.278736,
-                    "fomo": 0.278736,
-                    "panic": 0.278736,
-                    "newcomer": 0.278736,
-                    "intensity": 0.278736,
-                    "attention": 0.278736
-                  }
-                },
-                "ths": {
-                  "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.368421,
-                    "fomo": 0.368421,
-                    "panic": 0.368421,
-                    "newcomer": 0.368421,
-                    "intensity": 0.368421,
-                    "attention": 0.0
-                  }
-                },
-                "taoguba": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.632303,
-                    "fomo": 0.632303,
-                    "panic": 0.632303,
-                    "newcomer": 0.632303,
-                    "intensity": 0.632303,
-                    "attention": 0.632303
-                  }
-                }
-              }
-            },
-            {
-              "date": "2026-12-11",
-              "weight": 0.2,
-              "channelTargetWeights": {
-                "eastmoney": 0.25,
-                "sina": 0.25,
-                "ths": 0.25,
-                "taoguba": 0.25
-              },
-              "channelFormalInfluence": {
-                "eastmoney": 0.006996,
-                "sina": 0.0228,
-                "ths": 0.0,
-                "taoguba": 0.032197
-              },
-              "channels": {
-                "eastmoney": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.139927,
-                    "fomo": 0.139927,
-                    "panic": 0.139927,
-                    "newcomer": 0.139927,
-                    "intensity": 0.139927,
-                    "attention": 0.139927
-                  }
-                },
-                "sina": {
-                  "status": "observed",
-                  "observedUnitCount": 2,
-                  "unitCoverage": 0.666667,
-                  "signalReliability": {
-                    "optimism": 0.455996,
-                    "fomo": 0.455996,
-                    "panic": 0.455996,
-                    "newcomer": 0.455996,
-                    "intensity": 0.455996,
-                    "attention": 0.455996
-                  }
-                },
-                "ths": {
-                  "status": "unobserved",
-                  "observedUnitCount": 0,
-                  "unitCoverage": 0.0,
-                  "signalReliability": {
-                    "optimism": 0.0,
-                    "fomo": 0.0,
-                    "panic": 0.0,
-                    "newcomer": 0.0,
-                    "intensity": 0.0,
-                    "attention": 0.0
-                  }
-                },
-                "taoguba": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.643939,
-                    "fomo": 0.643939,
-                    "panic": 0.643939,
-                    "newcomer": 0.643939,
-                    "intensity": 0.643939,
-                    "attention": 0.643939
-                  }
-                }
-              }
-            }
-          ],
-          "reliability": 0.463445,
-          "reliabilityPercent": 46.3,
-          "signalReliability": {
-            "optimism": 0.484717,
-            "fomo": 0.484717,
-            "panic": 0.484717,
-            "newcomer": 0.484717,
-            "intensity": 0.484717,
-            "attention": 0.357085
-          },
-          "channelSignals": {
-            "eastmoney": {
-              "optimism": 53.4,
-              "fomo": 54.1,
-              "panic": 18.1,
-              "newcomer": 55.0,
-              "intensity": 55.4,
-              "attention": 60.5
-            },
-            "sina": {
-              "optimism": 50.2,
-              "fomo": 51.4,
-              "panic": 14.5,
-              "newcomer": 48.1,
-              "intensity": 49.3,
-              "attention": 58.8
-            },
-            "ths": {
-              "optimism": 47.9,
-              "fomo": 54.7,
-              "panic": 24.5,
-              "newcomer": 55.0,
-              "intensity": 55.7,
-              "attention": 50.0
-            },
-            "taoguba": {
-              "optimism": 52.1,
-              "fomo": 60.6,
-              "panic": 26.4,
-              "newcomer": 45.7,
-              "intensity": 59.6,
-              "attention": 64.5
-            }
-          },
-          "channelPointCoverage": {
-            "eastmoney": {
-              "optimism": 1.0,
-              "fomo": 1.0,
-              "panic": 1.0,
-              "newcomer": 1.0,
-              "intensity": 1.0,
-              "attention": 1.0
-            },
-            "sina": {
-              "optimism": 0.666667,
-              "fomo": 0.666667,
-              "panic": 0.666667,
-              "newcomer": 0.666667,
-              "intensity": 0.666667,
-              "attention": 0.666667
-            },
-            "ths": {
-              "optimism": 0.8,
-              "fomo": 0.8,
-              "panic": 0.8,
-              "newcomer": 0.8,
-              "intensity": 0.8,
-              "attention": 0.0
-            },
-            "taoguba": {
-              "optimism": 1.0,
-              "fomo": 1.0,
-              "panic": 1.0,
-              "newcomer": 1.0,
-              "intensity": 1.0,
-              "attention": 1.0
-            }
-          },
-          "platformSummary": [
-            {
-              "key": "eastmoney",
-              "channel": "eastmoney",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.138387,
-              "neutralisedWeight": 0.111613,
-              "reliability": 0.553547,
-              "reliabilityPercent": 55.4,
-              "available": true,
-              "mode": "company",
-              "expectedUnitCount": 3,
-              "observedUnitCount": 3,
-              "allowAttention": true,
-              "emotionWeight": 0.138387,
-              "attentionWeight": 0.138387,
-              "name": "东方财富股吧",
-              "volumeEligible": true,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            },
-            {
-              "key": "sina",
-              "channel": "sina",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.080547,
-              "neutralisedWeight": 0.169453,
-              "reliability": 0.322188,
-              "reliabilityPercent": 32.2,
-              "available": true,
-              "mode": "company",
-              "expectedUnitCount": 3,
-              "observedUnitCount": 2,
-              "allowAttention": true,
-              "emotionWeight": 0.080547,
-              "attentionWeight": 0.080547,
-              "name": "新浪股吧",
-              "volumeEligible": true,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            },
-            {
-              "key": "ths",
-              "channel": "ths",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.127632,
-              "neutralisedWeight": 0.122368,
-              "reliability": 0.425439,
-              "reliabilityPercent": 42.5,
-              "available": true,
-              "mode": "sector",
-              "expectedUnitCount": 1,
-              "observedUnitCount": 1,
-              "allowAttention": false,
-              "emotionWeight": 0.127632,
-              "attentionWeight": 0.0,
-              "name": "同花顺板块社区",
-              "volumeEligible": false,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            },
-            {
-              "key": "taoguba",
-              "channel": "taoguba",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.138151,
-              "neutralisedWeight": 0.111849,
-              "reliability": 0.552606,
-              "reliabilityPercent": 55.3,
-              "available": true,
-              "mode": "company",
-              "expectedUnitCount": 3,
-              "observedUnitCount": 3,
-              "allowAttention": true,
-              "emotionWeight": 0.138151,
-              "attentionWeight": 0.138151,
-              "name": "淘股吧",
-              "volumeEligible": true,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            }
-          ],
-          "flags": [
-            "low_reliability",
-            "ths_attention_disabled"
-          ],
-          "concentration": {
-            "channelInfluenceCap": 0.25,
-            "maxTargetChannelWeight": 0.25,
-            "maxFormalChannelInfluence": 0.138387,
-            "targetChannelHHI": 0.25,
-            "capBreached": false
-          },
-          "samplePrior": 12.0,
-          "statusSemantics": {
-            "verified_zero": "collector verified a complete stream with zero qualifying posts",
-            "unobserved": "collector cannot determine whether qualifying posts existed"
-          },
-          "companyWeights": [
-            {
-              "key": "300308",
-              "name": "中际旭创",
-              "targetWeight": 0.25,
-              "effectiveWeight": 0.09269,
-              "neutralisedWeight": 0.15731
-            },
-            {
-              "key": "300502",
-              "name": "新易盛",
-              "targetWeight": 0.25,
-              "effectiveWeight": 0.154434,
-              "neutralisedWeight": 0.095566
-            },
-            {
-              "key": "300394",
-              "name": "天孚通信",
-              "targetWeight": 0.25,
-              "effectiveWeight": 0.109961,
-              "neutralisedWeight": 0.140039
-            }
-          ],
-          "expectedCompanyCount": 3,
-          "providedCompanyCount": 3,
-          "modelVersion": "channel_equal_four_seats_v1",
-          "formalPointEstimateNotSampleWeighted": true,
-          "formalPointEstimateNotSampleProportionWeighted": true,
-          "sampleCountAffectsOwnNeutralShrinkOnly": true,
-          "fixedChannelTargetWeight": 0.25,
-          "channelWeightsNeverRedistributed": true,
-          "weightedCompanyCoverage": 0.866667,
-          "weightedChannelCoverage": 0.866667,
-          "latestObservedCompanyCount": 3,
-          "latestObservedChannelCount": 4,
-          "observedChannelCount": 4,
-          "rankEligible": true,
-          "confidenceLabel": "中",
-          "stabilityBand": {
-            "type": "leave_one_channel_out",
-            "low": 55.0,
-            "high": 57.0,
-            "maxDelta": 2.0,
-            "isStatisticalConfidenceInterval": false
-          }
-        },
-        "heatReliability": 57.0
-      },
-      "platforms": [
-        {
-          "key": "eastmoney",
-          "name": "东方财富股吧",
-          "activityEligible": true,
-          "signals": {
-            "optimism": 63.2,
-            "fomo": 61.4,
-            "newcomer": 56.4,
-            "intensity": 58.5,
-            "attention": 74.6,
-            "panic": 15.1,
-            "heat": 63.9
-          },
-          "raw": {
-            "net": 0.2143430016434973,
-            "fomo": 0.0962609895254303,
-            "panic": 0.019739998981103603,
-            "newcomer": 0.06474004889325821,
-            "intense": 0.3482599282897568
-          },
-          "sampleCount": 616,
-          "sourceCount": 3,
-          "recent24": 604,
-          "activity": {
-            "relativeScore": 71.9,
-            "postingVelocity": 305.05,
-            "weightedDailyPosts3d": 305.05,
-            "uniqueAuthors3d": 467,
-            "uniqueAuthors24": 461,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 13.8,
-          "attentionWeight": 13.8,
-          "targetWeight": 25.0,
-          "formalInfluence": 13.8,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "taoguba",
-          "name": "淘股吧",
-          "activityEligible": false,
-          "signals": {
-            "optimism": 52.7,
-            "fomo": 73.8,
-            "newcomer": 42.6,
-            "intensity": 67.2,
-            "attention": 66.1,
-            "panic": 40.9,
-            "heat": 65.1
-          },
-          "raw": {
-            "net": 0.08373272629855026,
-            "fomo": 0.20876894036744081,
-            "panic": 0.06372880920111428,
-            "newcomer": 0.0030420564301467793,
-            "intense": 0.3551465401836478
-          },
-          "sampleCount": 133,
-          "sourceCount": 3,
-          "recent24": 32,
-          "activity": {
-            "relativeScore": 72.2,
-            "postingVelocity": 40.17,
-            "weightedDailyPosts3d": 40.17,
-            "uniqueAuthors3d": 110,
-            "uniqueAuthors24": 28,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 13.8,
-          "attentionWeight": 13.8,
-          "targetWeight": 25.0,
-          "formalInfluence": 13.8,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "ths",
-          "name": "同花顺板块社区",
-          "activityEligible": false,
-          "signals": {
-            "optimism": 51.4,
-            "fomo": 75.0,
-            "newcomer": 56.6,
-            "intensity": 53.1,
-            "attention": 55.1,
-            "panic": 30.5,
-            "heat": 60.8
-          },
-          "raw": {
-            "net": 0.05653065911399836,
-            "fomo": 0.14149701780731366,
-            "panic": 0.043712469092193604,
-            "newcomer": 0.03438777783688903,
-            "intense": 0.1954697986577183
-          },
-          "sampleCount": 54,
-          "sourceCount": 1,
-          "recent24": 49,
-          "activity": {
-            "relativeScore": 43.2,
-            "postingVelocity": 24.024,
-            "weightedDailyPosts3d": 24.024,
-            "uniqueAuthors3d": 57,
-            "uniqueAuthors24": 49,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 12.8,
-          "attentionWeight": 0.0,
-          "targetWeight": 25.0,
-          "formalInfluence": 12.8,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "sina",
-          "name": "新浪股吧",
-          "activityEligible": true,
-          "signals": {
-            "optimism": 46.9,
-            "fomo": 46.5,
-            "newcomer": 45.2,
-            "intensity": 58.7,
-            "attention": 65.0,
-            "panic": 61.4,
-            "heat": 54.9
-          },
-          "raw": {
-            "net": -0.011217338877473218,
-            "fomo": 0.0417948717948718,
-            "panic": 0.15486748545572077,
-            "newcomer": 0.006666666666666667,
-            "intense": 0.34039431157078215
-          },
-          "sampleCount": 100,
-          "sourceCount": 2,
-          "recent24": 28,
-          "activity": {
-            "relativeScore": 71.0,
-            "postingVelocity": 30.5,
-            "weightedDailyPosts3d": 30.5,
-            "uniqueAuthors3d": 67,
-            "uniqueAuthors24": 22,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 8.1,
-          "attentionWeight": 8.1,
-          "targetWeight": 25.0,
-          "formalInfluence": 8.1,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        }
-      ],
-      "forumSources": [
-        {
-          "code": "300308",
-          "name": "中际旭创吧",
-          "url": "https://guba.eastmoney.com/list,300308.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-09-16T11:49:41+08:00",
-            "newestSeen": "2026-12-15T15:31:10+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09",
-              "2026-12-08",
-              "2026-11-27",
-              "2026-11-23",
-              "2026-11-17",
-              "2026-11-10",
-              "2026-11-05",
-              "2026-10-28",
-              "2026-10-22",
-              "2026-09-16"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "300502",
-          "name": "新易盛吧",
-          "url": "https://guba.eastmoney.com/list,300502.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-10-09T11:12:10+08:00",
-            "newestSeen": "2026-12-15T15:32:45+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09",
-              "2026-12-08",
-              "2026-12-07",
-              "2026-12-04",
-              "2026-11-23",
-              "2026-11-21",
-              "2026-11-19",
-              "2026-11-07",
-              "2026-10-30",
-              "2026-10-09"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "300394",
-          "name": "天孚通信吧",
-          "url": "https://guba.eastmoney.com/list,300394.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-10-29T19:09:16+08:00",
-            "newestSeen": "2026-12-15T15:22:37+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-07",
-              "2026-11-26",
-              "2026-11-16",
-              "2026-11-13",
-              "2026-10-29"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "300502",
-          "name": "新易盛新浪股吧",
-          "url": "https://guba.sina.cn/?s=bar&name=sz300502&from=redirect",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 100,
-            "pageCount": 2,
-            "oldestSeen": "2026-12-11T11:11:38+08:00",
-            "newestSeen": "2026-12-15T15:15:29+08:00",
-            "capHit": false,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_trading_day_reached",
-            "paginationMode": "cursor"
-          }
-        },
-        {
-          "code": "300394",
-          "name": "天孚通信新浪股吧",
-          "url": "https://guba.sina.cn/?s=bar&name=sz300394&from=redirect",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 50,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-10T09:37:28+08:00",
-            "newestSeen": "2026-12-15T14:26:43+08:00",
-            "capHit": false,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_trading_day_reached",
-            "paginationMode": "cursor"
-          }
-        },
-        {
-          "code": "886033",
-          "name": "同花顺CPO概念",
-          "url": "https://c.10jqka.com.cn/lgt/post/open/api/forum/content/v1/hot_feed?code=886033&market_id=48&page=1&page_size=15",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 30,
-            "pageCount": 2,
-            "oldestSeen": "2026-12-09T09:59:47+08:00",
-            "newestSeen": "2026-12-15T15:11:53+08:00",
-            "capHit": true,
-            "chronological": false,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "non_chronological_hot_feed",
-            "paginationMode": "last_score_cursor_bounded"
-          }
-        },
-        {
-          "code": "300308",
-          "name": "淘股吧中际旭创讨论",
-          "url": "https://www.tgb.cn/quotes/sz300308",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-14T21:08:53+08:00",
-            "newestSeen": "2026-12-15T15:21:07+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "anonymous_page_cap_lower_bound",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        },
-        {
-          "code": "300502",
-          "name": "淘股吧新易盛讨论",
-          "url": "https://www.tgb.cn/quotes/sz300502",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-15T11:13:58+08:00",
-            "newestSeen": "2026-12-15T15:16:17+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "anonymous_page_cap_lower_bound",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        },
-        {
-          "code": "300394",
-          "name": "淘股吧天孚通信讨论",
-          "url": "https://www.tgb.cn/quotes/sz300394",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-14T19:55:55+08:00",
-            "newestSeen": "2026-12-15T15:07:41+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "anonymous_page_cap_lower_bound",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        }
-      ],
-      "samplePosts": [
-        {
-          "title": "老乡别跑，暴涨了0.1个点，马上涨停",
-          "label": "看多",
-          "score": 6,
-          "comments": 2,
-          "clicks": 18,
-          "source": "中际旭创吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T14:00:19+08:00"
-        },
-        {
-          "title": "已经跌不下去了！大胆抄底买入！",
-          "label": "看多",
-          "score": 6,
-          "comments": 1,
-          "clicks": 27,
-          "source": "天孚通信吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T09:37:10+08:00"
-        },
-        {
-          "title": "跌停退市吧，别害人了",
-          "label": "看空",
-          "score": -6,
-          "comments": 0,
-          "clicks": 17,
-          "source": "中际旭创吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T14:06:56+08:00"
-        },
-        {
-          "title": "突破18880了，还有个新高度",
-          "label": "看多",
-          "score": 6,
-          "comments": 0,
-          "clicks": 19,
-          "source": "新易盛吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T13:58:24+08:00"
-        },
-        {
-          "title": "$中国长城(000066)$ $电科网安(002268)$ $东方海洋(002086)$ 随便聊下 长城下午加了两笔 尾盘放量接近十个亿 才砸下来一个多点？这承接很强了。 网安竞价被翘开 海洋跌停翻红 有什么共同点呢？ 那就是都是彩田路的标。那再想想 彩田路目前持股最多的题材是啥？就是量子。昨天彩田刚平铺量子的二六三 神舟 之前锁仓了网安。这方向大概率还有机会的。长城作为量子的中军 全天承接都还可以的。尾盘有部分资金选择止损是可以理解的。 长城明天高开预期 有望带着量子网安方向反弹。 最后再说下垃圾永辉 被坑死 本",
-          "label": "看空",
-          "score": -4,
-          "comments": 20,
-          "clicks": 2,
-          "source": "同花顺CPO概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T15:11:53+08:00"
-        },
-        {
-          "title": "$新易盛(300502)$ $天孚通信(300394)$ $中际旭创(300308)$ 11号低开7个点，开盘前我提醒大家不要怕看修复反弹，昨晚上美股大跌，我们今早上低开，开盘前我提醒大家不要慌看好3个方面，有没有承接，有没有放量，反弹有没有力度再做计划，我想说的是不要为还没有发生的事提前焦虑，同时也不要预测大盘，要边走边看，我们也不是无脑看多而是要有认知和交易计划，所谓知行合一就是如此，我不是专业做股票的，也没那么多时间盯盘，所以还是那句话点了关注的你问我我会分享我的想法，但是仅仅是我自己的意见，谁都有判断错误的",
-          "label": "看空",
-          "score": -4,
-          "comments": 2,
-          "clicks": 4,
-          "source": "同花顺CPO概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T14:26:19+08:00"
-        },
-        {
-          "title": "退市吧，新易盛太垃圾了",
-          "label": "看空",
-          "score": -5,
-          "comments": 0,
-          "clicks": 42,
-          "source": "新易盛新浪股吧",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "publishTime": "2026-12-14T09:41:35+08:00"
-        },
-        {
-          "title": "昨天跑路的兄弟开心不？",
-          "label": "看空",
-          "score": -3,
-          "comments": 10,
-          "clicks": 1,
-          "source": "天孚通信新浪股吧",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "publishTime": "2026-12-15T11:33:23+08:00"
-        },
-        {
-          "title": "$行云科技(300209)$ $新易盛(300502)$ $有研新材(600206)$ 股市里，没有人能每次都判断准确。对了，拿住；错了，别恋战。达不到预期，就及时撤离。保住本金，才有下一次机会。",
-          "label": "看多",
-          "score": 2,
-          "comments": 56,
-          "clicks": 16,
-          "source": "同花顺CPO概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T10:44:38+08:00"
-        },
-        {
-          "title": "中际旭创 有传闻利空，具体的没法表达，反正自己注意",
-          "label": "看空",
-          "score": -2,
-          "comments": 28,
-          "clicks": 0,
-          "source": "淘股吧中际旭创讨论",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "publishTime": "2026-12-14T23:11:51+08:00"
-        }
-      ],
-      "legacyHeat": 55.5,
-      "absoluteHeat": 57.8,
-      "relativeHeat": 67.9,
-      "heatRank": 1,
-      "heatTier": "明显升温",
-      "heatModel": {
-        "version": "sector_community_heat_v4_company_equal",
-        "status": "applied",
-        "marketAnchor": 53.1,
-        "legacyEmotionHeat": 55.5,
-        "absoluteHeat": 57.8,
-        "activityIndex": 58.5,
-        "volumeFactor": 58.5,
-        "relativeLatent": 58.1,
-        "relativeHeat": 67.9,
-        "heatTier": "明显升温",
-        "percentile": 98.3,
-        "robustZ": 2.881,
-        "reliability": 57.0,
-        "rankEligible": true,
-        "dispersionGate": 1.0,
-        "crossSectionMedian": 51.29,
-        "crossSectionMAD": 1.35,
-        "crossSectionP90P10": 6.28,
-        "noiseFloor": 1.732,
-        "usesMarketPrice": false,
-        "formalPersonaScoresChanged": false,
-        "weights": {
-          "absoluteAttention": 0.75,
-          "absoluteEmotion": 0.25,
-          "volumeActivity": 0.75,
-          "volumeAttention": 0.25,
-          "relativeVolume": 0.85,
-          "relativeEmotion": 0.15,
-          "finalRelative": 0.65,
-          "finalAbsolute": 0.35
-        },
-        "rawRelativeHeat": 67.9,
-        "rawFinalHeat": 66.1,
-        "rawAbsoluteHeat": 57.8,
-        "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
-        "temporalAlpha": 1.0,
-        "temporalGapDays": 1,
-        "temporalEffectiveAlpha": 1.0,
-        "relativeDailyCap": 20.0,
-        "finalDailyCap": 25.0,
-        "previousRelativeHeat": 67.7,
-        "previousFinalHeat": 66.9
-      },
-      "activityHeat": 66.1,
-      "emotion": null,
-      "emotionN": 0
-    },
-    {
       "key": "ai_compute",
       "name": "AI算力",
       "parentKey": "technology",
@@ -9805,7 +8469,7 @@ window.INDEX_DATA = {
         "attention": 56.4,
         "heat": 53.2
       },
-      "heat": 65.2,
+      "heat": 65.4,
       "direction": 49.8,
       "metrics": {
         "recentPosts": 510,
@@ -10320,8 +8984,8 @@ window.INDEX_DATA = {
           "channelSignals": {
             "eastmoney": {
               "optimism": 47.5,
-              "fomo": 49.4,
-              "panic": 29.7,
+              "fomo": 49.5,
+              "panic": 29.8,
               "newcomer": 52.0,
               "intensity": 58.9,
               "attention": 60.8
@@ -10331,7 +8995,7 @@ window.INDEX_DATA = {
               "fomo": 48.3,
               "panic": 8.9,
               "newcomer": 49.6,
-              "intensity": 51.1,
+              "intensity": 51.0,
               "attention": 55.4
             },
             "ths": {
@@ -10345,7 +9009,7 @@ window.INDEX_DATA = {
             "taoguba": {
               "optimism": 50.5,
               "fomo": 48.1,
-              "panic": 9.2,
+              "panic": 9.3,
               "newcomer": 48.1,
               "intensity": 45.9,
               "attention": 59.2
@@ -10534,7 +9198,7 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 46.4,
-            "fomo": 43.4,
+            "fomo": 43.5,
             "newcomer": 49.3,
             "intensity": 52.9,
             "attention": 72.4,
@@ -10571,7 +9235,7 @@ window.INDEX_DATA = {
           "name": "同花顺板块社区",
           "activityEligible": false,
           "signals": {
-            "optimism": 51.7,
+            "optimism": 51.3,
             "fomo": 65.6,
             "newcomer": 61.2,
             "intensity": 61.3,
@@ -10609,13 +9273,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 46.8,
-            "fomo": 39.1,
+            "optimism": 47.0,
+            "fomo": 39.4,
             "newcomer": 48.9,
-            "intensity": 56.2,
+            "intensity": 56.1,
             "attention": 56.3,
             "panic": 39.2,
-            "heat": 50.0
+            "heat": 50.1
           },
           "raw": {
             "net": -0.050981037376943525,
@@ -10648,7 +9312,7 @@ window.INDEX_DATA = {
           "activityEligible": false,
           "signals": {
             "optimism": 52.1,
-            "fomo": 51.8,
+            "fomo": 52.0,
             "newcomer": 51.8,
             "intensity": 39.3,
             "attention": 55.1,
@@ -10713,8 +9377,8 @@ window.INDEX_DATA = {
               "2026-11-09"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -10745,8 +9409,8 @@ window.INDEX_DATA = {
               "2026-11-22"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -10772,8 +9436,8 @@ window.INDEX_DATA = {
               "2026-11-25"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -10812,8 +9476,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -10842,8 +9506,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -10867,8 +9531,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "cursor"
           }
@@ -10895,8 +9559,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -10920,8 +9584,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -10945,8 +9609,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -10971,8 +9635,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -11093,12 +9757,12 @@ window.INDEX_DATA = {
       "legacyHeat": 53.2,
       "absoluteHeat": 55.6,
       "relativeHeat": 67.2,
-      "heatRank": 2,
+      "heatRank": 1,
       "heatTier": "明显升温",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 53.2,
         "absoluteHeat": 55.6,
         "activityIndex": 56.4,
@@ -11107,7 +9771,7 @@ window.INDEX_DATA = {
         "relativeHeat": 67.2,
         "heatTier": "明显升温",
         "percentile": 91.7,
-        "robustZ": 1.973,
+        "robustZ": 1.971,
         "reliability": 61.1,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -11128,7 +9792,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 67.2,
-        "rawFinalHeat": 65.2,
+        "rawFinalHeat": 65.4,
         "rawAbsoluteHeat": 55.6,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -11139,7 +9803,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 66.5,
         "previousFinalHeat": 65.6
       },
-      "activityHeat": 65.2,
+      "activityHeat": 65.4,
       "emotion": null,
       "emotionN": 0
     },
@@ -11170,29 +9834,29 @@ window.INDEX_DATA = {
       "available": true,
       "expectedSourceCount": 10,
       "scores": {
-        "baoma": 58,
+        "baoma": 57,
         "novice": 57,
         "retail": 60,
         "composite": 58
       },
       "signals": {
         "optimism": 54.3,
-        "fomo": 57.2,
+        "fomo": 56.8,
         "panic": 13.2,
         "newcomer": 52.5,
-        "intensity": 55.4,
+        "intensity": 55.3,
         "attention": 56.9,
-        "heat": 56.0
+        "heat": 55.8
       },
-      "heat": 65.0,
+      "heat": 65.2,
       "direction": 54.3,
       "metrics": {
         "recentPosts": 568,
         "recent7Posts": 695,
         "samplePosts": 679,
-        "bullishRatio": 28.4,
+        "bullishRatio": 28.3,
         "bearishRatio": 8.5,
-        "fomoRate": 17.6,
+        "fomoRate": 17.5,
         "panicRate": 2.4,
         "newcomerRate": 2.2,
         "activityIndex": 56.9,
@@ -11281,7 +9945,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 59.6,
               "evidenceWeight": 0.258,
-              "candidateShrunkDirection": 57.0
+              "candidateShrunkDirection": 56.8
             },
             "novice": {
               "available": true,
@@ -11290,7 +9954,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 65.9,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 62.5
+              "candidateShrunkDirection": 62.4
             },
             "retail": {
               "available": true,
@@ -11299,7 +9963,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 55.5,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 55.7
+              "candidateShrunkDirection": 55.6
             }
           }
         },
@@ -11701,15 +10365,15 @@ window.INDEX_DATA = {
               "fomo": 61.8,
               "panic": 12.5,
               "newcomer": 49.4,
-              "intensity": 58.9,
+              "intensity": 58.8,
               "attention": 55.9
             },
             "sina": {
               "optimism": 49.8,
-              "fomo": 51.6,
+              "fomo": 49.9,
               "panic": 8.8,
               "newcomer": 51.3,
-              "intensity": 50.2,
+              "intensity": 50.1,
               "attention": 58.5
             },
             "ths": {
@@ -11722,8 +10386,8 @@ window.INDEX_DATA = {
             },
             "taoguba": {
               "optimism": 58.6,
-              "fomo": 60.2,
-              "panic": 11.8,
+              "fomo": 60.3,
+              "panic": 11.9,
               "newcomer": 51.2,
               "intensity": 60.1,
               "attention": 63.4
@@ -11949,17 +10613,17 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 45.4,
-            "fomo": 58.5,
+            "optimism": 44.2,
+            "fomo": 54.9,
             "newcomer": 55.4,
-            "intensity": 55.9,
+            "intensity": 55.7,
             "attention": 60.5,
             "panic": 21.4,
-            "heat": 58.0
+            "heat": 56.8
           },
           "raw": {
-            "net": -0.08120278110082801,
-            "fomo": 0.07872818718258941,
+            "net": -0.08504719234955871,
+            "fomo": 0.06969586443305092,
             "panic": 0.03480358927749647,
             "newcomer": 0.02096616278645451,
             "intense": 0.27167547669357783
@@ -11990,7 +10654,7 @@ window.INDEX_DATA = {
             "optimism": 64.8,
             "fomo": 73.0,
             "newcomer": 55.0,
-            "intensity": 72.0,
+            "intensity": 71.9,
             "attention": 67.9,
             "panic": 23.1,
             "heat": 68.5
@@ -12096,8 +10760,8 @@ window.INDEX_DATA = {
               "2026-09-17"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -12125,8 +10789,8 @@ window.INDEX_DATA = {
               "2026-12-02"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -12156,8 +10820,8 @@ window.INDEX_DATA = {
               "2026-12-02"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -12181,8 +10845,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "cursor"
           }
@@ -12213,8 +10877,8 @@ window.INDEX_DATA = {
               "2026-12-02"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -12243,8 +10907,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -12268,8 +10932,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 914,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -12292,8 +10956,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -12316,8 +10980,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -12340,8 +11004,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -12459,24 +11123,24 @@ window.INDEX_DATA = {
           "publishTime": "2026-12-14T14:40:37+08:00"
         }
       ],
-      "legacyHeat": 56.0,
-      "absoluteHeat": 56.7,
+      "legacyHeat": 55.8,
+      "absoluteHeat": 56.6,
       "relativeHeat": 66.6,
-      "heatRank": 3,
+      "heatRank": 2,
       "heatTier": "明显升温",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
-        "legacyEmotionHeat": 56.0,
-        "absoluteHeat": 56.7,
+        "marketAnchor": 53.3,
+        "legacyEmotionHeat": 55.8,
+        "absoluteHeat": 56.6,
         "activityIndex": 56.9,
         "volumeFactor": 56.9,
-        "relativeLatent": 56.8,
+        "relativeLatent": 56.7,
         "relativeHeat": 66.6,
         "heatTier": "明显升温",
         "percentile": 95.0,
-        "robustZ": 2.334,
+        "robustZ": 2.318,
         "reliability": 55.8,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -12497,8 +11161,8 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 66.6,
-        "rawFinalHeat": 65.0,
-        "rawAbsoluteHeat": 56.7,
+        "rawFinalHeat": 65.2,
+        "rawAbsoluteHeat": 56.6,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
         "temporalGapDays": 1,
@@ -12508,7 +11172,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 61.2,
         "previousFinalHeat": 62.0
       },
-      "activityHeat": 65.0,
+      "activityHeat": 65.2,
       "emotion": null,
       "emotionN": 0
     },
@@ -12549,11 +11213,11 @@ window.INDEX_DATA = {
         "fomo": 47.0,
         "panic": 12.9,
         "newcomer": 48.8,
-        "intensity": 51.6,
+        "intensity": 51.5,
         "attention": 56.2,
         "heat": 51.2
       },
-      "heat": 64.9,
+      "heat": 65.1,
       "direction": 48.8,
       "metrics": {
         "recentPosts": 620,
@@ -13076,19 +11740,19 @@ window.INDEX_DATA = {
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 47.0,
+              "optimism": 47.2,
               "fomo": 41.3,
               "panic": 22.9,
               "newcomer": 52.0,
-              "intensity": 56.1,
+              "intensity": 55.7,
               "attention": 61.1
             },
             "sina": {
-              "optimism": 47.7,
-              "fomo": 45.0,
+              "optimism": 47.8,
+              "fomo": 45.1,
               "panic": 11.6,
               "newcomer": 45.9,
-              "intensity": 50.6,
+              "intensity": 50.5,
               "attention": 59.1
             },
             "ths": {
@@ -13291,19 +11955,19 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 42.0,
-            "fomo": 35.4,
+            "fomo": 35.5,
             "newcomer": 59.9,
-            "intensity": 62.6,
+            "intensity": 62.5,
             "attention": 74.1,
             "panic": 49.8,
             "heat": 57.5
           },
           "raw": {
-            "net": -0.05920549027451509,
+            "net": -0.05888195141932706,
             "fomo": 0.028563331850430883,
             "panic": 0.08536329850885453,
             "newcomer": 0.05186993722069423,
-            "intense": 0.2815844709907194
+            "intense": 0.2804879797626493
           },
           "sampleCount": 647,
           "sourceCount": 3,
@@ -13328,7 +11992,7 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 49.1,
+            "optimism": 49.0,
             "fomo": 49.0,
             "newcomer": 38.6,
             "intensity": 46.1,
@@ -13366,10 +12030,10 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 42.2,
-            "fomo": 36.6,
+            "optimism": 42.5,
+            "fomo": 36.8,
             "newcomer": 38.1,
-            "intensity": 61.3,
+            "intensity": 60.9,
             "attention": 61.0,
             "panic": 24.6,
             "heat": 50.3
@@ -13473,8 +12137,8 @@ window.INDEX_DATA = {
               "2026-10-21"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -13508,8 +12172,8 @@ window.INDEX_DATA = {
               "2026-10-17"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -13538,8 +12202,8 @@ window.INDEX_DATA = {
               "2026-11-19"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -13566,8 +12230,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -13594,8 +12258,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -13629,8 +12293,8 @@ window.INDEX_DATA = {
               "2026-12-02"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -13654,8 +12318,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 928,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -13679,8 +12343,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 927,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -13705,8 +12369,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -13731,8 +12395,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -13765,8 +12429,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -13887,12 +12551,12 @@ window.INDEX_DATA = {
       "legacyHeat": 51.2,
       "absoluteHeat": 55.0,
       "relativeHeat": 66.9,
-      "heatRank": 4,
+      "heatRank": 3,
       "heatTier": "明显升温",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.2,
         "absoluteHeat": 55.0,
         "activityIndex": 56.2,
@@ -13901,7 +12565,7 @@ window.INDEX_DATA = {
         "relativeHeat": 66.9,
         "heatTier": "明显升温",
         "percentile": 88.3,
-        "robustZ": 1.773,
+        "robustZ": 1.771,
         "reliability": 63.5,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -13922,7 +12586,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 66.9,
-        "rawFinalHeat": 64.9,
+        "rawFinalHeat": 65.1,
         "rawAbsoluteHeat": 55.0,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -13933,9 +12597,1359 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 58.6,
         "previousFinalHeat": 60.0
       },
-      "activityHeat": 64.9,
+      "activityHeat": 65.1,
       "emotion": null,
       "emotionN": 0
+    },
+    {
+      "key": "optical_interconnect",
+      "name": "CPO/光模块",
+      "parentKey": "technology",
+      "parentName": "科技与数字经济",
+      "description": "观察高速光模块、光器件及数据中心光互连；不包含普通通信设备、服务器和PCB。CPO是其中的产业主题子集，不代表三家公司全部收入均来自CPO。",
+      "representativeCompanies": [
+        {
+          "code": "300308",
+          "name": "中际旭创",
+          "role": "高速光模块龙头"
+        },
+        {
+          "code": "300502",
+          "name": "新易盛",
+          "role": "高性能光模块"
+        },
+        {
+          "code": "300394",
+          "name": "天孚通信",
+          "role": "光器件与光引擎平台"
+        }
+      ],
+      "catalogVersion": 3,
+      "available": true,
+      "expectedSourceCount": 10,
+      "scores": {
+        "baoma": 56,
+        "novice": 56,
+        "retail": 59,
+        "composite": 57
+      },
+      "signals": {
+        "optimism": 51.5,
+        "fomo": 52.7,
+        "panic": 18.0,
+        "newcomer": 51.0,
+        "intensity": 56.0,
+        "attention": 58.5,
+        "heat": 55.0
+      },
+      "heat": 63.5,
+      "direction": 51.5,
+      "metrics": {
+        "recentPosts": 713,
+        "recent7Posts": 914,
+        "samplePosts": 903,
+        "bullishRatio": 21.8,
+        "bearishRatio": 18.6,
+        "fomoRate": 9.7,
+        "panicRate": 2.7,
+        "newcomerRate": 4.8,
+        "activityIndex": 58.5,
+        "estimatedDailyPosts": 399.78,
+        "weightedDailyPosts3d": 399.78,
+        "weightedVolumeLowerBound": 399.78,
+        "volumeCoverage": 0.888889,
+        "effectiveSample": 452.322,
+        "tradingDays": [
+          "2026-12-15",
+          "2026-12-14",
+          "2026-12-11"
+        ],
+        "dailyPostCounts": [
+          {
+            "date": "2026-12-15",
+            "rawWeight": 0.5,
+            "effectiveWeight": 0.5,
+            "postCount": 713,
+            "equivalentPosts": 697.9,
+            "uniqueAuthors": 560,
+            "available": true
+          },
+          {
+            "date": "2026-12-14",
+            "rawWeight": 0.3,
+            "effectiveWeight": 0.3,
+            "postCount": 84,
+            "equivalentPosts": 79.3,
+            "uniqueAuthors": 74,
+            "available": true
+          },
+          {
+            "date": "2026-12-11",
+            "rawWeight": 0.2,
+            "effectiveWeight": 0.2,
+            "postCount": 117,
+            "equivalentPosts": 111.0,
+            "uniqueAuthors": 99,
+            "available": true
+          }
+        ],
+        "currentTradingDayPosts": 713,
+        "tradingWindowPosts": 914,
+        "uniqueAuthors24": 560,
+        "uniqueAuthors3d": 701,
+        "activityLowerBoundSourceCount": 0,
+        "sourceCount": 9,
+        "platformCount": 4,
+        "personaEvidence": {
+          "status": "experimental_not_used_in_formal_scores",
+          "formalScoresUnchanged": true,
+          "interpretation": {
+            "baoma": "家庭/生活资金或稳健长期型表达，不推断真实身份",
+            "novice": "明确提问、求教或首次入市型表达",
+            "retail": "明确买卖、仓位或主动交易型表达"
+          },
+          "exclusivePriority": [
+            "baoma",
+            "novice",
+            "retail"
+          ],
+          "maskedBeforeCandidateScoring": true,
+          "evidenceCounts": {
+            "baoma": 4,
+            "novice": 41,
+            "retail": 155
+          },
+          "reasonCounts": {
+            "baoma": {
+              "explicit_household": 2,
+              "cautious_household_style": 2
+            },
+            "novice": {
+              "explicit_question_or_learning": 30,
+              "market_question": 11
+            },
+            "retail": {
+              "active_trading_language": 155
+            }
+          },
+          "candidates": {
+            "baoma": {
+              "available": true,
+              "evidencePosts": 4,
+              "sourceCount": 2,
+              "platformCount": 1,
+              "maskedDirectionRaw": 54.8,
+              "evidenceWeight": 0.258,
+              "candidateShrunkDirection": 55.3
+            },
+            "novice": {
+              "available": true,
+              "evidencePosts": 41,
+              "sourceCount": 8,
+              "platformCount": 4,
+              "maskedDirectionRaw": 45.9,
+              "evidenceWeight": 0.65,
+              "candidateShrunkDirection": 49.3
+            },
+            "retail": {
+              "available": true,
+              "evidencePosts": 155,
+              "sourceCount": 9,
+              "platformCount": 4,
+              "maskedDirectionRaw": 50.1,
+              "evidenceWeight": 0.65,
+              "candidateShrunkDirection": 52.0
+            }
+          }
+        },
+        "samplingPolicy": {
+          "mode": "measured",
+          "capPerSourcePublishedDay": null,
+          "postsBefore": 916,
+          "postsAfterAuthorLimit": 914,
+          "postsSelected": 914,
+          "activityPosts": 914,
+          "sourceDayBucketsCapped": 0,
+          "selectionUsesSentiment": false
+        },
+        "attentionBaseline": {
+          "mode": "measured",
+          "method": "three_trading_day_weighted_post_volume",
+          "sourceStatusCounts": {
+            "applied": 9
+          },
+          "fallbackReasons": {},
+          "missingDaysAssumedZero": false,
+          "tradingDayWeights": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "usesFutureDates": false,
+          "usesInteractions": false
+        },
+        "fairness": {
+          "method": "fixed_four_channels_then_fixed_units_then_fixed_50_30_20",
+          "channelWeights": [
+            {
+              "key": "eastmoney",
+              "channel": "eastmoney",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.138387,
+              "neutralisedWeight": 0.111613,
+              "reliability": 0.553547,
+              "reliabilityPercent": 55.4,
+              "available": true
+            },
+            {
+              "key": "sina",
+              "channel": "sina",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.080547,
+              "neutralisedWeight": 0.169453,
+              "reliability": 0.322188,
+              "reliabilityPercent": 32.2,
+              "available": true
+            },
+            {
+              "key": "ths",
+              "channel": "ths",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.127632,
+              "neutralisedWeight": 0.122368,
+              "reliability": 0.425439,
+              "reliabilityPercent": 42.5,
+              "available": true
+            },
+            {
+              "key": "taoguba",
+              "channel": "taoguba",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.138151,
+              "neutralisedWeight": 0.111849,
+              "reliability": 0.552606,
+              "reliabilityPercent": 55.3,
+              "available": true
+            }
+          ],
+          "unitWeights": {
+            "eastmoney": [
+              {
+                "key": "300308",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.04263,
+                "neutralisedWeight": 0.040704,
+                "name": "中际旭创"
+              },
+              {
+                "key": "300502",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.049057,
+                "neutralisedWeight": 0.034276,
+                "name": "新易盛"
+              },
+              {
+                "key": "300394",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.0467,
+                "neutralisedWeight": 0.036633,
+                "name": "天孚通信"
+              }
+            ],
+            "sina": [
+              {
+                "key": "300308",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.0,
+                "neutralisedWeight": 0.083333,
+                "name": "中际旭创"
+              },
+              {
+                "key": "300502",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.055179,
+                "neutralisedWeight": 0.028154,
+                "name": "新易盛"
+              },
+              {
+                "key": "300394",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.025368,
+                "neutralisedWeight": 0.057966,
+                "name": "天孚通信"
+              }
+            ],
+            "ths": [
+              {
+                "key": "886033",
+                "mode": "sector",
+                "targetWithinChannel": 1.0,
+                "targetFinalWeight": 0.25,
+                "formalInfluence": 0.127632,
+                "neutralisedWeight": 0.122368,
+                "name": "CPO概念"
+              }
+            ],
+            "taoguba": [
+              {
+                "key": "300308",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.05006,
+                "neutralisedWeight": 0.033274,
+                "name": "中际旭创"
+              },
+              {
+                "key": "300502",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.050198,
+                "neutralisedWeight": 0.033135,
+                "name": "新易盛"
+              },
+              {
+                "key": "300394",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.037893,
+                "neutralisedWeight": 0.04544,
+                "name": "天孚通信"
+              }
+            ]
+          },
+          "effectiveDayWeights": [
+            {
+              "date": "2026-12-15",
+              "weight": 0.5,
+              "channelTargetWeights": {
+                "eastmoney": 0.25,
+                "sina": 0.25,
+                "ths": 0.25,
+                "taoguba": 0.25
+              },
+              "channelFormalInfluence": {
+                "eastmoney": 0.118217,
+                "sina": 0.036842,
+                "ths": 0.1,
+                "taoguba": 0.058532
+              },
+              "channels": {
+                "eastmoney": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.94574,
+                    "fomo": 0.94574,
+                    "panic": 0.94574,
+                    "newcomer": 0.94574,
+                    "intensity": 0.94574,
+                    "attention": 0.94574
+                  }
+                },
+                "sina": {
+                  "status": "observed",
+                  "observedUnitCount": 2,
+                  "unitCoverage": 0.666667,
+                  "signalReliability": {
+                    "optimism": 0.294737,
+                    "fomo": 0.294737,
+                    "panic": 0.294737,
+                    "newcomer": 0.294737,
+                    "intensity": 0.294737,
+                    "attention": 0.294737
+                  }
+                },
+                "ths": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.8,
+                    "fomo": 0.8,
+                    "panic": 0.8,
+                    "newcomer": 0.8,
+                    "intensity": 0.8,
+                    "attention": 0.0
+                  }
+                },
+                "taoguba": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.468254,
+                    "fomo": 0.468254,
+                    "panic": 0.468254,
+                    "newcomer": 0.468254,
+                    "intensity": 0.468254,
+                    "attention": 0.468254
+                  }
+                }
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "weight": 0.3,
+              "channelTargetWeights": {
+                "eastmoney": 0.25,
+                "sina": 0.25,
+                "ths": 0.25,
+                "taoguba": 0.25
+              },
+              "channelFormalInfluence": {
+                "eastmoney": 0.013173,
+                "sina": 0.020905,
+                "ths": 0.027632,
+                "taoguba": 0.047423
+              },
+              "channels": {
+                "eastmoney": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.175641,
+                    "fomo": 0.175641,
+                    "panic": 0.175641,
+                    "newcomer": 0.175641,
+                    "intensity": 0.175641,
+                    "attention": 0.175641
+                  }
+                },
+                "sina": {
+                  "status": "observed",
+                  "observedUnitCount": 2,
+                  "unitCoverage": 0.666667,
+                  "signalReliability": {
+                    "optimism": 0.278736,
+                    "fomo": 0.278736,
+                    "panic": 0.278736,
+                    "newcomer": 0.278736,
+                    "intensity": 0.278736,
+                    "attention": 0.278736
+                  }
+                },
+                "ths": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.368421,
+                    "fomo": 0.368421,
+                    "panic": 0.368421,
+                    "newcomer": 0.368421,
+                    "intensity": 0.368421,
+                    "attention": 0.0
+                  }
+                },
+                "taoguba": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.632303,
+                    "fomo": 0.632303,
+                    "panic": 0.632303,
+                    "newcomer": 0.632303,
+                    "intensity": 0.632303,
+                    "attention": 0.632303
+                  }
+                }
+              }
+            },
+            {
+              "date": "2026-12-11",
+              "weight": 0.2,
+              "channelTargetWeights": {
+                "eastmoney": 0.25,
+                "sina": 0.25,
+                "ths": 0.25,
+                "taoguba": 0.25
+              },
+              "channelFormalInfluence": {
+                "eastmoney": 0.006996,
+                "sina": 0.0228,
+                "ths": 0.0,
+                "taoguba": 0.032197
+              },
+              "channels": {
+                "eastmoney": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.139927,
+                    "fomo": 0.139927,
+                    "panic": 0.139927,
+                    "newcomer": 0.139927,
+                    "intensity": 0.139927,
+                    "attention": 0.139927
+                  }
+                },
+                "sina": {
+                  "status": "observed",
+                  "observedUnitCount": 2,
+                  "unitCoverage": 0.666667,
+                  "signalReliability": {
+                    "optimism": 0.455996,
+                    "fomo": 0.455996,
+                    "panic": 0.455996,
+                    "newcomer": 0.455996,
+                    "intensity": 0.455996,
+                    "attention": 0.455996
+                  }
+                },
+                "ths": {
+                  "status": "unobserved",
+                  "observedUnitCount": 0,
+                  "unitCoverage": 0.0,
+                  "signalReliability": {
+                    "optimism": 0.0,
+                    "fomo": 0.0,
+                    "panic": 0.0,
+                    "newcomer": 0.0,
+                    "intensity": 0.0,
+                    "attention": 0.0
+                  }
+                },
+                "taoguba": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.643939,
+                    "fomo": 0.643939,
+                    "panic": 0.643939,
+                    "newcomer": 0.643939,
+                    "intensity": 0.643939,
+                    "attention": 0.643939
+                  }
+                }
+              }
+            }
+          ],
+          "reliability": 0.463445,
+          "reliabilityPercent": 46.3,
+          "signalReliability": {
+            "optimism": 0.484717,
+            "fomo": 0.484717,
+            "panic": 0.484717,
+            "newcomer": 0.484717,
+            "intensity": 0.484717,
+            "attention": 0.357085
+          },
+          "channelSignals": {
+            "eastmoney": {
+              "optimism": 53.9,
+              "fomo": 51.5,
+              "panic": 16.3,
+              "newcomer": 55.0,
+              "intensity": 58.6,
+              "attention": 60.5
+            },
+            "sina": {
+              "optimism": 50.1,
+              "fomo": 49.4,
+              "panic": 11.9,
+              "newcomer": 48.1,
+              "intensity": 49.0,
+              "attention": 58.8
+            },
+            "ths": {
+              "optimism": 49.0,
+              "fomo": 52.0,
+              "panic": 21.2,
+              "newcomer": 55.0,
+              "intensity": 55.7,
+              "attention": 50.0
+            },
+            "taoguba": {
+              "optimism": 53.1,
+              "fomo": 58.2,
+              "panic": 22.6,
+              "newcomer": 45.7,
+              "intensity": 60.8,
+              "attention": 64.5
+            }
+          },
+          "channelPointCoverage": {
+            "eastmoney": {
+              "optimism": 1.0,
+              "fomo": 1.0,
+              "panic": 1.0,
+              "newcomer": 1.0,
+              "intensity": 1.0,
+              "attention": 1.0
+            },
+            "sina": {
+              "optimism": 0.666667,
+              "fomo": 0.666667,
+              "panic": 0.666667,
+              "newcomer": 0.666667,
+              "intensity": 0.666667,
+              "attention": 0.666667
+            },
+            "ths": {
+              "optimism": 0.8,
+              "fomo": 0.8,
+              "panic": 0.8,
+              "newcomer": 0.8,
+              "intensity": 0.8,
+              "attention": 0.0
+            },
+            "taoguba": {
+              "optimism": 1.0,
+              "fomo": 1.0,
+              "panic": 1.0,
+              "newcomer": 1.0,
+              "intensity": 1.0,
+              "attention": 1.0
+            }
+          },
+          "platformSummary": [
+            {
+              "key": "eastmoney",
+              "channel": "eastmoney",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.138387,
+              "neutralisedWeight": 0.111613,
+              "reliability": 0.553547,
+              "reliabilityPercent": 55.4,
+              "available": true,
+              "mode": "company",
+              "expectedUnitCount": 3,
+              "observedUnitCount": 3,
+              "allowAttention": true,
+              "emotionWeight": 0.138387,
+              "attentionWeight": 0.138387,
+              "name": "东方财富股吧",
+              "volumeEligible": true,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            },
+            {
+              "key": "sina",
+              "channel": "sina",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.080547,
+              "neutralisedWeight": 0.169453,
+              "reliability": 0.322188,
+              "reliabilityPercent": 32.2,
+              "available": true,
+              "mode": "company",
+              "expectedUnitCount": 3,
+              "observedUnitCount": 2,
+              "allowAttention": true,
+              "emotionWeight": 0.080547,
+              "attentionWeight": 0.080547,
+              "name": "新浪股吧",
+              "volumeEligible": true,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            },
+            {
+              "key": "ths",
+              "channel": "ths",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.127632,
+              "neutralisedWeight": 0.122368,
+              "reliability": 0.425439,
+              "reliabilityPercent": 42.5,
+              "available": true,
+              "mode": "sector",
+              "expectedUnitCount": 1,
+              "observedUnitCount": 1,
+              "allowAttention": false,
+              "emotionWeight": 0.127632,
+              "attentionWeight": 0.0,
+              "name": "同花顺板块社区",
+              "volumeEligible": false,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            },
+            {
+              "key": "taoguba",
+              "channel": "taoguba",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.138151,
+              "neutralisedWeight": 0.111849,
+              "reliability": 0.552606,
+              "reliabilityPercent": 55.3,
+              "available": true,
+              "mode": "company",
+              "expectedUnitCount": 3,
+              "observedUnitCount": 3,
+              "allowAttention": true,
+              "emotionWeight": 0.138151,
+              "attentionWeight": 0.138151,
+              "name": "淘股吧",
+              "volumeEligible": true,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            }
+          ],
+          "flags": [
+            "low_reliability",
+            "ths_attention_disabled"
+          ],
+          "concentration": {
+            "channelInfluenceCap": 0.25,
+            "maxTargetChannelWeight": 0.25,
+            "maxFormalChannelInfluence": 0.138387,
+            "targetChannelHHI": 0.25,
+            "capBreached": false
+          },
+          "samplePrior": 12.0,
+          "statusSemantics": {
+            "verified_zero": "collector verified a complete stream with zero qualifying posts",
+            "unobserved": "collector cannot determine whether qualifying posts existed"
+          },
+          "companyWeights": [
+            {
+              "key": "300308",
+              "name": "中际旭创",
+              "targetWeight": 0.25,
+              "effectiveWeight": 0.09269,
+              "neutralisedWeight": 0.15731
+            },
+            {
+              "key": "300502",
+              "name": "新易盛",
+              "targetWeight": 0.25,
+              "effectiveWeight": 0.154434,
+              "neutralisedWeight": 0.095566
+            },
+            {
+              "key": "300394",
+              "name": "天孚通信",
+              "targetWeight": 0.25,
+              "effectiveWeight": 0.109961,
+              "neutralisedWeight": 0.140039
+            }
+          ],
+          "expectedCompanyCount": 3,
+          "providedCompanyCount": 3,
+          "modelVersion": "channel_equal_four_seats_v1",
+          "formalPointEstimateNotSampleWeighted": true,
+          "formalPointEstimateNotSampleProportionWeighted": true,
+          "sampleCountAffectsOwnNeutralShrinkOnly": true,
+          "fixedChannelTargetWeight": 0.25,
+          "channelWeightsNeverRedistributed": true,
+          "weightedCompanyCoverage": 0.866667,
+          "weightedChannelCoverage": 0.866667,
+          "latestObservedCompanyCount": 3,
+          "latestObservedChannelCount": 4,
+          "observedChannelCount": 4,
+          "rankEligible": true,
+          "confidenceLabel": "中",
+          "stabilityBand": {
+            "type": "leave_one_channel_out",
+            "low": 55.0,
+            "high": 57.0,
+            "maxDelta": 2.0,
+            "isStatisticalConfidenceInterval": false
+          }
+        },
+        "heatReliability": 57.0
+      },
+      "platforms": [
+        {
+          "key": "eastmoney",
+          "name": "东方财富股吧",
+          "activityEligible": true,
+          "signals": {
+            "optimism": 63.2,
+            "fomo": 58.6,
+            "newcomer": 56.4,
+            "intensity": 58.8,
+            "attention": 74.6,
+            "panic": 12.9,
+            "heat": 63.1
+          },
+          "raw": {
+            "net": 0.21450606155870694,
+            "fomo": 0.08987223373562037,
+            "panic": 0.016545621086198635,
+            "newcomer": 0.06474004889325821,
+            "intense": 0.39864084121633936
+          },
+          "sampleCount": 616,
+          "sourceCount": 3,
+          "recent24": 604,
+          "activity": {
+            "relativeScore": 71.9,
+            "postingVelocity": 305.05,
+            "weightedDailyPosts3d": 305.05,
+            "uniqueAuthors3d": 467,
+            "uniqueAuthors24": 461,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 13.8,
+          "attentionWeight": 13.8,
+          "targetWeight": 25.0,
+          "formalInfluence": 13.8,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "taoguba",
+          "name": "淘股吧",
+          "activityEligible": false,
+          "signals": {
+            "optimism": 57.1,
+            "fomo": 72.1,
+            "newcomer": 42.6,
+            "intensity": 71.7,
+            "attention": 66.1,
+            "panic": 37.2,
+            "heat": 65.8
+          },
+          "raw": {
+            "net": 0.1430368290572142,
+            "fomo": 0.16432449592299633,
+            "panic": 0.05940782154679329,
+            "newcomer": 0.0030420564301467793,
+            "intense": 0.4304551821589564
+          },
+          "sampleCount": 133,
+          "sourceCount": 3,
+          "recent24": 32,
+          "activity": {
+            "relativeScore": 72.2,
+            "postingVelocity": 40.17,
+            "weightedDailyPosts3d": 40.17,
+            "uniqueAuthors3d": 110,
+            "uniqueAuthors24": 28,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 13.8,
+          "attentionWeight": 13.8,
+          "targetWeight": 25.0,
+          "formalInfluence": 13.8,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "ths",
+          "name": "同花顺板块社区",
+          "activityEligible": false,
+          "signals": {
+            "optimism": 51.0,
+            "fomo": 75.4,
+            "newcomer": 56.6,
+            "intensity": 53.1,
+            "attention": 55.1,
+            "panic": 30.5,
+            "heat": 60.9
+          },
+          "raw": {
+            "net": 0.05653065911399836,
+            "fomo": 0.14149701780731366,
+            "panic": 0.043712469092193604,
+            "newcomer": 0.03438777783688903,
+            "intense": 0.1954697986577183
+          },
+          "sampleCount": 54,
+          "sourceCount": 1,
+          "recent24": 49,
+          "activity": {
+            "relativeScore": 43.2,
+            "postingVelocity": 24.024,
+            "weightedDailyPosts3d": 24.024,
+            "uniqueAuthors3d": 57,
+            "uniqueAuthors24": 49,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 12.8,
+          "attentionWeight": 0.0,
+          "targetWeight": 25.0,
+          "formalInfluence": 12.8,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "sina",
+          "name": "新浪股吧",
+          "activityEligible": true,
+          "signals": {
+            "optimism": 50.8,
+            "fomo": 43.6,
+            "newcomer": 45.2,
+            "intensity": 52.3,
+            "attention": 65.0,
+            "panic": 20.9,
+            "heat": 52.5
+          },
+          "raw": {
+            "net": 0.021573511794395154,
+            "fomo": 0.03217948717948718,
+            "panic": 0.029867485455720752,
+            "newcomer": 0.006666666666666667,
+            "intense": 0.21539431157078218
+          },
+          "sampleCount": 100,
+          "sourceCount": 2,
+          "recent24": 28,
+          "activity": {
+            "relativeScore": 71.0,
+            "postingVelocity": 30.5,
+            "weightedDailyPosts3d": 30.5,
+            "uniqueAuthors3d": 67,
+            "uniqueAuthors24": 22,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 8.1,
+          "attentionWeight": 8.1,
+          "targetWeight": 25.0,
+          "formalInfluence": 8.1,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        }
+      ],
+      "forumSources": [
+        {
+          "code": "300308",
+          "name": "中际旭创吧",
+          "url": "https://guba.eastmoney.com/list,300308.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-09-16T11:49:41+08:00",
+            "newestSeen": "2026-12-15T15:31:10+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09",
+              "2026-12-08",
+              "2026-11-27",
+              "2026-11-23",
+              "2026-11-17",
+              "2026-11-10",
+              "2026-11-05",
+              "2026-10-28",
+              "2026-10-22",
+              "2026-09-16"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "300502",
+          "name": "新易盛吧",
+          "url": "https://guba.eastmoney.com/list,300502.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-10-09T11:12:10+08:00",
+            "newestSeen": "2026-12-15T15:32:45+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09",
+              "2026-12-08",
+              "2026-12-07",
+              "2026-12-04",
+              "2026-11-23",
+              "2026-11-21",
+              "2026-11-19",
+              "2026-11-07",
+              "2026-10-30",
+              "2026-10-09"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "300394",
+          "name": "天孚通信吧",
+          "url": "https://guba.eastmoney.com/list,300394.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-10-29T19:09:16+08:00",
+            "newestSeen": "2026-12-15T15:22:37+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-07",
+              "2026-11-26",
+              "2026-11-16",
+              "2026-11-13",
+              "2026-10-29"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "300502",
+          "name": "新易盛新浪股吧",
+          "url": "https://guba.sina.cn/?s=bar&name=sz300502&from=redirect",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 100,
+            "pageCount": 2,
+            "oldestSeen": "2026-12-11T11:11:38+08:00",
+            "newestSeen": "2026-12-15T15:15:29+08:00",
+            "capHit": false,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "third_trading_day_reached",
+            "paginationMode": "cursor"
+          }
+        },
+        {
+          "code": "300394",
+          "name": "天孚通信新浪股吧",
+          "url": "https://guba.sina.cn/?s=bar&name=sz300394&from=redirect",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 50,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-10T09:37:28+08:00",
+            "newestSeen": "2026-12-15T14:26:43+08:00",
+            "capHit": false,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "third_trading_day_reached",
+            "paginationMode": "cursor"
+          }
+        },
+        {
+          "code": "886033",
+          "name": "同花顺CPO概念",
+          "url": "https://c.10jqka.com.cn/lgt/post/open/api/forum/content/v1/hot_feed?code=886033&market_id=48&page=1&page_size=15",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 30,
+            "pageCount": 2,
+            "oldestSeen": "2026-12-09T09:59:47+08:00",
+            "newestSeen": "2026-12-15T15:11:53+08:00",
+            "capHit": true,
+            "chronological": false,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "non_chronological_hot_feed",
+            "paginationMode": "last_score_cursor_bounded"
+          }
+        },
+        {
+          "code": "300308",
+          "name": "淘股吧中际旭创讨论",
+          "url": "https://www.tgb.cn/quotes/sz300308",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-14T21:08:53+08:00",
+            "newestSeen": "2026-12-15T15:21:07+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "anonymous_page_cap_lower_bound",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        },
+        {
+          "code": "300502",
+          "name": "淘股吧新易盛讨论",
+          "url": "https://www.tgb.cn/quotes/sz300502",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-15T11:13:58+08:00",
+            "newestSeen": "2026-12-15T15:16:17+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "anonymous_page_cap_lower_bound",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        },
+        {
+          "code": "300394",
+          "name": "淘股吧天孚通信讨论",
+          "url": "https://www.tgb.cn/quotes/sz300394",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-14T19:55:55+08:00",
+            "newestSeen": "2026-12-15T15:07:41+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "anonymous_page_cap_lower_bound",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        }
+      ],
+      "samplePosts": [
+        {
+          "title": "已经跌不下去了！大胆抄底买入！",
+          "label": "看多",
+          "score": 6,
+          "comments": 1,
+          "clicks": 27,
+          "source": "天孚通信吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T09:37:10+08:00"
+        },
+        {
+          "title": "突破18880了，还有个新高度",
+          "label": "看多",
+          "score": 6,
+          "comments": 0,
+          "clicks": 19,
+          "source": "新易盛吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T13:58:24+08:00"
+        },
+        {
+          "title": "到底了，发财的机会不要错过，梭哈",
+          "label": "看多",
+          "score": 6,
+          "comments": 0,
+          "clicks": 16,
+          "source": "新易盛吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T13:25:33+08:00"
+        },
+        {
+          "title": "没有止损是原罪！上半年赚钱了不卖，一路跌到现在，500的本山顶上吹西北风啊",
+          "label": "看多",
+          "score": 5,
+          "comments": 2,
+          "clicks": 33,
+          "source": "新易盛吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T13:55:26+08:00"
+        },
+        {
+          "title": "$中国长城(000066)$ $电科网安(002268)$ $东方海洋(002086)$ 随便聊下 长城下午加了两笔 尾盘放量接近十个亿 才砸下来一个多点？这承接很强了。 网安竞价被翘开 海洋跌停翻红 有什么共同点呢？ 那就是都是彩田路的标。那再想想 彩田路目前持股最多的题材是啥？就是量子。昨天彩田刚平铺量子的二六三 神舟 之前锁仓了网安。这方向大概率还有机会的。长城作为量子的中军 全天承接都还可以的。尾盘有部分资金选择止损是可以理解的。 长城明天高开预期 有望带着量子网安方向反弹。 最后再说下垃圾永辉 被坑死 本",
+          "label": "看空",
+          "score": -4,
+          "comments": 20,
+          "clicks": 2,
+          "source": "同花顺CPO概念",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T15:11:53+08:00"
+        },
+        {
+          "title": "$新易盛(300502)$ $天孚通信(300394)$ $中际旭创(300308)$ 11号低开7个点，开盘前我提醒大家不要怕看修复反弹，昨晚上美股大跌，我们今早上低开，开盘前我提醒大家不要慌看好3个方面，有没有承接，有没有放量，反弹有没有力度再做计划，我想说的是不要为还没有发生的事提前焦虑，同时也不要预测大盘，要边走边看，我们也不是无脑看多而是要有认知和交易计划，所谓知行合一就是如此，我不是专业做股票的，也没那么多时间盯盘，所以还是那句话点了关注的你问我我会分享我的想法，但是仅仅是我自己的意见，谁都有判断错误的",
+          "label": "看空",
+          "score": -4,
+          "comments": 2,
+          "clicks": 4,
+          "source": "同花顺CPO概念",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T14:26:19+08:00"
+        },
+        {
+          "title": "退市吧，新易盛太垃圾了",
+          "label": "看空",
+          "score": -5,
+          "comments": 0,
+          "clicks": 42,
+          "source": "新易盛新浪股吧",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "publishTime": "2026-12-14T09:41:35+08:00"
+        },
+        {
+          "title": "回补002281/300502，加仓002467.",
+          "label": "看多",
+          "score": 4,
+          "comments": 0,
+          "clicks": 0,
+          "source": "淘股吧新易盛讨论",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "publishTime": "2026-12-15T14:09:53+08:00"
+        },
+        {
+          "title": "都打了five 你还要要求什么？把 新易盛 拉涨停吧",
+          "label": "看多",
+          "score": 4,
+          "comments": 0,
+          "clicks": 0,
+          "source": "淘股吧新易盛讨论",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "publishTime": "2026-12-15T14:07:37+08:00"
+        },
+        {
+          "title": "主要是外围跌成啥比了，A子还拉 新易盛 ，我晕哦",
+          "label": "看多",
+          "score": 4,
+          "comments": 0,
+          "clicks": 0,
+          "source": "淘股吧新易盛讨论",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "publishTime": "2026-12-15T11:22:12+08:00"
+        }
+      ],
+      "legacyHeat": 55.0,
+      "absoluteHeat": 57.6,
+      "relativeHeat": 67.9,
+      "heatRank": 4,
+      "heatTier": "明显升温",
+      "heatModel": {
+        "version": "sector_community_heat_v4_company_equal",
+        "status": "applied",
+        "marketAnchor": 53.3,
+        "legacyEmotionHeat": 55.0,
+        "absoluteHeat": 57.6,
+        "activityIndex": 58.5,
+        "volumeFactor": 58.5,
+        "relativeLatent": 58.0,
+        "relativeHeat": 67.9,
+        "heatTier": "明显升温",
+        "percentile": 98.3,
+        "robustZ": 2.846,
+        "reliability": 57.0,
+        "rankEligible": true,
+        "dispersionGate": 1.0,
+        "crossSectionMedian": 51.29,
+        "crossSectionMAD": 1.35,
+        "crossSectionP90P10": 6.28,
+        "noiseFloor": 1.732,
+        "usesMarketPrice": false,
+        "formalPersonaScoresChanged": false,
+        "weights": {
+          "absoluteAttention": 0.75,
+          "absoluteEmotion": 0.25,
+          "volumeActivity": 0.75,
+          "volumeAttention": 0.25,
+          "relativeVolume": 0.85,
+          "relativeEmotion": 0.15,
+          "finalRelative": 0.65,
+          "finalAbsolute": 0.35
+        },
+        "rawRelativeHeat": 67.9,
+        "rawFinalHeat": 66.2,
+        "rawAbsoluteHeat": 57.6,
+        "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
+        "temporalAlpha": 1.0,
+        "temporalGapDays": 1,
+        "temporalEffectiveAlpha": 1.0,
+        "relativeDailyCap": 20.0,
+        "finalDailyCap": 25.0,
+        "previousRelativeHeat": 67.7,
+        "previousFinalHeat": 66.9
+      },
+      "activityHeat": 66.2,
+      "emotion": 52.6,
+      "emotionN": 257
     },
     {
       "key": "chip_design",
@@ -13970,23 +13984,23 @@ window.INDEX_DATA = {
         "composite": 55
       },
       "signals": {
-        "optimism": 50.2,
+        "optimism": 50.3,
         "fomo": 48.4,
         "panic": 14.7,
         "newcomer": 50.7,
-        "intensity": 52.6,
+        "intensity": 52.7,
         "attention": 56.0,
         "heat": 52.1
       },
-      "heat": 62.5,
-      "direction": 50.2,
+      "heat": 63.5,
+      "direction": 50.3,
       "metrics": {
         "recentPosts": 574,
         "recent7Posts": 717,
         "samplePosts": 699,
-        "bullishRatio": 15.2,
+        "bullishRatio": 15.3,
         "bearishRatio": 13.2,
-        "fomoRate": 4.6,
+        "fomoRate": 4.3,
         "panicRate": 3.5,
         "newcomerRate": 1.8,
         "activityIndex": 56.0,
@@ -14075,7 +14089,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 69.5,
               "evidenceWeight": 0.316,
-              "candidateShrunkDirection": 56.4
+              "candidateShrunkDirection": 56.6
             },
             "novice": {
               "available": true,
@@ -14084,7 +14098,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 57.8,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 55.2
+              "candidateShrunkDirection": 55.3
             },
             "retail": {
               "available": true,
@@ -14093,7 +14107,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 53.0,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 52.1
+              "candidateShrunkDirection": 52.2
             }
           }
         },
@@ -14491,35 +14505,35 @@ window.INDEX_DATA = {
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 49.0,
-              "fomo": 48.3,
-              "panic": 21.5,
+              "optimism": 48.9,
+              "fomo": 48.1,
+              "panic": 21.6,
               "newcomer": 46.4,
-              "intensity": 55.0,
+              "intensity": 54.9,
               "attention": 57.6
             },
             "sina": {
               "optimism": 49.8,
               "fomo": 48.1,
-              "panic": 10.5,
+              "panic": 10.4,
               "newcomer": 48.9,
               "intensity": 52.2,
               "attention": 55.8
             },
             "ths": {
               "optimism": 51.7,
-              "fomo": 48.1,
+              "fomo": 48.2,
               "panic": 19.1,
               "newcomer": 60.1,
               "intensity": 53.6,
               "attention": 50.0
             },
             "taoguba": {
-              "optimism": 50.3,
-              "fomo": 49.2,
+              "optimism": 50.5,
+              "fomo": 49.0,
               "panic": 7.7,
               "newcomer": 47.5,
-              "intensity": 49.7,
+              "intensity": 50.3,
               "attention": 60.8
             }
           },
@@ -14706,16 +14720,16 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 47.2,
-            "fomo": 40.5,
+            "fomo": 40.2,
             "newcomer": 39.7,
-            "intensity": 53.1,
+            "intensity": 53.0,
             "attention": 72.4,
             "panic": 25.0,
-            "heat": 53.1
+            "heat": 53.0
           },
           "raw": {
-            "net": -0.011335069070410899,
-            "fomo": 0.039309109703476744,
+            "net": -0.01127005628859101,
+            "fomo": 0.03839886029513886,
             "panic": 0.03597675706104886,
             "newcomer": 0.007281995266703076,
             "intense": 0.22255581976421182
@@ -14743,20 +14757,20 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 47.9,
-            "fomo": 48.8,
+            "optimism": 48.6,
+            "fomo": 48.1,
             "newcomer": 45.6,
-            "intensity": 52.0,
+            "intensity": 53.0,
             "attention": 60.9,
             "panic": 9.7,
-            "heat": 52.7
+            "heat": 52.8
           },
           "raw": {
-            "net": 0.008428553718729519,
-            "fomo": 0.0770504765993593,
+            "net": 0.020078348548982293,
+            "fomo": 0.06088582359727612,
             "panic": 0.013722936439955103,
             "newcomer": 0.00792067997102076,
-            "intense": 0.19613507968141286
+            "intense": 0.21229973268349603
           },
           "sampleCount": 81,
           "sourceCount": 3,
@@ -14819,13 +14833,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 50.9,
-            "fomo": 41.7,
+            "optimism": 51.2,
+            "fomo": 42.0,
             "newcomer": 60.3,
-            "intensity": 58.3,
+            "intensity": 58.2,
             "attention": 53.6,
             "panic": 34.7,
-            "heat": 52.2
+            "heat": 52.3
           },
           "raw": {
             "net": 0.03296442994590158,
@@ -14876,8 +14890,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -14913,8 +14927,8 @@ window.INDEX_DATA = {
               "2026-11-03"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -14946,8 +14960,8 @@ window.INDEX_DATA = {
               "2026-10-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -14981,8 +14995,8 @@ window.INDEX_DATA = {
               "2026-11-30"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -15010,8 +15024,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -15039,8 +15053,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -15063,8 +15077,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -15088,8 +15102,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -15113,8 +15127,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -15139,8 +15153,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -15266,7 +15280,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 52.1,
         "absoluteHeat": 55.0,
         "activityIndex": 56.0,
@@ -15275,7 +15289,7 @@ window.INDEX_DATA = {
         "relativeHeat": 63.4,
         "heatTier": "明显升温",
         "percentile": 85.0,
-        "robustZ": 1.758,
+        "robustZ": 1.756,
         "reliability": 51.6,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -15296,7 +15310,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 63.4,
-        "rawFinalHeat": 62.5,
+        "rawFinalHeat": 62.7,
         "rawAbsoluteHeat": 55.0,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -15307,9 +15321,9 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 62.3,
         "previousFinalHeat": 62.6
       },
-      "activityHeat": 62.5,
-      "emotion": null,
-      "emotionN": 0
+      "activityHeat": 62.7,
+      "emotion": 66.7,
+      "emotionN": 3
     },
     {
       "key": "semi_equipment_materials",
@@ -15345,22 +15359,22 @@ window.INDEX_DATA = {
       },
       "signals": {
         "optimism": 52.0,
-        "fomo": 52.3,
-        "panic": 11.8,
+        "fomo": 52.1,
+        "panic": 11.9,
         "newcomer": 52.9,
-        "intensity": 54.3,
+        "intensity": 54.2,
         "attention": 54.8,
         "heat": 53.6
       },
-      "heat": 61.8,
+      "heat": 61.0,
       "direction": 52.0,
       "metrics": {
         "recentPosts": 459,
         "recent7Posts": 696,
         "samplePosts": 686,
-        "bullishRatio": 19.5,
+        "bullishRatio": 19.7,
         "bearishRatio": 10.6,
-        "fomoRate": 11.6,
+        "fomoRate": 11.2,
         "panicRate": 2.2,
         "newcomerRate": 2.8,
         "activityIndex": 54.8,
@@ -15459,7 +15473,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 59.6,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 57.8
+              "candidateShrunkDirection": 57.9
             },
             "retail": {
               "available": true,
@@ -15878,23 +15892,23 @@ window.INDEX_DATA = {
               "fomo": 49.9,
               "panic": 2.3,
               "newcomer": 47.7,
-              "intensity": 50.8,
+              "intensity": 50.7,
               "attention": 54.1
             },
             "ths": {
               "optimism": 50.7,
-              "fomo": 47.4,
-              "panic": 21.3,
+              "fomo": 47.6,
+              "panic": 21.5,
               "newcomer": 59.7,
               "intensity": 55.3,
               "attention": 50.0
             },
             "taoguba": {
-              "optimism": 55.2,
-              "fomo": 56.9,
+              "optimism": 55.1,
+              "fomo": 56.1,
               "panic": 7.1,
               "newcomer": 50.3,
-              "intensity": 54.0,
+              "intensity": 53.9,
               "attention": 58.2
             }
           },
@@ -16118,20 +16132,20 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 65.0,
-            "fomo": 71.5,
+            "optimism": 65.6,
+            "fomo": 69.6,
             "newcomer": 52.8,
-            "intensity": 62.0,
+            "intensity": 63.6,
             "attention": 57.4,
             "panic": 3.2,
-            "heat": 62.1
+            "heat": 61.9
           },
           "raw": {
-            "net": 0.2832237257492923,
-            "fomo": 0.21104865994860947,
+            "net": 0.29980815431204644,
+            "fomo": 0.16577896070388953,
             "panic": 0.00390535025103657,
             "newcomer": 0.021429976806048554,
-            "intense": 0.2932302460307712
+            "intense": 0.3019276055675629
           },
           "sampleCount": 62,
           "sourceCount": 3,
@@ -16156,7 +16170,7 @@ window.INDEX_DATA = {
           "name": "同花顺板块社区",
           "activityEligible": false,
           "signals": {
-            "optimism": 51.7,
+            "optimism": 51.3,
             "fomo": 44.0,
             "newcomer": 74.4,
             "intensity": 64.2,
@@ -16194,13 +16208,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 45.5,
-            "fomo": 41.4,
+            "optimism": 45.7,
+            "fomo": 41.7,
             "newcomer": 38.1,
-            "intensity": 49.0,
+            "intensity": 48.8,
             "attention": 49.8,
             "panic": 0.0,
-            "heat": 45.3
+            "heat": 45.4
           },
           "raw": {
             "net": -0.06582960089943704,
@@ -16251,8 +16265,8 @@ window.INDEX_DATA = {
               "2026-10-12"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -16288,8 +16302,8 @@ window.INDEX_DATA = {
               "2026-10-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -16323,8 +16337,8 @@ window.INDEX_DATA = {
               "2026-11-05"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -16351,8 +16365,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -16381,8 +16395,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -16434,8 +16448,8 @@ window.INDEX_DATA = {
               "2026-09-15"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -16458,8 +16472,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -16482,8 +16496,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -16508,8 +16522,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -16536,8 +16550,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -16663,7 +16677,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 53.6,
         "absoluteHeat": 54.5,
         "activityIndex": 54.8,
@@ -16672,7 +16686,7 @@ window.INDEX_DATA = {
         "relativeHeat": 62.4,
         "heatTier": "明显升温",
         "percentile": 81.7,
-        "robustZ": 1.419,
+        "robustZ": 1.418,
         "reliability": 53.3,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -16693,7 +16707,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 62.4,
-        "rawFinalHeat": 61.8,
+        "rawFinalHeat": 62.0,
         "rawAbsoluteHeat": 54.5,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -16704,9 +16718,9 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 60.3,
         "previousFinalHeat": 61.2
       },
-      "activityHeat": 61.8,
-      "emotion": null,
-      "emotionN": 0
+      "activityHeat": 62.0,
+      "emotion": 56.9,
+      "emotionN": 12
     },
     {
       "key": "battery_storage",
@@ -16745,11 +16759,11 @@ window.INDEX_DATA = {
         "fomo": 54.7,
         "panic": 11.8,
         "newcomer": 52.0,
-        "intensity": 54.2,
+        "intensity": 54.1,
         "attention": 53.4,
         "heat": 53.8
       },
-      "heat": 59.5,
+      "heat": 59.7,
       "direction": 52.1,
       "metrics": {
         "recentPosts": 310,
@@ -17267,15 +17281,15 @@ window.INDEX_DATA = {
               "fomo": 55.8,
               "panic": 16.9,
               "newcomer": 46.1,
-              "intensity": 59.3,
+              "intensity": 59.2,
               "attention": 53.6
             },
             "sina": {
               "optimism": 48.9,
-              "fomo": 46.8,
+              "fomo": 46.9,
               "panic": 4.9,
               "newcomer": 51.0,
-              "intensity": 49.9,
+              "intensity": 49.8,
               "attention": 54.8
             },
             "ths": {
@@ -17287,7 +17301,7 @@ window.INDEX_DATA = {
               "attention": 50.0
             },
             "taoguba": {
-              "optimism": 52.3,
+              "optimism": 52.2,
               "fomo": 53.5,
               "panic": 6.0,
               "newcomer": 46.9,
@@ -17515,13 +17529,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 41.2,
-            "fomo": 31.6,
+            "optimism": 41.5,
+            "fomo": 31.8,
             "newcomer": 48.3,
             "intensity": 50.4,
             "attention": 55.3,
             "panic": 8.7,
-            "heat": 45.9
+            "heat": 46.0
           },
           "raw": {
             "net": -0.13654976905968522,
@@ -17553,10 +17567,10 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 51.7,
+            "optimism": 51.5,
             "fomo": 56.4,
             "newcomer": 38.6,
-            "intensity": 58.8,
+            "intensity": 58.6,
             "attention": 52.9,
             "panic": 20.9,
             "heat": 53.2
@@ -17655,8 +17669,8 @@ window.INDEX_DATA = {
               "2026-10-20"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -17686,8 +17700,8 @@ window.INDEX_DATA = {
               "2026-11-27"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -17723,8 +17737,8 @@ window.INDEX_DATA = {
               "2026-10-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -17748,8 +17762,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "cursor"
           }
@@ -17781,8 +17795,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -17829,8 +17843,8 @@ window.INDEX_DATA = {
               "2026-10-30"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -17854,8 +17868,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -17879,8 +17893,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -17911,8 +17925,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -17940,8 +17954,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -18061,22 +18075,22 @@ window.INDEX_DATA = {
       ],
       "legacyHeat": 53.8,
       "absoluteHeat": 53.5,
-      "relativeHeat": 59.2,
+      "relativeHeat": 59.1,
       "heatRank": 7,
       "heatTier": "明显升温",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 53.8,
         "absoluteHeat": 53.5,
         "activityIndex": 53.4,
         "volumeFactor": 53.4,
         "relativeLatent": 53.5,
-        "relativeHeat": 59.2,
+        "relativeHeat": 59.1,
         "heatTier": "明显升温",
         "percentile": 75.0,
-        "robustZ": 0.925,
+        "robustZ": 0.924,
         "reliability": 52.2,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -18096,8 +18110,8 @@ window.INDEX_DATA = {
           "finalRelative": 0.65,
           "finalAbsolute": 0.35
         },
-        "rawRelativeHeat": 59.2,
-        "rawFinalHeat": 59.5,
+        "rawRelativeHeat": 59.1,
+        "rawFinalHeat": 59.7,
         "rawAbsoluteHeat": 53.5,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -18108,1405 +18122,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 57.9,
         "previousFinalHeat": 59.7
       },
-      "activityHeat": 59.5,
-      "emotion": null,
-      "emotionN": 0
-    },
-    {
-      "key": "pcb",
-      "name": "PCB",
-      "parentKey": "technology",
-      "parentName": "科技与数字经济",
-      "description": "观察高多层板、HDI和印制电路板制造；不包含芯片、服务器和普通电子零部件。",
-      "representativeCompanies": [
-        {
-          "code": "002463",
-          "name": "沪电股份",
-          "role": "高速通信与服务器PCB"
-        },
-        {
-          "code": "300476",
-          "name": "胜宏科技",
-          "role": "高多层板与HDI"
-        },
-        {
-          "code": "002916",
-          "name": "深南电路",
-          "role": "PCB与封装基板综合平台"
-        }
-      ],
-      "catalogVersion": 3,
-      "available": true,
-      "expectedSourceCount": 10,
-      "scores": {
-        "baoma": 52,
-        "novice": 52,
-        "retail": 54,
-        "composite": 53
-      },
-      "signals": {
-        "optimism": 50.2,
-        "fomo": 51.1,
-        "panic": 14.4,
-        "newcomer": 49.5,
-        "intensity": 52.5,
-        "attention": 53.6,
-        "heat": 52.0
-      },
-      "heat": 59.3,
-      "direction": 50.2,
-      "metrics": {
-        "recentPosts": 318,
-        "recent7Posts": 696,
-        "samplePosts": 690,
-        "bullishRatio": 12.3,
-        "bearishRatio": 14.6,
-        "fomoRate": 6.0,
-        "panicRate": 8.3,
-        "newcomerRate": 1.3,
-        "activityIndex": 53.6,
-        "estimatedDailyPosts": 240.51,
-        "weightedDailyPosts3d": 240.51,
-        "weightedVolumeLowerBound": 240.51,
-        "volumeCoverage": 1.0,
-        "effectiveSample": 295.619,
-        "tradingDays": [
-          "2026-12-15",
-          "2026-12-14",
-          "2026-12-11"
-        ],
-        "dailyPostCounts": [
-          {
-            "date": "2026-12-15",
-            "rawWeight": 0.5,
-            "effectiveWeight": 0.5,
-            "postCount": 318,
-            "equivalentPosts": 299.8,
-            "uniqueAuthors": 256,
-            "available": true
-          },
-          {
-            "date": "2026-12-14",
-            "rawWeight": 0.3,
-            "effectiveWeight": 0.3,
-            "postCount": 305,
-            "equivalentPosts": 300.4,
-            "uniqueAuthors": 238,
-            "available": true
-          },
-          {
-            "date": "2026-12-11",
-            "rawWeight": 0.2,
-            "effectiveWeight": 0.2,
-            "postCount": 73,
-            "equivalentPosts": 70.2,
-            "uniqueAuthors": 60,
-            "available": true
-          }
-        ],
-        "currentTradingDayPosts": 318,
-        "tradingWindowPosts": 696,
-        "uniqueAuthors24": 256,
-        "uniqueAuthors3d": 470,
-        "activityLowerBoundSourceCount": 0,
-        "sourceCount": 10,
-        "platformCount": 4,
-        "personaEvidence": {
-          "status": "experimental_not_used_in_formal_scores",
-          "formalScoresUnchanged": true,
-          "interpretation": {
-            "baoma": "家庭/生活资金或稳健长期型表达，不推断真实身份",
-            "novice": "明确提问、求教或首次入市型表达",
-            "retail": "明确买卖、仓位或主动交易型表达"
-          },
-          "exclusivePriority": [
-            "baoma",
-            "novice",
-            "retail"
-          ],
-          "maskedBeforeCandidateScoring": true,
-          "evidenceCounts": {
-            "baoma": 2,
-            "novice": 31,
-            "retail": 83
-          },
-          "reasonCounts": {
-            "baoma": {
-              "explicit_household": 2
-            },
-            "novice": {
-              "explicit_question_or_learning": 22,
-              "market_question": 9
-            },
-            "retail": {
-              "active_trading_language": 83
-            }
-          },
-          "candidates": {
-            "baoma": {
-              "available": true,
-              "evidencePosts": 2,
-              "sourceCount": 1,
-              "platformCount": 1,
-              "maskedDirectionRaw": 50.0,
-              "evidenceWeight": 0.129,
-              "candidateShrunkDirection": 49.8
-            },
-            "novice": {
-              "available": true,
-              "evidencePosts": 31,
-              "sourceCount": 4,
-              "platformCount": 2,
-              "maskedDirectionRaw": 48.9,
-              "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 49.2
-            },
-            "retail": {
-              "available": true,
-              "evidencePosts": 83,
-              "sourceCount": 10,
-              "platformCount": 4,
-              "maskedDirectionRaw": 48.3,
-              "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 48.8
-            }
-          }
-        },
-        "samplingPolicy": {
-          "mode": "measured",
-          "capPerSourcePublishedDay": null,
-          "postsBefore": 696,
-          "postsAfterAuthorLimit": 696,
-          "postsSelected": 696,
-          "activityPosts": 696,
-          "sourceDayBucketsCapped": 0,
-          "selectionUsesSentiment": false
-        },
-        "attentionBaseline": {
-          "mode": "measured",
-          "method": "three_trading_day_weighted_post_volume",
-          "sourceStatusCounts": {
-            "applied": 10
-          },
-          "fallbackReasons": {},
-          "missingDaysAssumedZero": false,
-          "tradingDayWeights": [
-            0.5,
-            0.3,
-            0.2
-          ],
-          "usesFutureDates": false,
-          "usesInteractions": false
-        },
-        "fairness": {
-          "method": "fixed_four_channels_then_fixed_units_then_fixed_50_30_20",
-          "channelWeights": [
-            {
-              "key": "eastmoney",
-              "channel": "eastmoney",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.193576,
-              "neutralisedWeight": 0.056424,
-              "reliability": 0.774304,
-              "reliabilityPercent": 77.4,
-              "available": true
-            },
-            {
-              "key": "sina",
-              "channel": "sina",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.051198,
-              "neutralisedWeight": 0.198802,
-              "reliability": 0.20479,
-              "reliabilityPercent": 20.5,
-              "available": true
-            },
-            {
-              "key": "ths",
-              "channel": "ths",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.164286,
-              "neutralisedWeight": 0.085714,
-              "reliability": 0.547619,
-              "reliabilityPercent": 54.8,
-              "available": true
-            },
-            {
-              "key": "taoguba",
-              "channel": "taoguba",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.03764,
-              "neutralisedWeight": 0.21236,
-              "reliability": 0.15056,
-              "reliabilityPercent": 15.1,
-              "available": true
-            }
-          ],
-          "unitWeights": {
-            "eastmoney": [
-              {
-                "key": "002463",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.062374,
-                "neutralisedWeight": 0.020959,
-                "name": "沪电股份"
-              },
-              {
-                "key": "300476",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.06296,
-                "neutralisedWeight": 0.020374,
-                "name": "胜宏科技"
-              },
-              {
-                "key": "002916",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.068242,
-                "neutralisedWeight": 0.015091,
-                "name": "深南电路"
-              }
-            ],
-            "sina": [
-              {
-                "key": "002463",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.027156,
-                "neutralisedWeight": 0.056177,
-                "name": "沪电股份"
-              },
-              {
-                "key": "300476",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.013235,
-                "neutralisedWeight": 0.070098,
-                "name": "胜宏科技"
-              },
-              {
-                "key": "002916",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.010806,
-                "neutralisedWeight": 0.072527,
-                "name": "深南电路"
-              }
-            ],
-            "ths": [
-              {
-                "key": "885959",
-                "mode": "sector",
-                "targetWithinChannel": 1.0,
-                "targetFinalWeight": 0.25,
-                "formalInfluence": 0.164286,
-                "neutralisedWeight": 0.085714,
-                "name": "PCB概念"
-              }
-            ],
-            "taoguba": [
-              {
-                "key": "002463",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.008473,
-                "neutralisedWeight": 0.07486,
-                "name": "沪电股份"
-              },
-              {
-                "key": "300476",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.008333,
-                "neutralisedWeight": 0.075,
-                "name": "胜宏科技"
-              },
-              {
-                "key": "002916",
-                "mode": "company",
-                "targetWithinChannel": 0.333333,
-                "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.020833,
-                "neutralisedWeight": 0.0625,
-                "name": "深南电路"
-              }
-            ]
-          },
-          "effectiveDayWeights": [
-            {
-              "date": "2026-12-15",
-              "weight": 0.5,
-              "channelTargetWeights": {
-                "eastmoney": 0.25,
-                "sina": 0.25,
-                "ths": 0.25,
-                "taoguba": 0.25
-              },
-              "channelFormalInfluence": {
-                "eastmoney": 0.108963,
-                "sina": 0.021303,
-                "ths": 0.10119,
-                "taoguba": 0.008333
-              },
-              "channels": {
-                "eastmoney": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.871701,
-                    "fomo": 0.871701,
-                    "panic": 0.871701,
-                    "newcomer": 0.871701,
-                    "intensity": 0.871701,
-                    "attention": 0.871701
-                  }
-                },
-                "sina": {
-                  "status": "observed",
-                  "observedUnitCount": 2,
-                  "unitCoverage": 0.666667,
-                  "signalReliability": {
-                    "optimism": 0.170426,
-                    "fomo": 0.170426,
-                    "panic": 0.170426,
-                    "newcomer": 0.170426,
-                    "intensity": 0.170426,
-                    "attention": 0.170426
-                  }
-                },
-                "ths": {
-                  "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.809524,
-                    "fomo": 0.809524,
-                    "panic": 0.809524,
-                    "newcomer": 0.809524,
-                    "intensity": 0.809524,
-                    "attention": 0.0
-                  }
-                },
-                "taoguba": {
-                  "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 0.333333,
-                  "signalReliability": {
-                    "optimism": 0.066667,
-                    "fomo": 0.066667,
-                    "panic": 0.066667,
-                    "newcomer": 0.066667,
-                    "intensity": 0.066667,
-                    "attention": 0.066667
-                  }
-                }
-              }
-            },
-            {
-              "date": "2026-12-14",
-              "weight": 0.3,
-              "channelTargetWeights": {
-                "eastmoney": 0.25,
-                "sina": 0.25,
-                "ths": 0.25,
-                "taoguba": 0.25
-              },
-              "channelFormalInfluence": {
-                "eastmoney": 0.065399,
-                "sina": 0.018155,
-                "ths": 0.041667,
-                "taoguba": 0.016905
-              },
-              "channels": {
-                "eastmoney": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.871988,
-                    "fomo": 0.871988,
-                    "panic": 0.871988,
-                    "newcomer": 0.871988,
-                    "intensity": 0.871988,
-                    "attention": 0.871988
-                  }
-                },
-                "sina": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.242063,
-                    "fomo": 0.242063,
-                    "panic": 0.242063,
-                    "newcomer": 0.242063,
-                    "intensity": 0.242063,
-                    "attention": 0.242063
-                  }
-                },
-                "ths": {
-                  "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.555556,
-                    "fomo": 0.555556,
-                    "panic": 0.555556,
-                    "newcomer": 0.555556,
-                    "intensity": 0.555556,
-                    "attention": 0.0
-                  }
-                },
-                "taoguba": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.225397,
-                    "fomo": 0.225397,
-                    "panic": 0.225397,
-                    "newcomer": 0.225397,
-                    "intensity": 0.225397,
-                    "attention": 0.225397
-                  }
-                }
-              }
-            },
-            {
-              "date": "2026-12-11",
-              "weight": 0.2,
-              "channelTargetWeights": {
-                "eastmoney": 0.25,
-                "sina": 0.25,
-                "ths": 0.25,
-                "taoguba": 0.25
-              },
-              "channelFormalInfluence": {
-                "eastmoney": 0.019214,
-                "sina": 0.01174,
-                "ths": 0.021429,
-                "taoguba": 0.012402
-              },
-              "channels": {
-                "eastmoney": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.384286,
-                    "fomo": 0.384286,
-                    "panic": 0.384286,
-                    "newcomer": 0.384286,
-                    "intensity": 0.384286,
-                    "attention": 0.384286
-                  }
-                },
-                "sina": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.234791,
-                    "fomo": 0.234791,
-                    "panic": 0.234791,
-                    "newcomer": 0.234791,
-                    "intensity": 0.234791,
-                    "attention": 0.234791
-                  }
-                },
-                "ths": {
-                  "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.428571,
-                    "fomo": 0.428571,
-                    "panic": 0.428571,
-                    "newcomer": 0.428571,
-                    "intensity": 0.428571,
-                    "attention": 0.0
-                  }
-                },
-                "taoguba": {
-                  "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
-                  "signalReliability": {
-                    "optimism": 0.248039,
-                    "fomo": 0.248039,
-                    "panic": 0.248039,
-                    "newcomer": 0.248039,
-                    "intensity": 0.248039,
-                    "attention": 0.248039
-                  }
-                }
-              }
-            }
-          ],
-          "reliability": 0.419318,
-          "reliabilityPercent": 41.9,
-          "signalReliability": {
-            "optimism": 0.446699,
-            "fomo": 0.446699,
-            "panic": 0.446699,
-            "newcomer": 0.446699,
-            "intensity": 0.446699,
-            "attention": 0.282414
-          },
-          "channelSignals": {
-            "eastmoney": {
-              "optimism": 47.8,
-              "fomo": 53.8,
-              "panic": 32.0,
-              "newcomer": 46.5,
-              "intensity": 55.5,
-              "attention": 58.2
-            },
-            "sina": {
-              "optimism": 49.6,
-              "fomo": 49.7,
-              "panic": 3.7,
-              "newcomer": 47.7,
-              "intensity": 50.6,
-              "attention": 54.2
-            },
-            "ths": {
-              "optimism": 52.9,
-              "fomo": 51.5,
-              "panic": 20.4,
-              "newcomer": 55.4,
-              "intensity": 54.8,
-              "attention": 50.0
-            },
-            "taoguba": {
-              "optimism": 50.4,
-              "fomo": 49.5,
-              "panic": 1.7,
-              "newcomer": 48.4,
-              "intensity": 49.2,
-              "attention": 51.9
-            }
-          },
-          "channelPointCoverage": {
-            "eastmoney": {
-              "optimism": 1.0,
-              "fomo": 1.0,
-              "panic": 1.0,
-              "newcomer": 1.0,
-              "intensity": 1.0,
-              "attention": 1.0
-            },
-            "sina": {
-              "optimism": 0.833333,
-              "fomo": 0.833333,
-              "panic": 0.833333,
-              "newcomer": 0.833333,
-              "intensity": 0.833333,
-              "attention": 0.833333
-            },
-            "ths": {
-              "optimism": 1.0,
-              "fomo": 1.0,
-              "panic": 1.0,
-              "newcomer": 1.0,
-              "intensity": 1.0,
-              "attention": 0.0
-            },
-            "taoguba": {
-              "optimism": 0.666667,
-              "fomo": 0.666667,
-              "panic": 0.666667,
-              "newcomer": 0.666667,
-              "intensity": 0.666667,
-              "attention": 0.666667
-            }
-          },
-          "platformSummary": [
-            {
-              "key": "eastmoney",
-              "channel": "eastmoney",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.193576,
-              "neutralisedWeight": 0.056424,
-              "reliability": 0.774304,
-              "reliabilityPercent": 77.4,
-              "available": true,
-              "mode": "company",
-              "expectedUnitCount": 3,
-              "observedUnitCount": 3,
-              "allowAttention": true,
-              "emotionWeight": 0.193576,
-              "attentionWeight": 0.193576,
-              "name": "东方财富股吧",
-              "volumeEligible": true,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            },
-            {
-              "key": "sina",
-              "channel": "sina",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.051198,
-              "neutralisedWeight": 0.198802,
-              "reliability": 0.20479,
-              "reliabilityPercent": 20.5,
-              "available": true,
-              "mode": "company",
-              "expectedUnitCount": 3,
-              "observedUnitCount": 3,
-              "allowAttention": true,
-              "emotionWeight": 0.051198,
-              "attentionWeight": 0.051198,
-              "name": "新浪股吧",
-              "volumeEligible": true,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            },
-            {
-              "key": "ths",
-              "channel": "ths",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.164286,
-              "neutralisedWeight": 0.085714,
-              "reliability": 0.547619,
-              "reliabilityPercent": 54.8,
-              "available": true,
-              "mode": "sector",
-              "expectedUnitCount": 1,
-              "observedUnitCount": 1,
-              "allowAttention": false,
-              "emotionWeight": 0.164286,
-              "attentionWeight": 0.0,
-              "name": "同花顺板块社区",
-              "volumeEligible": false,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            },
-            {
-              "key": "taoguba",
-              "channel": "taoguba",
-              "targetWeight": 0.25,
-              "formalInfluence": 0.03764,
-              "neutralisedWeight": 0.21236,
-              "reliability": 0.15056,
-              "reliabilityPercent": 15.1,
-              "available": true,
-              "mode": "company",
-              "expectedUnitCount": 3,
-              "observedUnitCount": 3,
-              "allowAttention": true,
-              "emotionWeight": 0.03764,
-              "attentionWeight": 0.03764,
-              "name": "淘股吧",
-              "volumeEligible": true,
-              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
-            }
-          ],
-          "flags": [
-            "low_reliability",
-            "ths_attention_disabled"
-          ],
-          "concentration": {
-            "channelInfluenceCap": 0.25,
-            "maxTargetChannelWeight": 0.25,
-            "maxFormalChannelInfluence": 0.193576,
-            "targetChannelHHI": 0.25,
-            "capBreached": false
-          },
-          "samplePrior": 12.0,
-          "statusSemantics": {
-            "verified_zero": "collector verified a complete stream with zero qualifying posts",
-            "unobserved": "collector cannot determine whether qualifying posts existed"
-          },
-          "companyWeights": [
-            {
-              "key": "002463",
-              "name": "沪电股份",
-              "targetWeight": 0.25,
-              "effectiveWeight": 0.098003,
-              "neutralisedWeight": 0.151997
-            },
-            {
-              "key": "300476",
-              "name": "胜宏科技",
-              "targetWeight": 0.25,
-              "effectiveWeight": 0.084528,
-              "neutralisedWeight": 0.165472
-            },
-            {
-              "key": "002916",
-              "name": "深南电路",
-              "targetWeight": 0.25,
-              "effectiveWeight": 0.099881,
-              "neutralisedWeight": 0.150119
-            }
-          ],
-          "expectedCompanyCount": 3,
-          "providedCompanyCount": 3,
-          "modelVersion": "channel_equal_four_seats_v1",
-          "formalPointEstimateNotSampleWeighted": true,
-          "formalPointEstimateNotSampleProportionWeighted": true,
-          "sampleCountAffectsOwnNeutralShrinkOnly": true,
-          "fixedChannelTargetWeight": 0.25,
-          "channelWeightsNeverRedistributed": true,
-          "weightedCompanyCoverage": 0.875,
-          "weightedChannelCoverage": 0.875,
-          "latestObservedCompanyCount": 3,
-          "latestObservedChannelCount": 4,
-          "observedChannelCount": 4,
-          "rankEligible": true,
-          "confidenceLabel": "中",
-          "stabilityBand": {
-            "type": "leave_one_channel_out",
-            "low": 51.0,
-            "high": 54.0,
-            "maxDelta": 2.0,
-            "isStatisticalConfidenceInterval": false
-          }
-        },
-        "heatReliability": 54.5
-      },
-      "platforms": [
-        {
-          "key": "eastmoney",
-          "name": "东方财富股吧",
-          "activityEligible": true,
-          "signals": {
-            "optimism": 43.5,
-            "fomo": 50.8,
-            "newcomer": 43.4,
-            "intensity": 59.2,
-            "attention": 67.2,
-            "panic": 52.0,
-            "heat": 56.8
-          },
-          "raw": {
-            "net": -0.04847876363171888,
-            "fomo": 0.0610002066510902,
-            "panic": 0.09180763473399393,
-            "newcomer": 0.011508487196301495,
-            "intense": 0.2601022955314671
-          },
-          "sampleCount": 564,
-          "sourceCount": 3,
-          "recent24": 250,
-          "activity": {
-            "relativeScore": 55.1,
-            "postingVelocity": 214.56,
-            "weightedDailyPosts3d": 214.56,
-            "uniqueAuthors3d": 352,
-            "uniqueAuthors24": 189,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 19.4,
-          "attentionWeight": 19.4,
-          "targetWeight": 25.0,
-          "formalInfluence": 19.4,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "ths",
-          "name": "同花顺板块社区",
-          "activityEligible": false,
-          "signals": {
-            "optimism": 54.2,
-            "fomo": 44.6,
-            "newcomer": 57.6,
-            "intensity": 53.9,
-            "attention": 54.1,
-            "panic": 21.3,
-            "heat": 51.7
-          },
-          "raw": {
-            "net": 0.07437039676227347,
-            "fomo": 0.05098259758962692,
-            "panic": 0.028743410367863115,
-            "newcomer": 0.03544473118505634,
-            "intense": 0.20262271851269376
-          },
-          "sampleCount": 74,
-          "sourceCount": 1,
-          "recent24": 56,
-          "activity": {
-            "relativeScore": 39.8,
-            "postingVelocity": 23.52,
-            "weightedDailyPosts3d": 23.52,
-            "uniqueAuthors3d": 80,
-            "uniqueAuthors24": 56,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 16.4,
-          "attentionWeight": 0.0,
-          "targetWeight": 25.0,
-          "formalInfluence": 16.4,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "sina",
-          "name": "新浪股吧",
-          "activityEligible": true,
-          "signals": {
-            "optimism": 49.3,
-            "fomo": 58.0,
-            "newcomer": 38.1,
-            "intensity": 54.8,
-            "attention": 49.8,
-            "panic": 16.7,
-            "heat": 51.8
-          },
-          "raw": {
-            "net": -0.01352455609833618,
-            "fomo": 0.1039383758927789,
-            "panic": 0.027422024771353203,
-            "newcomer": 0.0,
-            "intense": 0.23035300714549445
-          },
-          "sampleCount": 33,
-          "sourceCount": 3,
-          "recent24": 9,
-          "activity": {
-            "relativeScore": 56.9,
-            "postingVelocity": 13.3,
-            "weightedDailyPosts3d": 13.3,
-            "uniqueAuthors3d": 23,
-            "uniqueAuthors24": 8,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 5.1,
-          "attentionWeight": 5.1,
-          "targetWeight": 25.0,
-          "formalInfluence": 5.1,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "taoguba",
-          "name": "淘股吧",
-          "activityEligible": false,
-          "signals": {
-            "optimism": 52.3,
-            "fomo": 41.9,
-            "newcomer": 38.6,
-            "intensity": 43.5,
-            "attention": 42.2,
-            "panic": 0.0,
-            "heat": 41.9
-          },
-          "raw": {
-            "net": 0.0803576920307309,
-            "fomo": 0.0704295444517706,
-            "panic": 0.0,
-            "newcomer": 0.0,
-            "intense": 0.1930243787084866
-          },
-          "sampleCount": 19,
-          "sourceCount": 3,
-          "recent24": 3,
-          "activity": {
-            "relativeScore": 51.7,
-            "postingVelocity": 7.84,
-            "weightedDailyPosts3d": 7.84,
-            "uniqueAuthors3d": 15,
-            "uniqueAuthors24": 3,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 3.8,
-          "attentionWeight": 3.8,
-          "targetWeight": 25.0,
-          "formalInfluence": 3.8,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        }
-      ],
-      "forumSources": [
-        {
-          "code": "002463",
-          "name": "沪电股份吧",
-          "url": "https://guba.eastmoney.com/list,002463.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-12-01T09:57:51+08:00",
-            "newestSeen": "2026-12-15T15:12:41+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-07",
-              "2026-12-06",
-              "2026-12-01"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "300476",
-          "name": "胜宏科技吧",
-          "url": "https://guba.eastmoney.com/list,300476.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-10-20T09:23:49+08:00",
-            "newestSeen": "2026-12-15T15:27:18+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-09",
-              "2026-12-08",
-              "2026-12-04",
-              "2026-12-03",
-              "2026-12-02",
-              "2026-11-24",
-              "2026-11-19",
-              "2026-11-16",
-              "2026-10-29",
-              "2026-10-22",
-              "2026-10-20"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "002916",
-          "name": "深南电路吧",
-          "url": "https://guba.eastmoney.com/list,002916.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-12-03T13:35:12+08:00",
-            "newestSeen": "2026-12-15T15:22:02+08:00",
-            "capHit": false,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09",
-              "2026-12-08",
-              "2026-12-04",
-              "2026-12-03"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_trading_day_reached",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "002463",
-          "name": "沪电股份新浪股吧",
-          "url": "https://guba.sina.cn/?s=bar&name=sz002463&from=redirect",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 47,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-10T13:08:09+08:00",
-            "newestSeen": "2026-12-15T14:49:01+08:00",
-            "capHit": false,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_trading_day_reached",
-            "paginationMode": "cursor"
-          }
-        },
-        {
-          "code": "300476",
-          "name": "胜宏科技新浪股吧",
-          "url": "https://guba.sina.cn/?s=bar&name=sz300476&from=redirect",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 48,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-03T13:32:22+08:00",
-            "newestSeen": "2026-12-14T13:09:12+08:00",
-            "capHit": false,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-14",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09",
-              "2026-12-08",
-              "2026-12-07",
-              "2026-12-06",
-              "2026-12-05",
-              "2026-12-04",
-              "2026-12-03"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_trading_day_reached",
-            "paginationMode": "cursor"
-          }
-        },
-        {
-          "code": "002916",
-          "name": "深南电路新浪股吧",
-          "url": "https://guba.sina.cn/?s=bar&name=sz002916&from=redirect",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 50,
-            "pageCount": 1,
-            "oldestSeen": "2026-11-25T12:13:37+08:00",
-            "newestSeen": "2026-12-15T14:38:57+08:00",
-            "capHit": false,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-11",
-              "2026-12-09",
-              "2026-12-08",
-              "2026-12-07",
-              "2026-12-04",
-              "2026-12-03",
-              "2026-12-02",
-              "2026-12-01",
-              "2026-11-30",
-              "2026-11-28",
-              "2026-11-27",
-              "2026-11-26",
-              "2026-11-25"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_trading_day_reached",
-            "paginationMode": "cursor"
-          }
-        },
-        {
-          "code": "885959",
-          "name": "同花顺PCB概念",
-          "url": "https://c.10jqka.com.cn/lgt/post/open/api/forum/content/v1/hot_feed?code=885959&market_id=48&page=1&page_size=15",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 30,
-            "pageCount": 2,
-            "oldestSeen": "2026-12-09T00:52:16+08:00",
-            "newestSeen": "2026-12-15T15:06:09+08:00",
-            "capHit": true,
-            "chronological": false,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-09"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "non_chronological_hot_feed",
-            "paginationMode": "last_score_cursor_bounded"
-          }
-        },
-        {
-          "code": "002463",
-          "name": "淘股吧沪电股份讨论",
-          "url": "https://www.tgb.cn/quotes/sz002463",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-09T09:26:58+08:00",
-            "newestSeen": "2026-12-14T15:49:58+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_day_reached",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        },
-        {
-          "code": "300476",
-          "name": "淘股吧胜宏科技讨论",
-          "url": "https://www.tgb.cn/quotes/sz300476",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-09T15:53:53+08:00",
-            "newestSeen": "2026-12-14T21:08:53+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-09"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_day_reached",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        },
-        {
-          "code": "002916",
-          "name": "淘股吧深南电路讨论",
-          "url": "https://www.tgb.cn/quotes/sz002916",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-11T07:51:16+08:00",
-            "newestSeen": "2026-12-15T09:52:50+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_day_reached",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        }
-      ],
-      "samplePosts": [
-        {
-          "title": "常山北明跌停接回，三只股票全部清仓，最近的行情把老林折腾得够呛 兄弟们，中午好，我是老林。 最近这段时间拿股票确实有些累了，昨天刚看到一点修复的希望，今天又迎来调整，这行情真是让人哭笑不得。 昨晚看到美股下跌，我就担心今天科技股的表现，所以早上开盘之后，对手里的持仓做了一次比较大的调整。 兆易创新、神州信息全部止盈，立讯精密止损离场。 兆易创新这笔交易本来做得还不错，可惜后来回吐了不少。神州信息虽然只拿了几个交易日，但整体结果还是满意的。立讯精密拿了一个多星期，始终没有等到自己想要的行情，今天索性认亏离场了。 常山",
-          "label": "看空",
-          "score": -6,
-          "comments": 9,
-          "clicks": 0,
-          "source": "同花顺PCB概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T12:09:04+08:00"
-        },
-        {
-          "title": "会稽山跌停！今天两只全部清仓，暂时不玩了！ 早上把 $会稽山(601579)$ 和 $大洋电机(002249)$ 全部出了，今天选择空仓。 今天真正让我不想开新仓的，并不是指数跌了多少，而是短线情绪明显退潮了。 梦网科技、荣联科技、华东重机纷纷跌停，会稽山也被打到了跌停板，古越龙山大幅走弱，前几天表现不错的消费方向开始出现明显分歧。 再看看科技方向，兴森科技、崇达技术、超声电子集体走弱，PCB、电子元器件也没有表现出明显的承接力度。 创业板跌超1%，盘面上暂时只有军贸、免税等少数题材小幅翻红，但还没有形成有辨识度的",
-          "label": "看空",
-          "score": -6,
-          "comments": 8,
-          "clicks": 11,
-          "source": "同花顺PCB概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T10:09:14+08:00"
-        },
-        {
-          "title": "今晚外面是暴跌，明天我们开盘就跌停",
-          "label": "看空",
-          "score": -6,
-          "comments": 0,
-          "clicks": 36,
-          "source": "深南电路吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-14T18:50:55+08:00"
-        },
-        {
-          "title": "不要怕，满仓梭哈",
-          "label": "看多",
-          "score": 6,
-          "comments": 1,
-          "clicks": 41,
-          "source": "胜宏科技吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-14T13:55:09+08:00"
-        },
-        {
-          "title": "该股属于算力基建板块的龙头股之一，目前处于磨底筑底期间，可逢低买入耐心持有，继续",
-          "label": "看多",
-          "score": 6,
-          "comments": 1,
-          "clicks": 126,
-          "source": "沪电股份吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-14T09:55:13+08:00"
-        },
-        {
-          "title": "这K线是完全跌不动，你美股跌这么多，我们还是红几天，感觉明天要涨停",
-          "label": "看多",
-          "score": 5,
-          "comments": 1,
-          "clicks": 23,
-          "source": "胜宏科技吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T14:20:02+08:00"
-        },
-        {
-          "title": "恭喜一起上车的股友们收获【华新精科】四个涨停板，开车之前反复提醒不要犹豫还是有很多人犹豫没能上车错过，下面我会公布本周另外一个周期牛，这次望",
-          "label": "看多",
-          "score": 6,
-          "comments": 0,
-          "clicks": 57,
-          "source": "沪电股份新浪股吧",
-          "platform": "sina",
-          "platformName": "新浪股吧",
-          "publishTime": "2026-12-14T12:09:44+08:00"
-        },
-        {
-          "title": "$沪电股份(002463)$ 今天这盘面的K线走得相当漂亮：下探到75.6之后迅速拉回78附近，走出了清晰的双底形态。不过目前全程是平量运行，暂时还没法笃定双底完全成立，今天进场抄底的资金，面临的风险依然不小，一切最终都要靠量能来定调。 今天大盘整体缩量，整个市场的“蓄水池”水位不足，能分流到个股板块里的增量资金自然就更少了。后续只有下午放量冲过80后回落，还能稳稳站住78，才能确认75附近的双底有效，其余情况统统都只能归为假突破。反正我就攥着两手底仓，成本在75，心里一点不慌 ！",
-          "label": "看多",
-          "score": 3,
-          "comments": 25,
-          "clicks": 12,
-          "source": "同花顺PCB概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T11:30:49+08:00"
-        },
-        {
-          "title": "超人哥分享： 🌞1215国产链再更新之：国产海外未来会怎么发展？东北计算机 1️⃣前段时间大家围绕着中美博弈探讨了诸多国内模型&硬件端可能发生的情况进行了猜测，包括我们也认为海外高端卡的限制可能会对国产模型的训练产生冲击，1）全球硬件开始出现价格压力，利好海外应用商业化；2）国内模型训练可能会放缓；两块观点。 2️⃣Jepa之后怎么看国模国芯的发展，首先 的关键在于联合学习表征和表征空间中的预测关系，而不必以重建原始输入为主要训练目标。不放大训练算力但是放大数据治理的渗透率#2）确实会对国产国模国芯产生积极影响，但",
-          "label": "看多",
-          "score": 3,
-          "comments": 3,
-          "clicks": 4,
-          "source": "同花顺PCB概念",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T14:25:12+08:00"
-        },
-        {
-          "title": "12.10 投资日记 的行情，得看后续的量能承接情况后续计划： 沪电股份 放量跌破 76.9，减仓 1/3；继续跌",
-          "label": "看空",
-          "score": -4,
-          "comments": 0,
-          "clicks": 116,
-          "source": "淘股吧沪电股份讨论",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "publishTime": "2026-12-11T00:52:32+08:00"
-        }
-      ],
-      "legacyHeat": 52.0,
-      "absoluteHeat": 53.2,
-      "relativeHeat": 59.0,
-      "heatRank": 8,
-      "heatTier": "明显升温",
-      "heatModel": {
-        "version": "sector_community_heat_v4_company_equal",
-        "status": "applied",
-        "marketAnchor": 53.1,
-        "legacyEmotionHeat": 52.0,
-        "absoluteHeat": 53.2,
-        "activityIndex": 53.6,
-        "volumeFactor": 53.6,
-        "relativeLatent": 53.4,
-        "relativeHeat": 59.0,
-        "heatTier": "明显升温",
-        "percentile": 71.7,
-        "robustZ": 0.882,
-        "reliability": 54.5,
-        "rankEligible": true,
-        "dispersionGate": 1.0,
-        "crossSectionMedian": 51.29,
-        "crossSectionMAD": 1.35,
-        "crossSectionP90P10": 6.28,
-        "noiseFloor": 1.732,
-        "usesMarketPrice": false,
-        "formalPersonaScoresChanged": false,
-        "weights": {
-          "absoluteAttention": 0.75,
-          "absoluteEmotion": 0.25,
-          "volumeActivity": 0.75,
-          "volumeAttention": 0.25,
-          "relativeVolume": 0.85,
-          "relativeEmotion": 0.15,
-          "finalRelative": 0.65,
-          "finalAbsolute": 0.35
-        },
-        "rawRelativeHeat": 59.0,
-        "rawFinalHeat": 59.3,
-        "rawAbsoluteHeat": 53.2,
-        "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
-        "temporalAlpha": 1.0,
-        "temporalGapDays": 1,
-        "temporalEffectiveAlpha": 1.0,
-        "relativeDailyCap": 20.0,
-        "finalDailyCap": 25.0,
-        "previousRelativeHeat": 58.3,
-        "previousFinalHeat": 59.9
-      },
-      "activityHeat": 59.3,
+      "activityHeat": 59.7,
       "emotion": null,
       "emotionN": 0
     },
@@ -19543,16 +18159,16 @@ window.INDEX_DATA = {
         "composite": 52
       },
       "signals": {
-        "optimism": 49.9,
+        "optimism": 49.8,
         "fomo": 47.7,
-        "panic": 8.7,
+        "panic": 8.6,
         "newcomer": 52.9,
         "intensity": 48.4,
         "attention": 54.0,
         "heat": 50.5
       },
-      "heat": 59.1,
-      "direction": 49.9,
+      "heat": 59.3,
+      "direction": 49.8,
       "metrics": {
         "recentPosts": 426,
         "recent7Posts": 632,
@@ -20077,11 +18693,11 @@ window.INDEX_DATA = {
               "fomo": 47.7,
               "panic": 7.5,
               "newcomer": 50.9,
-              "intensity": 49.9,
+              "intensity": 49.8,
               "attention": 55.4
             },
             "ths": {
-              "optimism": 47.3,
+              "optimism": 46.9,
               "fomo": 44.4,
               "panic": 4.9,
               "newcomer": 54.7,
@@ -20090,7 +18706,7 @@ window.INDEX_DATA = {
             },
             "taoguba": {
               "optimism": 50.0,
-              "fomo": 48.6,
+              "fomo": 48.7,
               "panic": 5.1,
               "newcomer": 49.6,
               "intensity": 50.3,
@@ -20355,7 +18971,7 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 43.7,
+            "optimism": 43.6,
             "fomo": 43.0,
             "newcomer": 58.4,
             "intensity": 57.8,
@@ -20393,10 +19009,10 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 55.0,
-            "fomo": 37.9,
+            "optimism": 55.1,
+            "fomo": 38.1,
             "newcomer": 52.5,
-            "intensity": 49.3,
+            "intensity": 49.1,
             "attention": 54.0,
             "panic": 21.0,
             "heat": 47.8
@@ -20458,8 +19074,8 @@ window.INDEX_DATA = {
               "2026-10-17"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -20487,8 +19103,8 @@ window.INDEX_DATA = {
               "2026-10-31"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -20521,8 +19137,8 @@ window.INDEX_DATA = {
               "2026-11-20"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -20547,8 +19163,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "source_exhausted_before_third_trading_day",
             "paginationMode": "cursor"
           }
@@ -20579,8 +19195,8 @@ window.INDEX_DATA = {
               "2026-12-05"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -20615,8 +19231,8 @@ window.INDEX_DATA = {
               "2026-11-27"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -20639,8 +19255,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -20665,8 +19281,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -20704,8 +19320,8 @@ window.INDEX_DATA = {
               "2026-11-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -20732,8 +19348,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -20854,12 +19470,12 @@ window.INDEX_DATA = {
       "legacyHeat": 50.5,
       "absoluteHeat": 53.1,
       "relativeHeat": 58.7,
-      "heatRank": 9,
+      "heatRank": 8,
       "heatTier": "明显升温",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 50.5,
         "absoluteHeat": 53.1,
         "activityIndex": 54.0,
@@ -20868,7 +19484,7 @@ window.INDEX_DATA = {
         "relativeHeat": 58.7,
         "heatTier": "明显升温",
         "percentile": 78.3,
-        "robustZ": 0.931,
+        "robustZ": 0.93,
         "reliability": 48.1,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -20889,7 +19505,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 58.7,
-        "rawFinalHeat": 59.1,
+        "rawFinalHeat": 59.3,
         "rawAbsoluteHeat": 53.1,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -20900,7 +19516,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 57.0,
         "previousFinalHeat": 58.9
       },
-      "activityHeat": 59.1,
+      "activityHeat": 59.3,
       "emotion": null,
       "emotionN": 0
     },
@@ -20941,11 +19557,11 @@ window.INDEX_DATA = {
         "fomo": 51.0,
         "panic": 15.2,
         "newcomer": 51.4,
-        "intensity": 51.6,
+        "intensity": 51.5,
         "attention": 52.8,
         "heat": 51.7
       },
-      "heat": 56.9,
+      "heat": 57.1,
       "direction": 49.2,
       "metrics": {
         "recentPosts": 332,
@@ -21061,7 +19677,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 49.7,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 48.7
+              "candidateShrunkDirection": 48.8
             }
           }
         },
@@ -21477,7 +20093,7 @@ window.INDEX_DATA = {
             },
             "sina": {
               "optimism": 49.8,
-              "fomo": 48.6,
+              "fomo": 48.7,
               "panic": 4.9,
               "newcomer": 47.9,
               "intensity": 50.5,
@@ -21486,7 +20102,7 @@ window.INDEX_DATA = {
             "ths": {
               "optimism": 48.6,
               "fomo": 57.2,
-              "panic": 22.6,
+              "panic": 22.8,
               "newcomer": 57.2,
               "intensity": 47.7,
               "attention": 50.0
@@ -21683,12 +20299,12 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 51.0,
-            "fomo": 50.1,
+            "fomo": 50.2,
             "newcomer": 48.5,
             "intensity": 62.3,
             "attention": 66.2,
             "panic": 34.4,
-            "heat": 57.7
+            "heat": 57.8
           },
           "raw": {
             "net": 0.02046683171793393,
@@ -21758,13 +20374,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 49.4,
-            "fomo": 43.9,
+            "optimism": 49.7,
+            "fomo": 44.1,
             "newcomer": 38.1,
             "intensity": 48.3,
             "attention": 48.5,
             "panic": 17.6,
-            "heat": 45.5
+            "heat": 45.6
           },
           "raw": {
             "net": 0.02676538505434167,
@@ -21799,7 +20415,7 @@ window.INDEX_DATA = {
             "optimism": 38.4,
             "fomo": 30.6,
             "newcomer": 38.6,
-            "intensity": 66.4,
+            "intensity": 66.3,
             "attention": 40.3,
             "panic": 41.4,
             "heat": 43.7
@@ -21880,8 +20496,8 @@ window.INDEX_DATA = {
               "2026-09-14"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -21918,8 +20534,8 @@ window.INDEX_DATA = {
               "2026-10-22"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -21953,8 +20569,8 @@ window.INDEX_DATA = {
               "2026-10-29"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -21982,8 +20598,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -22020,8 +20636,8 @@ window.INDEX_DATA = {
               "2026-11-27"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -22052,8 +20668,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -22087,8 +20703,8 @@ window.INDEX_DATA = {
               "2026-11-05"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 923,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -22118,8 +20734,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 921,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -22155,8 +20771,8 @@ window.INDEX_DATA = {
               "2026-11-30"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -22183,8 +20799,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -22305,12 +20921,12 @@ window.INDEX_DATA = {
       "legacyHeat": 51.7,
       "absoluteHeat": 52.5,
       "relativeHeat": 55.5,
-      "heatRank": 10,
+      "heatRank": 9,
       "heatTier": "市场中段",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.7,
         "absoluteHeat": 52.5,
         "activityIndex": 52.8,
@@ -22340,7 +20956,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 55.5,
-        "rawFinalHeat": 56.9,
+        "rawFinalHeat": 57.1,
         "rawAbsoluteHeat": 52.5,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -22351,7 +20967,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 55.8,
         "previousFinalHeat": 58.2
       },
-      "activityHeat": 56.9,
+      "activityHeat": 57.1,
       "emotion": null,
       "emotionN": 0
     },
@@ -22396,7 +21012,7 @@ window.INDEX_DATA = {
         "attention": 52.5,
         "heat": 51.2
       },
-      "heat": 55.7,
+      "heat": 55.9,
       "direction": 50.3,
       "metrics": {
         "recentPosts": 224,
@@ -22503,7 +21119,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 53.5,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 52.4
+              "candidateShrunkDirection": 52.5
             },
             "retail": {
               "available": true,
@@ -23162,8 +21778,8 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 45.7,
-            "fomo": 31.6,
+            "optimism": 46.1,
+            "fomo": 31.8,
             "newcomer": 58.1,
             "intensity": 44.8,
             "attention": 38.9,
@@ -23304,8 +21920,8 @@ window.INDEX_DATA = {
               "2026-11-18"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -23341,8 +21957,8 @@ window.INDEX_DATA = {
               "2026-11-06"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -23378,8 +21994,8 @@ window.INDEX_DATA = {
               "2026-09-18"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -23417,8 +22033,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -23457,8 +22073,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -23489,8 +22105,8 @@ window.INDEX_DATA = {
               "2026-12-05"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 925,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -23526,8 +22142,8 @@ window.INDEX_DATA = {
               "2026-10-28"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -23566,8 +22182,8 @@ window.INDEX_DATA = {
               "2026-06-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -23602,8 +22218,8 @@ window.INDEX_DATA = {
               "2026-04-22"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -23724,12 +22340,12 @@ window.INDEX_DATA = {
       "legacyHeat": 51.2,
       "absoluteHeat": 52.2,
       "relativeHeat": 53.8,
-      "heatRank": 11,
+      "heatRank": 10,
       "heatTier": "市场中段",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.2,
         "absoluteHeat": 52.2,
         "activityIndex": 52.5,
@@ -23738,7 +22354,7 @@ window.INDEX_DATA = {
         "relativeHeat": 53.8,
         "heatTier": "市场中段",
         "percentile": 65.0,
-        "robustZ": 0.433,
+        "robustZ": 0.432,
         "reliability": 40.3,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -23759,7 +22375,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 53.8,
-        "rawFinalHeat": 55.7,
+        "rawFinalHeat": 55.9,
         "rawAbsoluteHeat": 52.2,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -23770,7 +22386,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 51.3,
         "previousFinalHeat": 55.1
       },
-      "activityHeat": 55.7,
+      "activityHeat": 55.9,
       "emotion": null,
       "emotionN": 0
     },
@@ -23811,11 +22427,11 @@ window.INDEX_DATA = {
         "fomo": 52.1,
         "panic": 10.7,
         "newcomer": 52.6,
-        "intensity": 53.7,
+        "intensity": 53.6,
         "attention": 52.2,
         "heat": 52.6
       },
-      "heat": 55.5,
+      "heat": 55.7,
       "direction": 51.4,
       "metrics": {
         "recentPosts": 455,
@@ -24328,7 +22944,7 @@ window.INDEX_DATA = {
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 51.6,
+              "optimism": 51.5,
               "fomo": 54.8,
               "panic": 24.7,
               "newcomer": 46.5,
@@ -24337,10 +22953,10 @@ window.INDEX_DATA = {
             },
             "sina": {
               "optimism": 50.1,
-              "fomo": 48.0,
+              "fomo": 48.1,
               "panic": 3.1,
               "newcomer": 48.4,
-              "intensity": 51.6,
+              "intensity": 51.5,
               "attention": 53.1
             },
             "ths": {
@@ -24580,10 +23196,10 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 54.6,
-            "fomo": 50.7,
+            "optimism": 54.8,
+            "fomo": 50.8,
             "newcomer": 38.1,
-            "intensity": 68.3,
+            "intensity": 68.2,
             "attention": 47.7,
             "panic": 7.2,
             "heat": 52.3
@@ -24720,8 +23336,8 @@ window.INDEX_DATA = {
               "2026-10-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -24750,8 +23366,8 @@ window.INDEX_DATA = {
               "2026-10-19"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -24780,8 +23396,8 @@ window.INDEX_DATA = {
               "2026-09-18"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -24806,8 +23422,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -24839,8 +23455,8 @@ window.INDEX_DATA = {
               "2026-12-04"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -24865,8 +23481,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 932,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -24899,8 +23515,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -25021,12 +23637,12 @@ window.INDEX_DATA = {
       "legacyHeat": 52.6,
       "absoluteHeat": 52.3,
       "relativeHeat": 53.4,
-      "heatRank": 12,
+      "heatRank": 11,
       "heatTier": "市场中段",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 52.6,
         "absoluteHeat": 52.3,
         "activityIndex": 52.2,
@@ -25056,7 +23672,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 53.4,
-        "rawFinalHeat": 55.5,
+        "rawFinalHeat": 55.7,
         "rawAbsoluteHeat": 52.3,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -25067,31 +23683,31 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 53.0,
         "previousFinalHeat": 56.2
       },
-      "activityHeat": 55.5,
+      "activityHeat": 55.7,
       "emotion": null,
       "emotionN": 0
     },
     {
-      "key": "telecom_network",
-      "name": "通信设备与运营",
+      "key": "pcb",
+      "name": "PCB",
       "parentKey": "technology",
       "parentName": "科技与数字经济",
-      "description": "观察运营商、无线与有线网络设备及骨干传输；不包含数据中心光模块主题。",
+      "description": "观察高多层板、HDI和印制电路板制造；不包含芯片、服务器和普通电子零部件。",
       "representativeCompanies": [
         {
-          "code": "600941",
-          "name": "中国移动",
-          "role": "综合通信运营商"
+          "code": "002463",
+          "name": "沪电股份",
+          "role": "高速通信与服务器PCB"
         },
         {
-          "code": "000063",
-          "name": "中兴通讯",
-          "role": "通信网络设备"
+          "code": "300476",
+          "name": "胜宏科技",
+          "role": "高多层板与HDI"
         },
         {
-          "code": "600498",
-          "name": "烽火通信",
-          "role": "光通信系统设备"
+          "code": "002916",
+          "name": "深南电路",
+          "role": "PCB与封装基板综合平台"
         }
       ],
       "catalogVersion": 3,
@@ -25104,31 +23720,31 @@ window.INDEX_DATA = {
         "composite": 53
       },
       "signals": {
-        "optimism": 49.3,
-        "fomo": 51.1,
-        "panic": 13.9,
-        "newcomer": 50.2,
-        "intensity": 54.3,
-        "attention": 51.9,
-        "heat": 52.0
+        "optimism": 49.9,
+        "fomo": 51.0,
+        "panic": 15.6,
+        "newcomer": 49.5,
+        "intensity": 53.0,
+        "attention": 53.6,
+        "heat": 52.1
       },
-      "heat": 54.9,
-      "direction": 49.3,
+      "heat": 55.2,
+      "direction": 49.9,
       "metrics": {
-        "recentPosts": 289,
-        "recent7Posts": 541,
-        "samplePosts": 538,
-        "bullishRatio": 11.7,
-        "bearishRatio": 17.7,
-        "fomoRate": 6.2,
-        "panicRate": 6.5,
-        "newcomerRate": 2.1,
-        "activityIndex": 51.9,
-        "estimatedDailyPosts": 207.705,
-        "weightedDailyPosts3d": 207.705,
-        "weightedVolumeLowerBound": 207.705,
-        "volumeCoverage": 0.777778,
-        "effectiveSample": 184.528,
+        "recentPosts": 318,
+        "recent7Posts": 696,
+        "samplePosts": 690,
+        "bullishRatio": 12.3,
+        "bearishRatio": 15.2,
+        "fomoRate": 5.8,
+        "panicRate": 8.6,
+        "newcomerRate": 1.3,
+        "activityIndex": 53.6,
+        "estimatedDailyPosts": 240.51,
+        "weightedDailyPosts3d": 240.51,
+        "weightedVolumeLowerBound": 240.51,
+        "volumeCoverage": 1.0,
+        "effectiveSample": 295.619,
         "tradingDays": [
           "2026-12-15",
           "2026-12-14",
@@ -25139,36 +23755,36 @@ window.INDEX_DATA = {
             "date": "2026-12-15",
             "rawWeight": 0.5,
             "effectiveWeight": 0.5,
-            "postCount": 289,
-            "equivalentPosts": 272.9,
-            "uniqueAuthors": 230,
+            "postCount": 318,
+            "equivalentPosts": 299.8,
+            "uniqueAuthors": 256,
             "available": true
           },
           {
             "date": "2026-12-14",
             "rawWeight": 0.3,
             "effectiveWeight": 0.3,
-            "postCount": 235,
-            "equivalentPosts": 231.1,
-            "uniqueAuthors": 192,
+            "postCount": 305,
+            "equivalentPosts": 300.4,
+            "uniqueAuthors": 238,
             "available": true
           },
           {
             "date": "2026-12-11",
             "rawWeight": 0.2,
             "effectiveWeight": 0.2,
-            "postCount": 17,
-            "equivalentPosts": 16.2,
-            "uniqueAuthors": 14,
+            "postCount": 73,
+            "equivalentPosts": 70.2,
+            "uniqueAuthors": 60,
             "available": true
           }
         ],
-        "currentTradingDayPosts": 289,
-        "tradingWindowPosts": 541,
-        "uniqueAuthors24": 230,
-        "uniqueAuthors3d": 404,
+        "currentTradingDayPosts": 318,
+        "tradingWindowPosts": 696,
+        "uniqueAuthors24": 256,
+        "uniqueAuthors3d": 470,
         "activityLowerBoundSourceCount": 0,
-        "sourceCount": 8,
+        "sourceCount": 10,
         "platformCount": 4,
         "personaEvidence": {
           "status": "experimental_not_used_in_formal_scores",
@@ -25185,60 +23801,59 @@ window.INDEX_DATA = {
           ],
           "maskedBeforeCandidateScoring": true,
           "evidenceCounts": {
-            "baoma": 6,
-            "novice": 30,
-            "retail": 89
+            "baoma": 2,
+            "novice": 31,
+            "retail": 83
           },
           "reasonCounts": {
             "baoma": {
-              "explicit_household": 3,
-              "cautious_household_style": 3
+              "explicit_household": 2
             },
             "novice": {
               "explicit_question_or_learning": 22,
-              "market_question": 8
+              "market_question": 9
             },
             "retail": {
-              "active_trading_language": 89
+              "active_trading_language": 83
             }
           },
           "candidates": {
             "baoma": {
               "available": true,
-              "evidencePosts": 6,
-              "sourceCount": 4,
-              "platformCount": 2,
-              "maskedDirectionRaw": 51.3,
-              "evidenceWeight": 0.548,
-              "candidateShrunkDirection": 50.8
+              "evidencePosts": 2,
+              "sourceCount": 1,
+              "platformCount": 1,
+              "maskedDirectionRaw": 50.0,
+              "evidenceWeight": 0.129,
+              "candidateShrunkDirection": 48.4
             },
             "novice": {
               "available": true,
-              "evidencePosts": 30,
+              "evidencePosts": 31,
               "sourceCount": 4,
-              "platformCount": 3,
-              "maskedDirectionRaw": 45.1,
+              "platformCount": 2,
+              "maskedDirectionRaw": 48.9,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 46.9
+              "candidateShrunkDirection": 48.7
             },
             "retail": {
               "available": true,
-              "evidencePosts": 89,
-              "sourceCount": 6,
-              "platformCount": 3,
-              "maskedDirectionRaw": 50.4,
+              "evidencePosts": 83,
+              "sourceCount": 10,
+              "platformCount": 4,
+              "maskedDirectionRaw": 48.3,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 50.3
+              "candidateShrunkDirection": 48.3
             }
           }
         },
         "samplingPolicy": {
           "mode": "measured",
           "capPerSourcePublishedDay": null,
-          "postsBefore": 542,
-          "postsAfterAuthorLimit": 541,
-          "postsSelected": 541,
-          "activityPosts": 541,
+          "postsBefore": 696,
+          "postsAfterAuthorLimit": 696,
+          "postsSelected": 696,
+          "activityPosts": 696,
           "sourceDayBucketsCapped": 0,
           "selectionUsesSentiment": false
         },
@@ -25246,7 +23861,7 @@ window.INDEX_DATA = {
           "mode": "measured",
           "method": "three_trading_day_weighted_post_volume",
           "sourceStatusCounts": {
-            "applied": 8
+            "applied": 10
           },
           "fallbackReasons": {},
           "missingDaysAssumedZero": false,
@@ -25265,140 +23880,140 @@ window.INDEX_DATA = {
               "key": "eastmoney",
               "channel": "eastmoney",
               "targetWeight": 0.25,
-              "formalInfluence": 0.153559,
-              "neutralisedWeight": 0.096441,
-              "reliability": 0.614236,
-              "reliabilityPercent": 61.4,
+              "formalInfluence": 0.193576,
+              "neutralisedWeight": 0.056424,
+              "reliability": 0.774304,
+              "reliabilityPercent": 77.4,
               "available": true
             },
             {
               "key": "sina",
               "channel": "sina",
               "targetWeight": 0.25,
-              "formalInfluence": 0.006777,
-              "neutralisedWeight": 0.243223,
-              "reliability": 0.027106,
-              "reliabilityPercent": 2.7,
+              "formalInfluence": 0.051198,
+              "neutralisedWeight": 0.198802,
+              "reliability": 0.20479,
+              "reliabilityPercent": 20.5,
               "available": true
             },
             {
               "key": "ths",
               "channel": "ths",
               "targetWeight": 0.25,
-              "formalInfluence": 0.153939,
-              "neutralisedWeight": 0.096061,
-              "reliability": 0.513131,
-              "reliabilityPercent": 51.3,
+              "formalInfluence": 0.164286,
+              "neutralisedWeight": 0.085714,
+              "reliability": 0.547619,
+              "reliabilityPercent": 54.8,
               "available": true
             },
             {
               "key": "taoguba",
               "channel": "taoguba",
               "targetWeight": 0.25,
-              "formalInfluence": 0.053101,
-              "neutralisedWeight": 0.196899,
-              "reliability": 0.212402,
-              "reliabilityPercent": 21.2,
+              "formalInfluence": 0.03764,
+              "neutralisedWeight": 0.21236,
+              "reliability": 0.15056,
+              "reliabilityPercent": 15.1,
               "available": true
             }
           ],
           "unitWeights": {
             "eastmoney": [
               {
-                "key": "600941",
+                "key": "002463",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.03381,
-                "neutralisedWeight": 0.049524,
-                "name": "中国移动"
+                "formalInfluence": 0.062374,
+                "neutralisedWeight": 0.020959,
+                "name": "沪电股份"
               },
               {
-                "key": "000063",
+                "key": "300476",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.058697,
-                "neutralisedWeight": 0.024636,
-                "name": "中兴通讯"
+                "formalInfluence": 0.06296,
+                "neutralisedWeight": 0.020374,
+                "name": "胜宏科技"
               },
               {
-                "key": "600498",
+                "key": "002916",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.061052,
-                "neutralisedWeight": 0.022281,
-                "name": "烽火通信"
+                "formalInfluence": 0.068242,
+                "neutralisedWeight": 0.015091,
+                "name": "深南电路"
               }
             ],
             "sina": [
               {
-                "key": "600941",
+                "key": "002463",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.0,
-                "neutralisedWeight": 0.083333,
-                "name": "中国移动"
+                "formalInfluence": 0.027156,
+                "neutralisedWeight": 0.056177,
+                "name": "沪电股份"
               },
               {
-                "key": "000063",
+                "key": "300476",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.0,
-                "neutralisedWeight": 0.083333,
-                "name": "中兴通讯"
+                "formalInfluence": 0.013235,
+                "neutralisedWeight": 0.070098,
+                "name": "胜宏科技"
               },
               {
-                "key": "600498",
+                "key": "002916",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.006777,
-                "neutralisedWeight": 0.076557,
-                "name": "烽火通信"
+                "formalInfluence": 0.010806,
+                "neutralisedWeight": 0.072527,
+                "name": "深南电路"
               }
             ],
             "ths": [
               {
-                "key": "881129",
+                "key": "885959",
                 "mode": "sector",
                 "targetWithinChannel": 1.0,
                 "targetFinalWeight": 0.25,
-                "formalInfluence": 0.153939,
-                "neutralisedWeight": 0.096061,
-                "name": "通信"
+                "formalInfluence": 0.164286,
+                "neutralisedWeight": 0.085714,
+                "name": "PCB概念"
               }
             ],
             "taoguba": [
               {
-                "key": "600941",
+                "key": "002463",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.015854,
-                "neutralisedWeight": 0.067479,
-                "name": "中国移动"
+                "formalInfluence": 0.008473,
+                "neutralisedWeight": 0.07486,
+                "name": "沪电股份"
               },
               {
-                "key": "000063",
+                "key": "300476",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.010952,
-                "neutralisedWeight": 0.072381,
-                "name": "中兴通讯"
+                "formalInfluence": 0.008333,
+                "neutralisedWeight": 0.075,
+                "name": "胜宏科技"
               },
               {
-                "key": "600498",
+                "key": "002916",
                 "mode": "company",
                 "targetWithinChannel": 0.333333,
                 "targetFinalWeight": 0.083333,
-                "formalInfluence": 0.026294,
-                "neutralisedWeight": 0.057039,
-                "name": "烽火通信"
+                "formalInfluence": 0.020833,
+                "neutralisedWeight": 0.0625,
+                "name": "深南电路"
               }
             ]
           },
@@ -25413,10 +24028,10 @@ window.INDEX_DATA = {
                 "taoguba": 0.25
               },
               "channelFormalInfluence": {
-                "eastmoney": 0.097947,
-                "sina": 0.003205,
-                "ths": 0.102273,
-                "taoguba": 0.022321
+                "eastmoney": 0.108963,
+                "sina": 0.021303,
+                "ths": 0.10119,
+                "taoguba": 0.008333
               },
               "channels": {
                 "eastmoney": {
@@ -25424,25 +24039,25 @@ window.INDEX_DATA = {
                   "observedUnitCount": 3,
                   "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.78358,
-                    "fomo": 0.78358,
-                    "panic": 0.78358,
-                    "newcomer": 0.78358,
-                    "intensity": 0.78358,
-                    "attention": 0.78358
+                    "optimism": 0.871701,
+                    "fomo": 0.871701,
+                    "panic": 0.871701,
+                    "newcomer": 0.871701,
+                    "intensity": 0.871701,
+                    "attention": 0.871701
                   }
                 },
                 "sina": {
                   "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 0.333333,
+                  "observedUnitCount": 2,
+                  "unitCoverage": 0.666667,
                   "signalReliability": {
-                    "optimism": 0.025641,
-                    "fomo": 0.025641,
-                    "panic": 0.025641,
-                    "newcomer": 0.025641,
-                    "intensity": 0.025641,
-                    "attention": 0.025641
+                    "optimism": 0.170426,
+                    "fomo": 0.170426,
+                    "panic": 0.170426,
+                    "newcomer": 0.170426,
+                    "intensity": 0.170426,
+                    "attention": 0.170426
                   }
                 },
                 "ths": {
@@ -25450,25 +24065,25 @@ window.INDEX_DATA = {
                   "observedUnitCount": 1,
                   "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.818182,
-                    "fomo": 0.818182,
-                    "panic": 0.818182,
-                    "newcomer": 0.818182,
-                    "intensity": 0.818182,
+                    "optimism": 0.809524,
+                    "fomo": 0.809524,
+                    "panic": 0.809524,
+                    "newcomer": 0.809524,
+                    "intensity": 0.809524,
                     "attention": 0.0
                   }
                 },
                 "taoguba": {
                   "status": "observed",
-                  "observedUnitCount": 3,
-                  "unitCoverage": 1.0,
+                  "observedUnitCount": 1,
+                  "unitCoverage": 0.333333,
                   "signalReliability": {
-                    "optimism": 0.178571,
-                    "fomo": 0.178571,
-                    "panic": 0.178571,
-                    "newcomer": 0.178571,
-                    "intensity": 0.178571,
-                    "attention": 0.178571
+                    "optimism": 0.066667,
+                    "fomo": 0.066667,
+                    "panic": 0.066667,
+                    "newcomer": 0.066667,
+                    "intensity": 0.066667,
+                    "attention": 0.066667
                   }
                 }
               }
@@ -25483,10 +24098,10 @@ window.INDEX_DATA = {
                 "taoguba": 0.25
               },
               "channelFormalInfluence": {
-                "eastmoney": 0.05433,
-                "sina": 0.003571,
+                "eastmoney": 0.065399,
+                "sina": 0.018155,
                 "ths": 0.041667,
-                "taoguba": 0.019211
+                "taoguba": 0.016905
               },
               "channels": {
                 "eastmoney": {
@@ -25494,25 +24109,25 @@ window.INDEX_DATA = {
                   "observedUnitCount": 3,
                   "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.724393,
-                    "fomo": 0.724393,
-                    "panic": 0.724393,
-                    "newcomer": 0.724393,
-                    "intensity": 0.724393,
-                    "attention": 0.724393
+                    "optimism": 0.871988,
+                    "fomo": 0.871988,
+                    "panic": 0.871988,
+                    "newcomer": 0.871988,
+                    "intensity": 0.871988,
+                    "attention": 0.871988
                   }
                 },
                 "sina": {
                   "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 0.333333,
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.047619,
-                    "fomo": 0.047619,
-                    "panic": 0.047619,
-                    "newcomer": 0.047619,
-                    "intensity": 0.047619,
-                    "attention": 0.047619
+                    "optimism": 0.242063,
+                    "fomo": 0.242063,
+                    "panic": 0.242063,
+                    "newcomer": 0.242063,
+                    "intensity": 0.242063,
+                    "attention": 0.242063
                   }
                 },
                 "ths": {
@@ -25533,12 +24148,12 @@ window.INDEX_DATA = {
                   "observedUnitCount": 3,
                   "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.25614,
-                    "fomo": 0.25614,
-                    "panic": 0.25614,
-                    "newcomer": 0.25614,
-                    "intensity": 0.25614,
-                    "attention": 0.25614
+                    "optimism": 0.225397,
+                    "fomo": 0.225397,
+                    "panic": 0.225397,
+                    "newcomer": 0.225397,
+                    "intensity": 0.225397,
+                    "attention": 0.225397
                   }
                 }
               }
@@ -25553,36 +24168,36 @@ window.INDEX_DATA = {
                 "taoguba": 0.25
               },
               "channelFormalInfluence": {
-                "eastmoney": 0.001282,
-                "sina": 0.0,
-                "ths": 0.01,
-                "taoguba": 0.011569
+                "eastmoney": 0.019214,
+                "sina": 0.01174,
+                "ths": 0.021429,
+                "taoguba": 0.012402
               },
               "channels": {
                 "eastmoney": {
                   "status": "observed",
-                  "observedUnitCount": 1,
-                  "unitCoverage": 0.333333,
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.025641,
-                    "fomo": 0.025641,
-                    "panic": 0.025641,
-                    "newcomer": 0.025641,
-                    "intensity": 0.025641,
-                    "attention": 0.025641
+                    "optimism": 0.384286,
+                    "fomo": 0.384286,
+                    "panic": 0.384286,
+                    "newcomer": 0.384286,
+                    "intensity": 0.384286,
+                    "attention": 0.384286
                   }
                 },
                 "sina": {
-                  "status": "verified_zero",
-                  "observedUnitCount": 0,
-                  "unitCoverage": 0.0,
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.0,
-                    "fomo": 0.0,
-                    "panic": 0.0,
-                    "newcomer": 0.0,
-                    "intensity": 0.0,
-                    "attention": 0.0
+                    "optimism": 0.234791,
+                    "fomo": 0.234791,
+                    "panic": 0.234791,
+                    "newcomer": 0.234791,
+                    "intensity": 0.234791,
+                    "attention": 0.234791
                   }
                 },
                 "ths": {
@@ -25590,90 +24205,90 @@ window.INDEX_DATA = {
                   "observedUnitCount": 1,
                   "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.2,
-                    "fomo": 0.2,
-                    "panic": 0.2,
-                    "newcomer": 0.2,
-                    "intensity": 0.2,
+                    "optimism": 0.428571,
+                    "fomo": 0.428571,
+                    "panic": 0.428571,
+                    "newcomer": 0.428571,
+                    "intensity": 0.428571,
                     "attention": 0.0
                   }
                 },
                 "taoguba": {
                   "status": "observed",
-                  "observedUnitCount": 2,
-                  "unitCoverage": 0.666667,
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
                   "signalReliability": {
-                    "optimism": 0.231373,
-                    "fomo": 0.231373,
-                    "panic": 0.231373,
-                    "newcomer": 0.231373,
-                    "intensity": 0.231373,
-                    "attention": 0.231373
+                    "optimism": 0.248039,
+                    "fomo": 0.248039,
+                    "panic": 0.248039,
+                    "newcomer": 0.248039,
+                    "intensity": 0.248039,
+                    "attention": 0.248039
                   }
                 }
               }
             }
           ],
-          "reliability": 0.341719,
-          "reliabilityPercent": 34.2,
+          "reliability": 0.419318,
+          "reliabilityPercent": 41.9,
           "signalReliability": {
-            "optimism": 0.367376,
-            "fomo": 0.367376,
-            "panic": 0.367376,
-            "newcomer": 0.367376,
-            "intensity": 0.367376,
-            "attention": 0.213436
+            "optimism": 0.446699,
+            "fomo": 0.446699,
+            "panic": 0.446699,
+            "newcomer": 0.446699,
+            "intensity": 0.446699,
+            "attention": 0.282414
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 46.5,
-              "fomo": 49.7,
-              "panic": 26.4,
-              "newcomer": 48.6,
-              "intensity": 55.5,
-              "attention": 54.3
+              "optimism": 47.7,
+              "fomo": 53.4,
+              "panic": 32.1,
+              "newcomer": 46.5,
+              "intensity": 55.4,
+              "attention": 58.2
             },
             "sina": {
-              "optimism": 50.0,
-              "fomo": 49.5,
-              "panic": 0.3,
-              "newcomer": 49.7,
-              "intensity": 50.1,
-              "attention": 50.3
+              "optimism": 48.7,
+              "fomo": 49.7,
+              "panic": 8.4,
+              "newcomer": 47.7,
+              "intensity": 52.5,
+              "attention": 54.2
             },
             "ths": {
-              "optimism": 49.4,
-              "fomo": 53.2,
-              "panic": 24.3,
-              "newcomer": 51.5,
-              "intensity": 60.6,
+              "optimism": 52.9,
+              "fomo": 51.5,
+              "panic": 20.4,
+              "newcomer": 55.4,
+              "intensity": 54.8,
               "attention": 50.0
             },
             "taoguba": {
-              "optimism": 51.4,
-              "fomo": 51.8,
-              "panic": 4.7,
-              "newcomer": 50.9,
-              "intensity": 51.1,
-              "attention": 53.0
+              "optimism": 50.4,
+              "fomo": 49.5,
+              "panic": 1.7,
+              "newcomer": 48.4,
+              "intensity": 49.2,
+              "attention": 51.9
             }
           },
           "channelPointCoverage": {
             "eastmoney": {
-              "optimism": 0.866667,
-              "fomo": 0.866667,
-              "panic": 0.866667,
-              "newcomer": 0.866667,
-              "intensity": 0.866667,
-              "attention": 0.866667
+              "optimism": 1.0,
+              "fomo": 1.0,
+              "panic": 1.0,
+              "newcomer": 1.0,
+              "intensity": 1.0,
+              "attention": 1.0
             },
             "sina": {
-              "optimism": 0.266667,
-              "fomo": 0.266667,
-              "panic": 0.266667,
-              "newcomer": 0.266667,
-              "intensity": 0.266667,
-              "attention": 0.266667
+              "optimism": 0.833333,
+              "fomo": 0.833333,
+              "panic": 0.833333,
+              "newcomer": 0.833333,
+              "intensity": 0.833333,
+              "attention": 0.833333
             },
             "ths": {
               "optimism": 1.0,
@@ -25684,12 +24299,12 @@ window.INDEX_DATA = {
               "attention": 0.0
             },
             "taoguba": {
-              "optimism": 0.933333,
-              "fomo": 0.933333,
-              "panic": 0.933333,
-              "newcomer": 0.933333,
-              "intensity": 0.933333,
-              "attention": 0.933333
+              "optimism": 0.666667,
+              "fomo": 0.666667,
+              "panic": 0.666667,
+              "newcomer": 0.666667,
+              "intensity": 0.666667,
+              "attention": 0.666667
             }
           },
           "platformSummary": [
@@ -25697,17 +24312,17 @@ window.INDEX_DATA = {
               "key": "eastmoney",
               "channel": "eastmoney",
               "targetWeight": 0.25,
-              "formalInfluence": 0.153559,
-              "neutralisedWeight": 0.096441,
-              "reliability": 0.614236,
-              "reliabilityPercent": 61.4,
+              "formalInfluence": 0.193576,
+              "neutralisedWeight": 0.056424,
+              "reliability": 0.774304,
+              "reliabilityPercent": 77.4,
               "available": true,
               "mode": "company",
               "expectedUnitCount": 3,
               "observedUnitCount": 3,
               "allowAttention": true,
-              "emotionWeight": 0.153559,
-              "attentionWeight": 0.153559,
+              "emotionWeight": 0.193576,
+              "attentionWeight": 0.193576,
               "name": "东方财富股吧",
               "volumeEligible": true,
               "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
@@ -25716,17 +24331,17 @@ window.INDEX_DATA = {
               "key": "sina",
               "channel": "sina",
               "targetWeight": 0.25,
-              "formalInfluence": 0.006777,
-              "neutralisedWeight": 0.243223,
-              "reliability": 0.027106,
-              "reliabilityPercent": 2.7,
+              "formalInfluence": 0.051198,
+              "neutralisedWeight": 0.198802,
+              "reliability": 0.20479,
+              "reliabilityPercent": 20.5,
               "available": true,
               "mode": "company",
               "expectedUnitCount": 3,
-              "observedUnitCount": 1,
+              "observedUnitCount": 3,
               "allowAttention": true,
-              "emotionWeight": 0.006777,
-              "attentionWeight": 0.006777,
+              "emotionWeight": 0.051198,
+              "attentionWeight": 0.051198,
               "name": "新浪股吧",
               "volumeEligible": true,
               "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
@@ -25735,16 +24350,16 @@ window.INDEX_DATA = {
               "key": "ths",
               "channel": "ths",
               "targetWeight": 0.25,
-              "formalInfluence": 0.153939,
-              "neutralisedWeight": 0.096061,
-              "reliability": 0.513131,
-              "reliabilityPercent": 51.3,
+              "formalInfluence": 0.164286,
+              "neutralisedWeight": 0.085714,
+              "reliability": 0.547619,
+              "reliabilityPercent": 54.8,
               "available": true,
               "mode": "sector",
               "expectedUnitCount": 1,
               "observedUnitCount": 1,
               "allowAttention": false,
-              "emotionWeight": 0.153939,
+              "emotionWeight": 0.164286,
               "attentionWeight": 0.0,
               "name": "同花顺板块社区",
               "volumeEligible": false,
@@ -25754,17 +24369,17 @@ window.INDEX_DATA = {
               "key": "taoguba",
               "channel": "taoguba",
               "targetWeight": 0.25,
-              "formalInfluence": 0.053101,
-              "neutralisedWeight": 0.196899,
-              "reliability": 0.212402,
-              "reliabilityPercent": 21.2,
+              "formalInfluence": 0.03764,
+              "neutralisedWeight": 0.21236,
+              "reliability": 0.15056,
+              "reliabilityPercent": 15.1,
               "available": true,
               "mode": "company",
               "expectedUnitCount": 3,
               "observedUnitCount": 3,
               "allowAttention": true,
-              "emotionWeight": 0.053101,
-              "attentionWeight": 0.053101,
+              "emotionWeight": 0.03764,
+              "attentionWeight": 0.03764,
               "name": "淘股吧",
               "volumeEligible": true,
               "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
@@ -25777,7 +24392,7 @@ window.INDEX_DATA = {
           "concentration": {
             "channelInfluenceCap": 0.25,
             "maxTargetChannelWeight": 0.25,
-            "maxFormalChannelInfluence": 0.153939,
+            "maxFormalChannelInfluence": 0.193576,
             "targetChannelHHI": 0.25,
             "capBreached": false
           },
@@ -25788,25 +24403,25 @@ window.INDEX_DATA = {
           },
           "companyWeights": [
             {
-              "key": "600941",
-              "name": "中国移动",
+              "key": "002463",
+              "name": "沪电股份",
               "targetWeight": 0.25,
-              "effectiveWeight": 0.049664,
-              "neutralisedWeight": 0.200336
+              "effectiveWeight": 0.098003,
+              "neutralisedWeight": 0.151997
             },
             {
-              "key": "000063",
-              "name": "中兴通讯",
+              "key": "300476",
+              "name": "胜宏科技",
               "targetWeight": 0.25,
-              "effectiveWeight": 0.069649,
-              "neutralisedWeight": 0.180351
+              "effectiveWeight": 0.084528,
+              "neutralisedWeight": 0.165472
             },
             {
-              "key": "600498",
-              "name": "烽火通信",
+              "key": "002916",
+              "name": "深南电路",
               "targetWeight": 0.25,
-              "effectiveWeight": 0.094123,
-              "neutralisedWeight": 0.155877
+              "effectiveWeight": 0.099881,
+              "neutralisedWeight": 0.150119
             }
           ],
           "expectedCompanyCount": 3,
@@ -25817,8 +24432,8 @@ window.INDEX_DATA = {
           "sampleCountAffectsOwnNeutralShrinkOnly": true,
           "fixedChannelTargetWeight": 0.25,
           "channelWeightsNeverRedistributed": true,
-          "weightedCompanyCoverage": 0.766667,
-          "weightedChannelCoverage": 0.766667,
+          "weightedCompanyCoverage": 0.875,
+          "weightedChannelCoverage": 0.875,
           "latestObservedCompanyCount": 3,
           "latestObservedChannelCount": 4,
           "observedChannelCount": 4,
@@ -25832,7 +24447,7 @@ window.INDEX_DATA = {
             "isStatisticalConfidenceInterval": false
           }
         },
-        "heatReliability": 46.1
+        "heatReliability": 54.5
       },
       "platforms": [
         {
@@ -25840,36 +24455,36 @@ window.INDEX_DATA = {
           "name": "东方财富股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 43.7,
-            "fomo": 46.0,
-            "newcomer": 45.7,
-            "intensity": 54.4,
-            "attention": 62.1,
-            "panic": 31.5,
-            "heat": 52.9
+            "optimism": 43.5,
+            "fomo": 49.8,
+            "newcomer": 43.4,
+            "intensity": 59.2,
+            "attention": 67.2,
+            "panic": 52.0,
+            "heat": 56.4
           },
           "raw": {
-            "net": -0.04165762967578635,
-            "fomo": 0.051223657466837824,
-            "panic": 0.05127344784726043,
-            "newcomer": 0.01373119791348289,
-            "intense": 0.23480053538317336
+            "net": -0.048543006502691104,
+            "fomo": 0.058882459933597614,
+            "panic": 0.09180763473399393,
+            "newcomer": 0.011508487196301495,
+            "intense": 0.2601022955314671
           },
-          "sampleCount": 431,
+          "sampleCount": 564,
           "sourceCount": 3,
-          "recent24": 224,
+          "recent24": 250,
           "activity": {
-            "relativeScore": 52.1,
-            "postingVelocity": 195.2,
-            "weightedDailyPosts3d": 195.2,
-            "uniqueAuthors3d": 306,
-            "uniqueAuthors24": 165,
+            "relativeScore": 55.1,
+            "postingVelocity": 214.56,
+            "weightedDailyPosts3d": 214.56,
+            "uniqueAuthors3d": 352,
+            "uniqueAuthors24": 189,
             "lowerBoundSourceCount": 0
           },
-          "weight": 15.4,
-          "attentionWeight": 15.4,
+          "weight": 19.4,
+          "attentionWeight": 19.4,
           "targetWeight": 25.0,
-          "formalInfluence": 15.4,
+          "formalInfluence": 19.4,
           "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
           "diagnosticOnlyLegacySignals": true
         },
@@ -25878,74 +24493,36 @@ window.INDEX_DATA = {
           "name": "同花顺板块社区",
           "activityEligible": false,
           "signals": {
-            "optimism": 50.8,
-            "fomo": 46.5,
-            "newcomer": 47.4,
-            "intensity": 66.7,
-            "attention": 55.0,
-            "panic": 28.1,
-            "heat": 54.2
+            "optimism": 53.8,
+            "fomo": 44.6,
+            "newcomer": 57.6,
+            "intensity": 53.9,
+            "attention": 54.1,
+            "panic": 21.3,
+            "heat": 51.7
           },
           "raw": {
-            "net": 0.048209273037259616,
-            "fomo": 0.05448988835297662,
-            "panic": 0.0395151814977429,
-            "newcomer": 0.021705522231154552,
-            "intense": 0.28310870302089164
+            "net": 0.07437039676227347,
+            "fomo": 0.05098259758962692,
+            "panic": 0.028743410367863115,
+            "newcomer": 0.03544473118505634,
+            "intense": 0.20262271851269376
           },
-          "sampleCount": 71,
+          "sampleCount": 74,
           "sourceCount": 1,
           "recent24": 56,
           "activity": {
-            "relativeScore": 41.5,
-            "postingVelocity": 23.754,
-            "weightedDailyPosts3d": 23.754,
-            "uniqueAuthors3d": 73,
+            "relativeScore": 39.8,
+            "postingVelocity": 23.52,
+            "weightedDailyPosts3d": 23.52,
+            "uniqueAuthors3d": 80,
             "uniqueAuthors24": 56,
             "lowerBoundSourceCount": 0
           },
-          "weight": 15.4,
+          "weight": 16.4,
           "attentionWeight": 0.0,
           "targetWeight": 25.0,
-          "formalInfluence": 15.4,
-          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
-          "diagnosticOnlyLegacySignals": true
-        },
-        {
-          "key": "taoguba",
-          "name": "淘股吧",
-          "activityEligible": false,
-          "signals": {
-            "optimism": 55.9,
-            "fomo": 57.4,
-            "newcomer": 65.3,
-            "intensity": 58.1,
-            "attention": 46.6,
-            "panic": 13.7,
-            "heat": 55.5
-          },
-          "raw": {
-            "net": 0.12740620073518677,
-            "fomo": 0.13784317469021146,
-            "panic": 0.019620469454415784,
-            "newcomer": 0.04435098226766675,
-            "intense": 0.24233635279132076
-          },
-          "sampleCount": 33,
-          "sourceCount": 3,
-          "recent24": 8,
-          "activity": {
-            "relativeScore": 54.6,
-            "postingVelocity": 10.505,
-            "weightedDailyPosts3d": 10.505,
-            "uniqueAuthors3d": 23,
-            "uniqueAuthors24": 8,
-            "lowerBoundSourceCount": 0
-          },
-          "weight": 5.3,
-          "attentionWeight": 5.3,
-          "targetWeight": 25.0,
-          "formalInfluence": 5.3,
+          "formalInfluence": 16.4,
           "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
           "diagnosticOnlyLegacySignals": true
         },
@@ -25954,53 +24531,161 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 49.5,
-            "fomo": 31.6,
+            "optimism": 43.6,
+            "fomo": 58.1,
             "newcomer": 38.1,
-            "intensity": 73.9,
-            "attention": 32.7,
-            "panic": 0.0,
-            "heat": 43.5
+            "intensity": 64.4,
+            "attention": 49.8,
+            "panic": 46.4,
+            "heat": 54.2
           },
           "raw": {
-            "net": 0.0,
-            "fomo": 0.0,
-            "panic": 0.0,
+            "net": -0.1012693778729057,
+            "fomo": 0.1039383758927789,
+            "panic": 0.08829711387731187,
             "newcomer": 0.0,
-            "intense": 0.625
+            "intense": 0.3521031853574118
           },
-          "sampleCount": 3,
-          "sourceCount": 1,
-          "recent24": 1,
+          "sampleCount": 33,
+          "sourceCount": 3,
+          "recent24": 9,
           "activity": {
-            "relativeScore": 34.0,
-            "postingVelocity": 1.375,
-            "weightedDailyPosts3d": 1.375,
-            "uniqueAuthors3d": 2,
-            "uniqueAuthors24": 1,
+            "relativeScore": 56.9,
+            "postingVelocity": 13.3,
+            "weightedDailyPosts3d": 13.3,
+            "uniqueAuthors3d": 23,
+            "uniqueAuthors24": 8,
             "lowerBoundSourceCount": 0
           },
-          "weight": 0.7,
-          "attentionWeight": 0.7,
+          "weight": 5.1,
+          "attentionWeight": 5.1,
           "targetWeight": 25.0,
-          "formalInfluence": 0.7,
+          "formalInfluence": 5.1,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "taoguba",
+          "name": "淘股吧",
+          "activityEligible": false,
+          "signals": {
+            "optimism": 52.3,
+            "fomo": 42.0,
+            "newcomer": 38.6,
+            "intensity": 43.5,
+            "attention": 42.2,
+            "panic": 0.0,
+            "heat": 41.9
+          },
+          "raw": {
+            "net": 0.0803576920307309,
+            "fomo": 0.0704295444517706,
+            "panic": 0.0,
+            "newcomer": 0.0,
+            "intense": 0.1930243787084866
+          },
+          "sampleCount": 19,
+          "sourceCount": 3,
+          "recent24": 3,
+          "activity": {
+            "relativeScore": 51.7,
+            "postingVelocity": 7.84,
+            "weightedDailyPosts3d": 7.84,
+            "uniqueAuthors3d": 15,
+            "uniqueAuthors24": 3,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 3.8,
+          "attentionWeight": 3.8,
+          "targetWeight": 25.0,
+          "formalInfluence": 3.8,
           "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
           "diagnosticOnlyLegacySignals": true
         }
       ],
       "forumSources": [
         {
-          "code": "600941",
-          "name": "中国移动吧",
-          "url": "https://guba.eastmoney.com/list,600941.html",
+          "code": "002463",
+          "name": "沪电股份吧",
+          "url": "https://guba.eastmoney.com/list,002463.html",
           "platform": "eastmoney",
           "platformName": "东方财富股吧",
           "fresh": true,
           "coverage": {
-            "rawRows": 100,
-            "pageCount": 1,
-            "oldestSeen": "2026-10-26T16:58:10+08:00",
-            "newestSeen": "2026-12-15T15:26:48+08:00",
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-12-01T09:57:51+08:00",
+            "newestSeen": "2026-12-15T15:12:41+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-07",
+              "2026-12-06",
+              "2026-12-01"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "300476",
+          "name": "胜宏科技吧",
+          "url": "https://guba.eastmoney.com/list,300476.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-10-20T09:23:49+08:00",
+            "newestSeen": "2026-12-15T15:27:18+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-09",
+              "2026-12-08",
+              "2026-12-04",
+              "2026-12-03",
+              "2026-12-02",
+              "2026-11-24",
+              "2026-11-19",
+              "2026-11-16",
+              "2026-10-29",
+              "2026-10-22",
+              "2026-10-20"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "002916",
+          "name": "深南电路吧",
+          "url": "https://guba.eastmoney.com/list,002916.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-12-03T13:35:12+08:00",
+            "newestSeen": "2026-12-15T15:22:02+08:00",
             "capHit": false,
             "chronological": true,
             "coverageDays": [
@@ -26012,160 +24697,212 @@ window.INDEX_DATA = {
               "2026-12-10",
               "2026-12-09",
               "2026-12-08",
-              "2026-12-07",
               "2026-12-04",
-              "2026-12-03",
-              "2026-11-30",
-              "2026-11-28",
-              "2026-11-24",
-              "2026-11-17",
-              "2026-11-07",
-              "2026-10-26"
+              "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
         },
         {
-          "code": "000063",
-          "name": "中兴通讯吧",
-          "url": "https://guba.eastmoney.com/list,000063.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-10-30T10:38:21+08:00",
-            "newestSeen": "2026-12-15T15:28:28+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-10-30"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "600498",
-          "name": "烽火通信吧",
-          "url": "https://guba.eastmoney.com/list,600498.html",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 300,
-            "pageCount": 3,
-            "oldestSeen": "2026-12-04T17:15:49+08:00",
-            "newestSeen": "2026-12-15T14:57:17+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-11",
-              "2026-12-10",
-              "2026-12-04"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "page_cap_reached_before_third_trading_day",
-            "paginationMode": "page"
-          }
-        },
-        {
-          "code": "600498",
-          "name": "烽火通信新浪股吧",
-          "url": "https://guba.sina.cn/?s=bar&name=sh600498&from=redirect",
+          "code": "002463",
+          "name": "沪电股份新浪股吧",
+          "url": "https://guba.sina.cn/?s=bar&name=sz002463&from=redirect",
           "platform": "sina",
           "platformName": "新浪股吧",
           "fresh": true,
           "coverage": {
-            "rawRows": 49,
+            "rawRows": 47,
             "pageCount": 1,
-            "oldestSeen": "2026-11-27T11:25:39+08:00",
-            "newestSeen": "2026-12-15T10:28:16+08:00",
+            "oldestSeen": "2026-12-10T13:08:09+08:00",
+            "newestSeen": "2026-12-15T14:49:01+08:00",
+            "capHit": false,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "third_trading_day_reached",
+            "paginationMode": "cursor"
+          }
+        },
+        {
+          "code": "300476",
+          "name": "胜宏科技新浪股吧",
+          "url": "https://guba.sina.cn/?s=bar&name=sz300476&from=redirect",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 48,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-03T13:32:22+08:00",
+            "newestSeen": "2026-12-14T13:09:12+08:00",
+            "capHit": false,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-14",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09",
+              "2026-12-08",
+              "2026-12-07",
+              "2026-12-06",
+              "2026-12-05",
+              "2026-12-04",
+              "2026-12-03"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "third_trading_day_reached",
+            "paginationMode": "cursor"
+          }
+        },
+        {
+          "code": "002916",
+          "name": "深南电路新浪股吧",
+          "url": "https://guba.sina.cn/?s=bar&name=sz002916&from=redirect",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 50,
+            "pageCount": 1,
+            "oldestSeen": "2026-11-25T12:13:37+08:00",
+            "newestSeen": "2026-12-15T14:38:57+08:00",
             "capHit": false,
             "chronological": true,
             "coverageDays": [
               "2026-12-15",
               "2026-12-14",
               "2026-12-11",
-              "2026-12-10",
               "2026-12-09",
-              "2026-12-06",
+              "2026-12-08",
+              "2026-12-07",
               "2026-12-04",
               "2026-12-03",
               "2026-12-02",
               "2026-12-01",
               "2026-11-30",
               "2026-11-28",
-              "2026-11-27"
+              "2026-11-27",
+              "2026-11-26",
+              "2026-11-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
         },
         {
-          "code": "881129",
-          "name": "同花顺通信",
-          "url": "https://c.10jqka.com.cn/lgt/post/open/api/forum/content/v1/hot_feed?code=881129&market_id=48&page=1&page_size=15",
+          "code": "885959",
+          "name": "同花顺PCB概念",
+          "url": "https://c.10jqka.com.cn/lgt/post/open/api/forum/content/v1/hot_feed?code=885959&market_id=48&page=1&page_size=15",
           "platform": "ths",
           "platformName": "同花顺板块社区",
           "fresh": true,
           "coverage": {
             "rawRows": 30,
             "pageCount": 2,
-            "oldestSeen": "2026-12-10T06:12:39+08:00",
-            "newestSeen": "2026-12-15T15:11:53+08:00",
+            "oldestSeen": "2026-12-09T00:52:16+08:00",
+            "newestSeen": "2026-12-15T15:06:09+08:00",
             "capHit": true,
             "chronological": false,
             "coverageDays": [
               "2026-12-15",
               "2026-12-14",
-              "2026-12-13",
               "2026-12-12",
               "2026-12-11",
-              "2026-12-10"
+              "2026-12-09"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
         },
         {
-          "code": "600941",
-          "name": "淘股吧中国移动讨论",
-          "url": "https://www.tgb.cn/quotes/sh600941",
+          "code": "002463",
+          "name": "淘股吧沪电股份讨论",
+          "url": "https://www.tgb.cn/quotes/sz002463",
           "platform": "taoguba",
           "platformName": "淘股吧",
           "fresh": true,
           "coverage": {
             "rawRows": 20,
             "pageCount": 1,
-            "oldestSeen": "2026-12-11T08:08:21+08:00",
-            "newestSeen": "2026-12-15T10:51:09+08:00",
+            "oldestSeen": "2026-12-09T09:26:58+08:00",
+            "newestSeen": "2026-12-14T15:49:58+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "third_day_reached",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        },
+        {
+          "code": "300476",
+          "name": "淘股吧胜宏科技讨论",
+          "url": "https://www.tgb.cn/quotes/sz300476",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-09T15:53:53+08:00",
+            "newestSeen": "2026-12-14T21:08:53+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 953,
+            "coverageStatus": "third_day_reached",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        },
+        {
+          "code": "002916",
+          "name": "淘股吧深南电路讨论",
+          "url": "https://www.tgb.cn/quotes/sz002916",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-11T07:51:16+08:00",
+            "newestSeen": "2026-12-15T09:52:50+08:00",
             "capHit": true,
             "chronological": true,
             "coverageDays": [
@@ -26176,199 +24913,144 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_day_reached",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        },
-        {
-          "code": "000063",
-          "name": "淘股吧中兴通讯讨论",
-          "url": "https://www.tgb.cn/quotes/sz000063",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-09T09:43:35+08:00",
-            "newestSeen": "2026-12-15T10:51:09+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13",
-              "2026-12-12",
-              "2026-12-10",
-              "2026-12-09"
-            ],
-            "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "third_day_reached",
-            "paginationMode": "anonymous_initial_page_only"
-          }
-        },
-        {
-          "code": "600498",
-          "name": "淘股吧烽火通信讨论",
-          "url": "https://www.tgb.cn/quotes/sh600498",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "fresh": true,
-          "coverage": {
-            "rawRows": 20,
-            "pageCount": 1,
-            "oldestSeen": "2026-12-13T07:02:45+08:00",
-            "newestSeen": "2026-12-15T12:46:01+08:00",
-            "capHit": true,
-            "chronological": true,
-            "coverageDays": [
-              "2026-12-15",
-              "2026-12-14",
-              "2026-12-13"
-            ],
-            "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
-            "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
         }
       ],
       "samplePosts": [
         {
-          "title": "黄金坑，加仓！",
-          "label": "看多",
-          "score": 6,
-          "comments": 2,
-          "clicks": 30,
-          "source": "烽火通信吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T10:07:00+08:00"
+          "title": "常山北明跌停接回，三只股票全部清仓，最近的行情把老林折腾得够呛 兄弟们，中午好，我是老林。 最近这段时间拿股票确实有些累了，昨天刚看到一点修复的希望，今天又迎来调整，这行情真是让人哭笑不得。 昨晚看到美股下跌，我就担心今天科技股的表现，所以早上开盘之后，对手里的持仓做了一次比较大的调整。 兆易创新、神州信息全部止盈，立讯精密止损离场。 兆易创新这笔交易本来做得还不错，可惜后来回吐了不少。神州信息虽然只拿了几个交易日，但整体结果还是满意的。立讯精密拿了一个多星期，始终没有等到自己想要的行情，今天索性认亏离场了。 常山",
+          "label": "看空",
+          "score": -6,
+          "comments": 9,
+          "clicks": 0,
+          "source": "同花顺PCB概念",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T12:09:04+08:00"
         },
         {
-          "title": "105块抄底3000股，今天开始吃肉，开盘继续抄底",
+          "title": "会稽山跌停！今天两只全部清仓，暂时不玩了！ 早上把 $会稽山(601579)$ 和 $大洋电机(002249)$ 全部出了，今天选择空仓。 今天真正让我不想开新仓的，并不是指数跌了多少，而是短线情绪明显退潮了。 梦网科技、荣联科技、华东重机纷纷跌停，会稽山也被打到了跌停板，古越龙山大幅走弱，前几天表现不错的消费方向开始出现明显分歧。 再看看科技方向，兴森科技、崇达技术、超声电子集体走弱，PCB、电子元器件也没有表现出明显的承接力度。 创业板跌超1%，盘面上暂时只有军贸、免税等少数题材小幅翻红，但还没有形成有辨识度的",
+          "label": "看空",
+          "score": -6,
+          "comments": 8,
+          "clicks": 11,
+          "source": "同花顺PCB概念",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T10:09:14+08:00"
+        },
+        {
+          "title": "今晚外面是暴跌，明天我们开盘就跌停",
+          "label": "看空",
+          "score": -6,
+          "comments": 0,
+          "clicks": 36,
+          "source": "深南电路吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-14T18:50:55+08:00"
+        },
+        {
+          "title": "不要怕，满仓梭哈",
           "label": "看多",
           "score": 6,
           "comments": 1,
-          "clicks": 61,
-          "source": "中国移动吧",
+          "clicks": 41,
+          "source": "胜宏科技吧",
           "platform": "eastmoney",
           "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T05:25:37+08:00"
+          "publishTime": "2026-12-14T13:55:09+08:00"
         },
         {
-          "title": "深V反转，地天板，60000股满仓干！",
+          "title": "该股属于算力基建板块的龙头股之一，目前处于磨底筑底期间，可逢低买入耐心持有，继续",
+          "label": "看多",
+          "score": 6,
+          "comments": 1,
+          "clicks": 126,
+          "source": "沪电股份吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-14T09:55:13+08:00"
+        },
+        {
+          "title": "这K线是完全跌不动，你美股跌这么多，我们还是红几天，感觉明天要涨停",
           "label": "看多",
           "score": 5,
-          "comments": 3,
-          "clicks": 99,
-          "source": "烽火通信吧",
-          "platform": "eastmoney",
-          "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T10:33:45+08:00"
-        },
-        {
-          "title": "昨天烽火通信这种玩法典型的出货，大家不要被骗了，没有黄金坑这种说法，今天能走就走",
-          "label": "看空",
-          "score": -5,
           "comments": 1,
-          "clicks": 38,
-          "source": "烽火通信吧",
+          "clicks": 23,
+          "source": "胜宏科技吧",
           "platform": "eastmoney",
           "platformName": "东方财富股吧",
-          "publishTime": "2026-12-15T10:10:52+08:00"
+          "publishTime": "2026-12-15T14:20:02+08:00"
         },
         {
-          "title": "$中国长城(000066)$ $电科网安(002268)$ $东方海洋(002086)$ 随便聊下 长城下午加了两笔 尾盘放量接近十个亿 才砸下来一个多点？这承接很强了。 网安竞价被翘开 海洋跌停翻红 有什么共同点呢？ 那就是都是彩田路的标。那再想想 彩田路目前持股最多的题材是啥？就是量子。昨天彩田刚平铺量子的二六三 神舟 之前锁仓了网安。这方向大概率还有机会的。长城作为量子的中军 全天承接都还可以的。尾盘有部分资金选择止损是可以理解的。 长城明天高开预期 有望带着量子网安方向反弹。 最后再说下垃圾永辉 被坑死 本",
-          "label": "看空",
-          "score": -4,
-          "comments": 20,
-          "clicks": 2,
-          "source": "同花顺通信",
+          "title": "恭喜一起上车的股友们收获【华新精科】四个涨停板，开车之前反复提醒不要犹豫还是有很多人犹豫没能上车错过，下面我会公布本周另外一个周期牛，这次望",
+          "label": "看多",
+          "score": 6,
+          "comments": 0,
+          "clicks": 57,
+          "source": "沪电股份新浪股吧",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "publishTime": "2026-12-14T12:09:44+08:00"
+        },
+        {
+          "title": "$沪电股份(002463)$ 今天这盘面的K线走得相当漂亮：下探到75.6之后迅速拉回78附近，走出了清晰的双底形态。不过目前全程是平量运行，暂时还没法笃定双底完全成立，今天进场抄底的资金，面临的风险依然不小，一切最终都要靠量能来定调。 今天大盘整体缩量，整个市场的“蓄水池”水位不足，能分流到个股板块里的增量资金自然就更少了。后续只有下午放量冲过80后回落，还能稳稳站住78，才能确认75附近的双底有效，其余情况统统都只能归为假突破。反正我就攥着两手底仓，成本在75，心里一点不慌 ！",
+          "label": "看多",
+          "score": 3,
+          "comments": 25,
+          "clicks": 12,
+          "source": "同花顺PCB概念",
           "platform": "ths",
           "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T15:11:53+08:00"
+          "publishTime": "2026-12-15T11:30:49+08:00"
         },
         {
-          "title": "$新易盛(300502)$ $天孚通信(300394)$ $中际旭创(300308)$ 11号低开7个点，开盘前我提醒大家不要怕看修复反弹，昨晚上美股大跌，我们今早上低开，开盘前我提醒大家不要慌看好3个方面，有没有承接，有没有放量，反弹有没有力度再做计划，我想说的是不要为还没有发生的事提前焦虑，同时也不要预测大盘，要边走边看，我们也不是无脑看多而是要有认知和交易计划，所谓知行合一就是如此，我不是专业做股票的，也没那么多时间盯盘，所以还是那句话点了关注的你问我我会分享我的想法，但是仅仅是我自己的意见，谁都有判断错误的",
-          "label": "看空",
-          "score": -4,
-          "comments": 2,
+          "title": "超人哥分享： 🌞1215国产链再更新之：国产海外未来会怎么发展？东北计算机 1️⃣前段时间大家围绕着中美博弈探讨了诸多国内模型&硬件端可能发生的情况进行了猜测，包括我们也认为海外高端卡的限制可能会对国产模型的训练产生冲击，1）全球硬件开始出现价格压力，利好海外应用商业化；2）国内模型训练可能会放缓；两块观点。 2️⃣Jepa之后怎么看国模国芯的发展，首先 的关键在于联合学习表征和表征空间中的预测关系，而不必以重建原始输入为主要训练目标。不放大训练算力但是放大数据治理的渗透率#2）确实会对国产国模国芯产生积极影响，但",
+          "label": "看多",
+          "score": 3,
+          "comments": 3,
           "clicks": 4,
-          "source": "同花顺通信",
+          "source": "同花顺PCB概念",
           "platform": "ths",
           "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T14:26:19+08:00"
+          "publishTime": "2026-12-15T14:25:12+08:00"
         },
         {
-          "title": "华为昇腾板块机构持仓盘点 99亿元）、软通动力（-2.16亿元）、 烽火通信 （-13.17亿元）加仓比例最高：高新发",
-          "label": "看多",
-          "score": 3,
-          "comments": 6,
-          "clicks": 265,
-          "source": "淘股吧烽火通信讨论",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "publishTime": "2026-12-15T07:22:29+08:00"
-        },
-        {
-          "title": "$行云科技(300209)$ $新易盛(300502)$ $有研新材(600206)$ 股市里，没有人能每次都判断准确。对了，拿住；错了，别恋战。达不到预期，就及时撤离。保住本金，才有下一次机会。",
-          "label": "看多",
-          "score": 2,
-          "comments": 56,
-          "clicks": 16,
-          "source": "同花顺通信",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T10:44:38+08:00"
-        },
-        {
-          "title": "小吃一口 贾老板人品怎么样 贾老板选的赛道你得听 烽火通信 ：浮盈加仓，周五烽火老师走的原来是dee",
-          "label": "看多",
-          "score": 3,
-          "comments": 2,
-          "clicks": 223,
-          "source": "淘股吧烽火通信讨论",
-          "platform": "taoguba",
-          "platformName": "淘股吧",
-          "publishTime": "2026-12-14T22:38:11+08:00"
-        },
-        {
-          "title": "云夕盘中日记 同伴们中午好呀，昨天还很热闹，今天的行情又开始考验人了 ──────────────── 聊聊上午的行情 上午三大指数都是绿的，3900多只股票下跌，成交额8448亿，比昨天上午又少了1530亿。 早上还在聊电力和汽车的持续性，结果今天机器人、半导体和电池方向又热闹起来了。 现在的资金是真忙，一天换一个地方，昨天和今天的行情完全是两种感觉。 ──────────────── $长城汽车(601633)$ 早上和同伴们聊过的这只，上午高开后出现了回落，最高13.25，午盘收在12.59，跌了1.49%。",
+          "title": "12.10 投资日记 的行情，得看后续的量能承接情况后续计划： 沪电股份 放量跌破 76.9，减仓 1/3；继续跌",
           "label": "看空",
-          "score": -2,
-          "comments": 16,
-          "clicks": 1,
-          "source": "同花顺通信",
-          "platform": "ths",
-          "platformName": "同花顺板块社区",
-          "publishTime": "2026-12-15T12:53:38+08:00"
+          "score": -4,
+          "comments": 0,
+          "clicks": 116,
+          "source": "淘股吧沪电股份讨论",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "publishTime": "2026-12-11T00:52:32+08:00"
         }
       ],
-      "legacyHeat": 52.0,
-      "absoluteHeat": 51.9,
-      "relativeHeat": 52.6,
-      "heatRank": 13,
-      "heatTier": "市场中段",
+      "legacyHeat": 52.1,
+      "absoluteHeat": 53.2,
+      "relativeHeat": 59.0,
+      "heatRank": 12,
+      "heatTier": "明显升温",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
-        "legacyEmotionHeat": 52.0,
-        "absoluteHeat": 51.9,
-        "activityIndex": 51.9,
-        "volumeFactor": 51.9,
-        "relativeLatent": 51.9,
-        "relativeHeat": 52.6,
-        "heatTier": "市场中段",
-        "percentile": 58.3,
-        "robustZ": 0.266,
-        "reliability": 46.1,
+        "marketAnchor": 53.3,
+        "legacyEmotionHeat": 52.1,
+        "absoluteHeat": 53.2,
+        "activityIndex": 53.6,
+        "volumeFactor": 53.6,
+        "relativeLatent": 53.4,
+        "relativeHeat": 59.0,
+        "heatTier": "明显升温",
+        "percentile": 71.7,
+        "robustZ": 0.888,
+        "reliability": 54.5,
         "rankEligible": true,
         "dispersionGate": 1.0,
         "crossSectionMedian": 51.29,
@@ -26387,21 +25069,21 @@ window.INDEX_DATA = {
           "finalRelative": 0.65,
           "finalAbsolute": 0.35
         },
-        "rawRelativeHeat": 52.6,
-        "rawFinalHeat": 54.9,
-        "rawAbsoluteHeat": 51.9,
+        "rawRelativeHeat": 59.0,
+        "rawFinalHeat": 59.5,
+        "rawAbsoluteHeat": 53.2,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
         "temporalGapDays": 1,
         "temporalEffectiveAlpha": 1.0,
         "relativeDailyCap": 20.0,
         "finalDailyCap": 25.0,
-        "previousRelativeHeat": 49.2,
-        "previousFinalHeat": 53.6
+        "previousRelativeHeat": 58.3,
+        "previousFinalHeat": 59.9
       },
-      "activityHeat": 54.9,
-      "emotion": null,
-      "emotionN": 0
+      "activityHeat": 59.5,
+      "emotion": 38.1,
+      "emotionN": 7
     },
     {
       "key": "media_games",
@@ -26444,7 +25126,7 @@ window.INDEX_DATA = {
         "attention": 51.9,
         "heat": 50.9
       },
-      "heat": 54.4,
+      "heat": 54.6,
       "direction": 50.3,
       "metrics": {
         "recentPosts": 268,
@@ -26958,15 +25640,15 @@ window.INDEX_DATA = {
           "channelSignals": {
             "eastmoney": {
               "optimism": 49.8,
-              "fomo": 53.9,
-              "panic": 27.5,
+              "fomo": 54.0,
+              "panic": 27.6,
               "newcomer": 51.9,
               "intensity": 52.2,
               "attention": 56.1
             },
             "sina": {
               "optimism": 50.5,
-              "fomo": 49.2,
+              "fomo": 49.3,
               "panic": 0.9,
               "newcomer": 49.1,
               "intensity": 51.2,
@@ -26981,7 +25663,7 @@ window.INDEX_DATA = {
               "attention": 50.0
             },
             "taoguba": {
-              "optimism": 50.6,
+              "optimism": 50.5,
               "fomo": 49.4,
               "panic": 0.7,
               "newcomer": 49.3,
@@ -27174,7 +25856,7 @@ window.INDEX_DATA = {
             "optimism": 45.7,
             "fomo": 54.1,
             "newcomer": 51.1,
-            "intensity": 55.2,
+            "intensity": 55.1,
             "attention": 64.5,
             "panic": 28.9,
             "heat": 57.1
@@ -27286,9 +25968,9 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 61.9,
-            "fomo": 45.3,
+            "fomo": 45.7,
             "newcomer": 38.1,
-            "intensity": 63.9,
+            "intensity": 63.7,
             "attention": 42.1,
             "panic": 0.0,
             "heat": 47.9
@@ -27344,8 +26026,8 @@ window.INDEX_DATA = {
               "2026-11-06"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -27378,8 +26060,8 @@ window.INDEX_DATA = {
               "2026-11-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -27410,8 +26092,8 @@ window.INDEX_DATA = {
               "2026-11-08"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -27456,8 +26138,8 @@ window.INDEX_DATA = {
               "2026-11-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -27487,8 +26169,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -27515,8 +26197,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -27548,8 +26230,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -27579,8 +26261,8 @@ window.INDEX_DATA = {
               "2026-12-06"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -27701,12 +26383,12 @@ window.INDEX_DATA = {
       "legacyHeat": 50.9,
       "absoluteHeat": 51.6,
       "relativeHeat": 51.9,
-      "heatRank": 14,
+      "heatRank": 13,
       "heatTier": "市场中段",
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 50.9,
         "absoluteHeat": 51.6,
         "activityIndex": 51.9,
@@ -27736,7 +26418,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 51.9,
-        "rawFinalHeat": 54.4,
+        "rawFinalHeat": 54.6,
         "rawAbsoluteHeat": 51.6,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -27747,9 +26429,1341 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 52.3,
         "previousFinalHeat": 55.8
       },
-      "activityHeat": 54.4,
+      "activityHeat": 54.6,
       "emotion": null,
       "emotionN": 0
+    },
+    {
+      "key": "telecom_network",
+      "name": "通信设备与运营",
+      "parentKey": "technology",
+      "parentName": "科技与数字经济",
+      "description": "观察运营商、无线与有线网络设备及骨干传输；不包含数据中心光模块主题。",
+      "representativeCompanies": [
+        {
+          "code": "600941",
+          "name": "中国移动",
+          "role": "综合通信运营商"
+        },
+        {
+          "code": "000063",
+          "name": "中兴通讯",
+          "role": "通信网络设备"
+        },
+        {
+          "code": "600498",
+          "name": "烽火通信",
+          "role": "光通信系统设备"
+        }
+      ],
+      "catalogVersion": 3,
+      "available": true,
+      "expectedSourceCount": 10,
+      "scores": {
+        "baoma": 52,
+        "novice": 52,
+        "retail": 53,
+        "composite": 52
+      },
+      "signals": {
+        "optimism": 49.6,
+        "fomo": 50.4,
+        "panic": 13.1,
+        "newcomer": 50.2,
+        "intensity": 54.3,
+        "attention": 51.9,
+        "heat": 51.8
+      },
+      "heat": 54.0,
+      "direction": 49.6,
+      "metrics": {
+        "recentPosts": 289,
+        "recent7Posts": 541,
+        "samplePosts": 538,
+        "bullishRatio": 11.9,
+        "bearishRatio": 17.5,
+        "fomoRate": 6.1,
+        "panicRate": 6.4,
+        "newcomerRate": 2.1,
+        "activityIndex": 51.9,
+        "estimatedDailyPosts": 207.705,
+        "weightedDailyPosts3d": 207.705,
+        "weightedVolumeLowerBound": 207.705,
+        "volumeCoverage": 0.777778,
+        "effectiveSample": 184.528,
+        "tradingDays": [
+          "2026-12-15",
+          "2026-12-14",
+          "2026-12-11"
+        ],
+        "dailyPostCounts": [
+          {
+            "date": "2026-12-15",
+            "rawWeight": 0.5,
+            "effectiveWeight": 0.5,
+            "postCount": 289,
+            "equivalentPosts": 272.9,
+            "uniqueAuthors": 230,
+            "available": true
+          },
+          {
+            "date": "2026-12-14",
+            "rawWeight": 0.3,
+            "effectiveWeight": 0.3,
+            "postCount": 235,
+            "equivalentPosts": 231.1,
+            "uniqueAuthors": 192,
+            "available": true
+          },
+          {
+            "date": "2026-12-11",
+            "rawWeight": 0.2,
+            "effectiveWeight": 0.2,
+            "postCount": 17,
+            "equivalentPosts": 16.2,
+            "uniqueAuthors": 14,
+            "available": true
+          }
+        ],
+        "currentTradingDayPosts": 289,
+        "tradingWindowPosts": 541,
+        "uniqueAuthors24": 230,
+        "uniqueAuthors3d": 404,
+        "activityLowerBoundSourceCount": 0,
+        "sourceCount": 8,
+        "platformCount": 4,
+        "personaEvidence": {
+          "status": "experimental_not_used_in_formal_scores",
+          "formalScoresUnchanged": true,
+          "interpretation": {
+            "baoma": "家庭/生活资金或稳健长期型表达，不推断真实身份",
+            "novice": "明确提问、求教或首次入市型表达",
+            "retail": "明确买卖、仓位或主动交易型表达"
+          },
+          "exclusivePriority": [
+            "baoma",
+            "novice",
+            "retail"
+          ],
+          "maskedBeforeCandidateScoring": true,
+          "evidenceCounts": {
+            "baoma": 6,
+            "novice": 30,
+            "retail": 89
+          },
+          "reasonCounts": {
+            "baoma": {
+              "explicit_household": 3,
+              "cautious_household_style": 3
+            },
+            "novice": {
+              "explicit_question_or_learning": 22,
+              "market_question": 8
+            },
+            "retail": {
+              "active_trading_language": 89
+            }
+          },
+          "candidates": {
+            "baoma": {
+              "available": true,
+              "evidencePosts": 6,
+              "sourceCount": 4,
+              "platformCount": 2,
+              "maskedDirectionRaw": 51.3,
+              "evidenceWeight": 0.548,
+              "candidateShrunkDirection": 50.9
+            },
+            "novice": {
+              "available": true,
+              "evidencePosts": 30,
+              "sourceCount": 4,
+              "platformCount": 3,
+              "maskedDirectionRaw": 45.1,
+              "evidenceWeight": 0.65,
+              "candidateShrunkDirection": 47.0
+            },
+            "retail": {
+              "available": true,
+              "evidencePosts": 89,
+              "sourceCount": 6,
+              "platformCount": 3,
+              "maskedDirectionRaw": 50.4,
+              "evidenceWeight": 0.65,
+              "candidateShrunkDirection": 50.4
+            }
+          }
+        },
+        "samplingPolicy": {
+          "mode": "measured",
+          "capPerSourcePublishedDay": null,
+          "postsBefore": 542,
+          "postsAfterAuthorLimit": 541,
+          "postsSelected": 541,
+          "activityPosts": 541,
+          "sourceDayBucketsCapped": 0,
+          "selectionUsesSentiment": false
+        },
+        "attentionBaseline": {
+          "mode": "measured",
+          "method": "three_trading_day_weighted_post_volume",
+          "sourceStatusCounts": {
+            "applied": 8
+          },
+          "fallbackReasons": {},
+          "missingDaysAssumedZero": false,
+          "tradingDayWeights": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "usesFutureDates": false,
+          "usesInteractions": false
+        },
+        "fairness": {
+          "method": "fixed_four_channels_then_fixed_units_then_fixed_50_30_20",
+          "channelWeights": [
+            {
+              "key": "eastmoney",
+              "channel": "eastmoney",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.153559,
+              "neutralisedWeight": 0.096441,
+              "reliability": 0.614236,
+              "reliabilityPercent": 61.4,
+              "available": true
+            },
+            {
+              "key": "sina",
+              "channel": "sina",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.006777,
+              "neutralisedWeight": 0.243223,
+              "reliability": 0.027106,
+              "reliabilityPercent": 2.7,
+              "available": true
+            },
+            {
+              "key": "ths",
+              "channel": "ths",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.153939,
+              "neutralisedWeight": 0.096061,
+              "reliability": 0.513131,
+              "reliabilityPercent": 51.3,
+              "available": true
+            },
+            {
+              "key": "taoguba",
+              "channel": "taoguba",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.053101,
+              "neutralisedWeight": 0.196899,
+              "reliability": 0.212402,
+              "reliabilityPercent": 21.2,
+              "available": true
+            }
+          ],
+          "unitWeights": {
+            "eastmoney": [
+              {
+                "key": "600941",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.03381,
+                "neutralisedWeight": 0.049524,
+                "name": "中国移动"
+              },
+              {
+                "key": "000063",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.058697,
+                "neutralisedWeight": 0.024636,
+                "name": "中兴通讯"
+              },
+              {
+                "key": "600498",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.061052,
+                "neutralisedWeight": 0.022281,
+                "name": "烽火通信"
+              }
+            ],
+            "sina": [
+              {
+                "key": "600941",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.0,
+                "neutralisedWeight": 0.083333,
+                "name": "中国移动"
+              },
+              {
+                "key": "000063",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.0,
+                "neutralisedWeight": 0.083333,
+                "name": "中兴通讯"
+              },
+              {
+                "key": "600498",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.006777,
+                "neutralisedWeight": 0.076557,
+                "name": "烽火通信"
+              }
+            ],
+            "ths": [
+              {
+                "key": "881129",
+                "mode": "sector",
+                "targetWithinChannel": 1.0,
+                "targetFinalWeight": 0.25,
+                "formalInfluence": 0.153939,
+                "neutralisedWeight": 0.096061,
+                "name": "通信"
+              }
+            ],
+            "taoguba": [
+              {
+                "key": "600941",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.015854,
+                "neutralisedWeight": 0.067479,
+                "name": "中国移动"
+              },
+              {
+                "key": "000063",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.010952,
+                "neutralisedWeight": 0.072381,
+                "name": "中兴通讯"
+              },
+              {
+                "key": "600498",
+                "mode": "company",
+                "targetWithinChannel": 0.333333,
+                "targetFinalWeight": 0.083333,
+                "formalInfluence": 0.026294,
+                "neutralisedWeight": 0.057039,
+                "name": "烽火通信"
+              }
+            ]
+          },
+          "effectiveDayWeights": [
+            {
+              "date": "2026-12-15",
+              "weight": 0.5,
+              "channelTargetWeights": {
+                "eastmoney": 0.25,
+                "sina": 0.25,
+                "ths": 0.25,
+                "taoguba": 0.25
+              },
+              "channelFormalInfluence": {
+                "eastmoney": 0.097947,
+                "sina": 0.003205,
+                "ths": 0.102273,
+                "taoguba": 0.022321
+              },
+              "channels": {
+                "eastmoney": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.78358,
+                    "fomo": 0.78358,
+                    "panic": 0.78358,
+                    "newcomer": 0.78358,
+                    "intensity": 0.78358,
+                    "attention": 0.78358
+                  }
+                },
+                "sina": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 0.333333,
+                  "signalReliability": {
+                    "optimism": 0.025641,
+                    "fomo": 0.025641,
+                    "panic": 0.025641,
+                    "newcomer": 0.025641,
+                    "intensity": 0.025641,
+                    "attention": 0.025641
+                  }
+                },
+                "ths": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.818182,
+                    "fomo": 0.818182,
+                    "panic": 0.818182,
+                    "newcomer": 0.818182,
+                    "intensity": 0.818182,
+                    "attention": 0.0
+                  }
+                },
+                "taoguba": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.178571,
+                    "fomo": 0.178571,
+                    "panic": 0.178571,
+                    "newcomer": 0.178571,
+                    "intensity": 0.178571,
+                    "attention": 0.178571
+                  }
+                }
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "weight": 0.3,
+              "channelTargetWeights": {
+                "eastmoney": 0.25,
+                "sina": 0.25,
+                "ths": 0.25,
+                "taoguba": 0.25
+              },
+              "channelFormalInfluence": {
+                "eastmoney": 0.05433,
+                "sina": 0.003571,
+                "ths": 0.041667,
+                "taoguba": 0.019211
+              },
+              "channels": {
+                "eastmoney": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.724393,
+                    "fomo": 0.724393,
+                    "panic": 0.724393,
+                    "newcomer": 0.724393,
+                    "intensity": 0.724393,
+                    "attention": 0.724393
+                  }
+                },
+                "sina": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 0.333333,
+                  "signalReliability": {
+                    "optimism": 0.047619,
+                    "fomo": 0.047619,
+                    "panic": 0.047619,
+                    "newcomer": 0.047619,
+                    "intensity": 0.047619,
+                    "attention": 0.047619
+                  }
+                },
+                "ths": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.555556,
+                    "fomo": 0.555556,
+                    "panic": 0.555556,
+                    "newcomer": 0.555556,
+                    "intensity": 0.555556,
+                    "attention": 0.0
+                  }
+                },
+                "taoguba": {
+                  "status": "observed",
+                  "observedUnitCount": 3,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.25614,
+                    "fomo": 0.25614,
+                    "panic": 0.25614,
+                    "newcomer": 0.25614,
+                    "intensity": 0.25614,
+                    "attention": 0.25614
+                  }
+                }
+              }
+            },
+            {
+              "date": "2026-12-11",
+              "weight": 0.2,
+              "channelTargetWeights": {
+                "eastmoney": 0.25,
+                "sina": 0.25,
+                "ths": 0.25,
+                "taoguba": 0.25
+              },
+              "channelFormalInfluence": {
+                "eastmoney": 0.001282,
+                "sina": 0.0,
+                "ths": 0.01,
+                "taoguba": 0.011569
+              },
+              "channels": {
+                "eastmoney": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 0.333333,
+                  "signalReliability": {
+                    "optimism": 0.025641,
+                    "fomo": 0.025641,
+                    "panic": 0.025641,
+                    "newcomer": 0.025641,
+                    "intensity": 0.025641,
+                    "attention": 0.025641
+                  }
+                },
+                "sina": {
+                  "status": "verified_zero",
+                  "observedUnitCount": 0,
+                  "unitCoverage": 0.0,
+                  "signalReliability": {
+                    "optimism": 0.0,
+                    "fomo": 0.0,
+                    "panic": 0.0,
+                    "newcomer": 0.0,
+                    "intensity": 0.0,
+                    "attention": 0.0
+                  }
+                },
+                "ths": {
+                  "status": "observed",
+                  "observedUnitCount": 1,
+                  "unitCoverage": 1.0,
+                  "signalReliability": {
+                    "optimism": 0.2,
+                    "fomo": 0.2,
+                    "panic": 0.2,
+                    "newcomer": 0.2,
+                    "intensity": 0.2,
+                    "attention": 0.0
+                  }
+                },
+                "taoguba": {
+                  "status": "observed",
+                  "observedUnitCount": 2,
+                  "unitCoverage": 0.666667,
+                  "signalReliability": {
+                    "optimism": 0.231373,
+                    "fomo": 0.231373,
+                    "panic": 0.231373,
+                    "newcomer": 0.231373,
+                    "intensity": 0.231373,
+                    "attention": 0.231373
+                  }
+                }
+              }
+            }
+          ],
+          "reliability": 0.341719,
+          "reliabilityPercent": 34.2,
+          "signalReliability": {
+            "optimism": 0.367376,
+            "fomo": 0.367376,
+            "panic": 0.367376,
+            "newcomer": 0.367376,
+            "intensity": 0.367376,
+            "attention": 0.213436
+          },
+          "channelSignals": {
+            "eastmoney": {
+              "optimism": 46.5,
+              "fomo": 49.7,
+              "panic": 26.4,
+              "newcomer": 48.6,
+              "intensity": 55.4,
+              "attention": 54.3
+            },
+            "sina": {
+              "optimism": 50.0,
+              "fomo": 49.5,
+              "panic": 0.3,
+              "newcomer": 49.7,
+              "intensity": 50.1,
+              "attention": 50.3
+            },
+            "ths": {
+              "optimism": 50.5,
+              "fomo": 50.3,
+              "panic": 21.1,
+              "newcomer": 51.5,
+              "intensity": 60.6,
+              "attention": 50.0
+            },
+            "taoguba": {
+              "optimism": 51.3,
+              "fomo": 51.9,
+              "panic": 4.7,
+              "newcomer": 50.9,
+              "intensity": 51.1,
+              "attention": 53.0
+            }
+          },
+          "channelPointCoverage": {
+            "eastmoney": {
+              "optimism": 0.866667,
+              "fomo": 0.866667,
+              "panic": 0.866667,
+              "newcomer": 0.866667,
+              "intensity": 0.866667,
+              "attention": 0.866667
+            },
+            "sina": {
+              "optimism": 0.266667,
+              "fomo": 0.266667,
+              "panic": 0.266667,
+              "newcomer": 0.266667,
+              "intensity": 0.266667,
+              "attention": 0.266667
+            },
+            "ths": {
+              "optimism": 1.0,
+              "fomo": 1.0,
+              "panic": 1.0,
+              "newcomer": 1.0,
+              "intensity": 1.0,
+              "attention": 0.0
+            },
+            "taoguba": {
+              "optimism": 0.933333,
+              "fomo": 0.933333,
+              "panic": 0.933333,
+              "newcomer": 0.933333,
+              "intensity": 0.933333,
+              "attention": 0.933333
+            }
+          },
+          "platformSummary": [
+            {
+              "key": "eastmoney",
+              "channel": "eastmoney",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.153559,
+              "neutralisedWeight": 0.096441,
+              "reliability": 0.614236,
+              "reliabilityPercent": 61.4,
+              "available": true,
+              "mode": "company",
+              "expectedUnitCount": 3,
+              "observedUnitCount": 3,
+              "allowAttention": true,
+              "emotionWeight": 0.153559,
+              "attentionWeight": 0.153559,
+              "name": "东方财富股吧",
+              "volumeEligible": true,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            },
+            {
+              "key": "sina",
+              "channel": "sina",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.006777,
+              "neutralisedWeight": 0.243223,
+              "reliability": 0.027106,
+              "reliabilityPercent": 2.7,
+              "available": true,
+              "mode": "company",
+              "expectedUnitCount": 3,
+              "observedUnitCount": 1,
+              "allowAttention": true,
+              "emotionWeight": 0.006777,
+              "attentionWeight": 0.006777,
+              "name": "新浪股吧",
+              "volumeEligible": true,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            },
+            {
+              "key": "ths",
+              "channel": "ths",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.153939,
+              "neutralisedWeight": 0.096061,
+              "reliability": 0.513131,
+              "reliabilityPercent": 51.3,
+              "available": true,
+              "mode": "sector",
+              "expectedUnitCount": 1,
+              "observedUnitCount": 1,
+              "allowAttention": false,
+              "emotionWeight": 0.153939,
+              "attentionWeight": 0.0,
+              "name": "同花顺板块社区",
+              "volumeEligible": false,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            },
+            {
+              "key": "taoguba",
+              "channel": "taoguba",
+              "targetWeight": 0.25,
+              "formalInfluence": 0.053101,
+              "neutralisedWeight": 0.196899,
+              "reliability": 0.212402,
+              "reliabilityPercent": 21.2,
+              "available": true,
+              "mode": "company",
+              "expectedUnitCount": 3,
+              "observedUnitCount": 3,
+              "allowAttention": true,
+              "emotionWeight": 0.053101,
+              "attentionWeight": 0.053101,
+              "name": "淘股吧",
+              "volumeEligible": true,
+              "formalWeightMeaning": "目标席位固定25%；证据不足部分收缩到中性，不转给其他渠道"
+            }
+          ],
+          "flags": [
+            "low_reliability",
+            "ths_attention_disabled"
+          ],
+          "concentration": {
+            "channelInfluenceCap": 0.25,
+            "maxTargetChannelWeight": 0.25,
+            "maxFormalChannelInfluence": 0.153939,
+            "targetChannelHHI": 0.25,
+            "capBreached": false
+          },
+          "samplePrior": 12.0,
+          "statusSemantics": {
+            "verified_zero": "collector verified a complete stream with zero qualifying posts",
+            "unobserved": "collector cannot determine whether qualifying posts existed"
+          },
+          "companyWeights": [
+            {
+              "key": "600941",
+              "name": "中国移动",
+              "targetWeight": 0.25,
+              "effectiveWeight": 0.049664,
+              "neutralisedWeight": 0.200336
+            },
+            {
+              "key": "000063",
+              "name": "中兴通讯",
+              "targetWeight": 0.25,
+              "effectiveWeight": 0.069649,
+              "neutralisedWeight": 0.180351
+            },
+            {
+              "key": "600498",
+              "name": "烽火通信",
+              "targetWeight": 0.25,
+              "effectiveWeight": 0.094123,
+              "neutralisedWeight": 0.155877
+            }
+          ],
+          "expectedCompanyCount": 3,
+          "providedCompanyCount": 3,
+          "modelVersion": "channel_equal_four_seats_v1",
+          "formalPointEstimateNotSampleWeighted": true,
+          "formalPointEstimateNotSampleProportionWeighted": true,
+          "sampleCountAffectsOwnNeutralShrinkOnly": true,
+          "fixedChannelTargetWeight": 0.25,
+          "channelWeightsNeverRedistributed": true,
+          "weightedCompanyCoverage": 0.766667,
+          "weightedChannelCoverage": 0.766667,
+          "latestObservedCompanyCount": 3,
+          "latestObservedChannelCount": 4,
+          "observedChannelCount": 4,
+          "rankEligible": true,
+          "confidenceLabel": "中",
+          "stabilityBand": {
+            "type": "leave_one_channel_out",
+            "low": 51.0,
+            "high": 54.0,
+            "maxDelta": 2.0,
+            "isStatisticalConfidenceInterval": false
+          }
+        },
+        "heatReliability": 46.1
+      },
+      "platforms": [
+        {
+          "key": "eastmoney",
+          "name": "东方财富股吧",
+          "activityEligible": true,
+          "signals": {
+            "optimism": 43.7,
+            "fomo": 46.1,
+            "newcomer": 45.7,
+            "intensity": 54.4,
+            "attention": 62.1,
+            "panic": 31.5,
+            "heat": 52.9
+          },
+          "raw": {
+            "net": -0.04165762967578635,
+            "fomo": 0.051223657466837824,
+            "panic": 0.05127344784726043,
+            "newcomer": 0.01373119791348289,
+            "intense": 0.23480053538317336
+          },
+          "sampleCount": 431,
+          "sourceCount": 3,
+          "recent24": 224,
+          "activity": {
+            "relativeScore": 52.1,
+            "postingVelocity": 195.2,
+            "weightedDailyPosts3d": 195.2,
+            "uniqueAuthors3d": 306,
+            "uniqueAuthors24": 165,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 15.4,
+          "attentionWeight": 15.4,
+          "targetWeight": 25.0,
+          "formalInfluence": 15.4,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "ths",
+          "name": "同花顺板块社区",
+          "activityEligible": false,
+          "signals": {
+            "optimism": 52.1,
+            "fomo": 42.4,
+            "newcomer": 47.4,
+            "intensity": 66.7,
+            "attention": 55.0,
+            "panic": 22.5,
+            "heat": 53.0
+          },
+          "raw": {
+            "net": 0.06307457229563715,
+            "fomo": 0.04558505871968244,
+            "panic": 0.030610351864448725,
+            "newcomer": 0.021705522231154552,
+            "intense": 0.28310870302089164
+          },
+          "sampleCount": 71,
+          "sourceCount": 1,
+          "recent24": 56,
+          "activity": {
+            "relativeScore": 41.5,
+            "postingVelocity": 23.754,
+            "weightedDailyPosts3d": 23.754,
+            "uniqueAuthors3d": 73,
+            "uniqueAuthors24": 56,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 15.4,
+          "attentionWeight": 0.0,
+          "targetWeight": 25.0,
+          "formalInfluence": 15.4,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "taoguba",
+          "name": "淘股吧",
+          "activityEligible": false,
+          "signals": {
+            "optimism": 55.7,
+            "fomo": 57.4,
+            "newcomer": 65.3,
+            "intensity": 58.0,
+            "attention": 46.6,
+            "panic": 13.7,
+            "heat": 55.5
+          },
+          "raw": {
+            "net": 0.12740620073518677,
+            "fomo": 0.13784317469021146,
+            "panic": 0.019620469454415784,
+            "newcomer": 0.04435098226766675,
+            "intense": 0.24233635279132076
+          },
+          "sampleCount": 33,
+          "sourceCount": 3,
+          "recent24": 8,
+          "activity": {
+            "relativeScore": 54.6,
+            "postingVelocity": 10.505,
+            "weightedDailyPosts3d": 10.505,
+            "uniqueAuthors3d": 23,
+            "uniqueAuthors24": 8,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 5.3,
+          "attentionWeight": 5.3,
+          "targetWeight": 25.0,
+          "formalInfluence": 5.3,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        },
+        {
+          "key": "sina",
+          "name": "新浪股吧",
+          "activityEligible": true,
+          "signals": {
+            "optimism": 50.0,
+            "fomo": 31.8,
+            "newcomer": 38.1,
+            "intensity": 73.9,
+            "attention": 32.7,
+            "panic": 0.0,
+            "heat": 43.5
+          },
+          "raw": {
+            "net": 0.0,
+            "fomo": 0.0,
+            "panic": 0.0,
+            "newcomer": 0.0,
+            "intense": 0.625
+          },
+          "sampleCount": 3,
+          "sourceCount": 1,
+          "recent24": 1,
+          "activity": {
+            "relativeScore": 34.0,
+            "postingVelocity": 1.375,
+            "weightedDailyPosts3d": 1.375,
+            "uniqueAuthors3d": 2,
+            "uniqueAuthors24": 1,
+            "lowerBoundSourceCount": 0
+          },
+          "weight": 0.7,
+          "attentionWeight": 0.7,
+          "targetWeight": 25.0,
+          "formalInfluence": 0.7,
+          "formalWeightMeaning": "正式情绪/关注影响；缺失部分保留中性席位",
+          "diagnosticOnlyLegacySignals": true
+        }
+      ],
+      "forumSources": [
+        {
+          "code": "600941",
+          "name": "中国移动吧",
+          "url": "https://guba.eastmoney.com/list,600941.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 100,
+            "pageCount": 1,
+            "oldestSeen": "2026-10-26T16:58:10+08:00",
+            "newestSeen": "2026-12-15T15:26:48+08:00",
+            "capHit": false,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09",
+              "2026-12-08",
+              "2026-12-07",
+              "2026-12-04",
+              "2026-12-03",
+              "2026-11-30",
+              "2026-11-28",
+              "2026-11-24",
+              "2026-11-17",
+              "2026-11-07",
+              "2026-10-26"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
+            "coverageStatus": "third_trading_day_reached",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "000063",
+          "name": "中兴通讯吧",
+          "url": "https://guba.eastmoney.com/list,000063.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-10-30T10:38:21+08:00",
+            "newestSeen": "2026-12-15T15:28:28+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-10-30"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "600498",
+          "name": "烽火通信吧",
+          "url": "https://guba.eastmoney.com/list,600498.html",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 300,
+            "pageCount": 3,
+            "oldestSeen": "2026-12-04T17:15:49+08:00",
+            "newestSeen": "2026-12-15T14:57:17+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-04"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "page_cap_reached_before_third_trading_day",
+            "paginationMode": "page"
+          }
+        },
+        {
+          "code": "600498",
+          "name": "烽火通信新浪股吧",
+          "url": "https://guba.sina.cn/?s=bar&name=sh600498&from=redirect",
+          "platform": "sina",
+          "platformName": "新浪股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 49,
+            "pageCount": 1,
+            "oldestSeen": "2026-11-27T11:25:39+08:00",
+            "newestSeen": "2026-12-15T10:28:16+08:00",
+            "capHit": false,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-11",
+              "2026-12-10",
+              "2026-12-09",
+              "2026-12-06",
+              "2026-12-04",
+              "2026-12-03",
+              "2026-12-02",
+              "2026-12-01",
+              "2026-11-30",
+              "2026-11-28",
+              "2026-11-27"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "third_trading_day_reached",
+            "paginationMode": "cursor"
+          }
+        },
+        {
+          "code": "881129",
+          "name": "同花顺通信",
+          "url": "https://c.10jqka.com.cn/lgt/post/open/api/forum/content/v1/hot_feed?code=881129&market_id=48&page=1&page_size=15",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 30,
+            "pageCount": 2,
+            "oldestSeen": "2026-12-10T06:12:39+08:00",
+            "newestSeen": "2026-12-15T15:11:53+08:00",
+            "capHit": true,
+            "chronological": false,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11",
+              "2026-12-10"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
+            "coverageStatus": "non_chronological_hot_feed",
+            "paginationMode": "last_score_cursor_bounded"
+          }
+        },
+        {
+          "code": "600941",
+          "name": "淘股吧中国移动讨论",
+          "url": "https://www.tgb.cn/quotes/sh600941",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-11T08:08:21+08:00",
+            "newestSeen": "2026-12-15T10:51:09+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-11"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "third_day_reached",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        },
+        {
+          "code": "000063",
+          "name": "淘股吧中兴通讯讨论",
+          "url": "https://www.tgb.cn/quotes/sz000063",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-09T09:43:35+08:00",
+            "newestSeen": "2026-12-15T10:51:09+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13",
+              "2026-12-12",
+              "2026-12-10",
+              "2026-12-09"
+            ],
+            "thirdTradingDayReached": true,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "third_day_reached",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        },
+        {
+          "code": "600498",
+          "name": "淘股吧烽火通信讨论",
+          "url": "https://www.tgb.cn/quotes/sh600498",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "fresh": true,
+          "coverage": {
+            "rawRows": 20,
+            "pageCount": 1,
+            "oldestSeen": "2026-12-13T07:02:45+08:00",
+            "newestSeen": "2026-12-15T12:46:01+08:00",
+            "capHit": true,
+            "chronological": true,
+            "coverageDays": [
+              "2026-12-15",
+              "2026-12-14",
+              "2026-12-13"
+            ],
+            "thirdTradingDayReached": false,
+            "freshFetchedNow": false,
+            "cacheAge": 950,
+            "coverageStatus": "anonymous_page_cap_lower_bound",
+            "paginationMode": "anonymous_initial_page_only"
+          }
+        }
+      ],
+      "samplePosts": [
+        {
+          "title": "黄金坑，加仓！",
+          "label": "看多",
+          "score": 6,
+          "comments": 2,
+          "clicks": 30,
+          "source": "烽火通信吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T10:07:00+08:00"
+        },
+        {
+          "title": "105块抄底3000股，今天开始吃肉，开盘继续抄底",
+          "label": "看多",
+          "score": 6,
+          "comments": 1,
+          "clicks": 61,
+          "source": "中国移动吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T05:25:37+08:00"
+        },
+        {
+          "title": "深V反转，地天板，60000股满仓干！",
+          "label": "看多",
+          "score": 5,
+          "comments": 3,
+          "clicks": 99,
+          "source": "烽火通信吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T10:33:45+08:00"
+        },
+        {
+          "title": "昨天烽火通信这种玩法典型的出货，大家不要被骗了，没有黄金坑这种说法，今天能走就走",
+          "label": "看空",
+          "score": -5,
+          "comments": 1,
+          "clicks": 38,
+          "source": "烽火通信吧",
+          "platform": "eastmoney",
+          "platformName": "东方财富股吧",
+          "publishTime": "2026-12-15T10:10:52+08:00"
+        },
+        {
+          "title": "$中国长城(000066)$ $电科网安(002268)$ $东方海洋(002086)$ 随便聊下 长城下午加了两笔 尾盘放量接近十个亿 才砸下来一个多点？这承接很强了。 网安竞价被翘开 海洋跌停翻红 有什么共同点呢？ 那就是都是彩田路的标。那再想想 彩田路目前持股最多的题材是啥？就是量子。昨天彩田刚平铺量子的二六三 神舟 之前锁仓了网安。这方向大概率还有机会的。长城作为量子的中军 全天承接都还可以的。尾盘有部分资金选择止损是可以理解的。 长城明天高开预期 有望带着量子网安方向反弹。 最后再说下垃圾永辉 被坑死 本",
+          "label": "看空",
+          "score": -4,
+          "comments": 20,
+          "clicks": 2,
+          "source": "同花顺通信",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T15:11:53+08:00"
+        },
+        {
+          "title": "$新易盛(300502)$ $天孚通信(300394)$ $中际旭创(300308)$ 11号低开7个点，开盘前我提醒大家不要怕看修复反弹，昨晚上美股大跌，我们今早上低开，开盘前我提醒大家不要慌看好3个方面，有没有承接，有没有放量，反弹有没有力度再做计划，我想说的是不要为还没有发生的事提前焦虑，同时也不要预测大盘，要边走边看，我们也不是无脑看多而是要有认知和交易计划，所谓知行合一就是如此，我不是专业做股票的，也没那么多时间盯盘，所以还是那句话点了关注的你问我我会分享我的想法，但是仅仅是我自己的意见，谁都有判断错误的",
+          "label": "看空",
+          "score": -4,
+          "comments": 2,
+          "clicks": 4,
+          "source": "同花顺通信",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T14:26:19+08:00"
+        },
+        {
+          "title": "主力没骨气，别人小作文恶意做空，你就拉两个涨停让融券盘爆仓出货啊！！！！",
+          "label": "看多",
+          "score": 4,
+          "comments": 0,
+          "clicks": 0,
+          "source": "同花顺通信",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T10:48:01+08:00"
+        },
+        {
+          "title": "华为昇腾板块机构持仓盘点 99亿元）、软通动力（-2.16亿元）、 烽火通信 （-13.17亿元）加仓比例最高：高新发",
+          "label": "看多",
+          "score": 3,
+          "comments": 6,
+          "clicks": 265,
+          "source": "淘股吧烽火通信讨论",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "publishTime": "2026-12-15T07:22:29+08:00"
+        },
+        {
+          "title": "$行云科技(300209)$ $新易盛(300502)$ $有研新材(600206)$ 股市里，没有人能每次都判断准确。对了，拿住；错了，别恋战。达不到预期，就及时撤离。保住本金，才有下一次机会。",
+          "label": "看多",
+          "score": 2,
+          "comments": 56,
+          "clicks": 16,
+          "source": "同花顺通信",
+          "platform": "ths",
+          "platformName": "同花顺板块社区",
+          "publishTime": "2026-12-15T10:44:38+08:00"
+        },
+        {
+          "title": "小吃一口 贾老板人品怎么样 贾老板选的赛道你得听 烽火通信 ：浮盈加仓，周五烽火老师走的原来是dee",
+          "label": "看多",
+          "score": 3,
+          "comments": 2,
+          "clicks": 223,
+          "source": "淘股吧烽火通信讨论",
+          "platform": "taoguba",
+          "platformName": "淘股吧",
+          "publishTime": "2026-12-14T22:38:11+08:00"
+        }
+      ],
+      "legacyHeat": 51.8,
+      "absoluteHeat": 51.9,
+      "relativeHeat": 52.5,
+      "heatRank": 14,
+      "heatTier": "市场中段",
+      "heatModel": {
+        "version": "sector_community_heat_v4_company_equal",
+        "status": "applied",
+        "marketAnchor": 53.3,
+        "legacyEmotionHeat": 51.8,
+        "absoluteHeat": 51.9,
+        "activityIndex": 51.9,
+        "volumeFactor": 51.9,
+        "relativeLatent": 51.9,
+        "relativeHeat": 52.5,
+        "heatTier": "市场中段",
+        "percentile": 58.3,
+        "robustZ": 0.253,
+        "reliability": 46.1,
+        "rankEligible": true,
+        "dispersionGate": 1.0,
+        "crossSectionMedian": 51.29,
+        "crossSectionMAD": 1.35,
+        "crossSectionP90P10": 6.28,
+        "noiseFloor": 1.732,
+        "usesMarketPrice": false,
+        "formalPersonaScoresChanged": false,
+        "weights": {
+          "absoluteAttention": 0.75,
+          "absoluteEmotion": 0.25,
+          "volumeActivity": 0.75,
+          "volumeAttention": 0.25,
+          "relativeVolume": 0.85,
+          "relativeEmotion": 0.15,
+          "finalRelative": 0.65,
+          "finalAbsolute": 0.35
+        },
+        "rawRelativeHeat": 52.5,
+        "rawFinalHeat": 55.0,
+        "rawAbsoluteHeat": 51.9,
+        "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
+        "temporalAlpha": 1.0,
+        "temporalGapDays": 1,
+        "temporalEffectiveAlpha": 1.0,
+        "relativeDailyCap": 20.0,
+        "finalDailyCap": 25.0,
+        "previousRelativeHeat": 49.2,
+        "previousFinalHeat": 53.6
+      },
+      "activityHeat": 55.0,
+      "emotion": 50.0,
+      "emotionN": 6
     },
     {
       "key": "banks",
@@ -27786,13 +27800,13 @@ window.INDEX_DATA = {
       "signals": {
         "optimism": 50.5,
         "fomo": 50.7,
-        "panic": 9.3,
+        "panic": 9.2,
         "newcomer": 49.7,
         "intensity": 51.4,
         "attention": 51.5,
         "heat": 51.0
       },
-      "heat": 53.5,
+      "heat": 53.7,
       "direction": 50.5,
       "metrics": {
         "recentPosts": 286,
@@ -28318,7 +28332,7 @@ window.INDEX_DATA = {
               "fomo": 48.7,
               "panic": 4.1,
               "newcomer": 47.8,
-              "intensity": 51.8,
+              "intensity": 51.7,
               "attention": 54.9
             },
             "ths": {
@@ -28521,7 +28535,7 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 57.4,
-            "fomo": 70.1,
+            "fomo": 70.2,
             "newcomer": 45.3,
             "intensity": 55.5,
             "attention": 53.8,
@@ -28597,9 +28611,9 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 58.5,
-            "fomo": 49.2,
+            "fomo": 49.6,
             "newcomer": 38.1,
-            "intensity": 65.2,
+            "intensity": 64.9,
             "attention": 53.4,
             "panic": 25.6,
             "heat": 52.8
@@ -28634,7 +28648,7 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 49.1,
+            "optimism": 49.0,
             "fomo": 30.6,
             "newcomer": 56.8,
             "intensity": 45.9,
@@ -28700,8 +28714,8 @@ window.INDEX_DATA = {
               "2026-09-27"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -28734,8 +28748,8 @@ window.INDEX_DATA = {
               "2026-11-20"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -28783,8 +28797,8 @@ window.INDEX_DATA = {
               "2026-09-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -28816,8 +28830,8 @@ window.INDEX_DATA = {
               "2026-12-04"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -28844,8 +28858,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -28869,8 +28883,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -28900,8 +28914,8 @@ window.INDEX_DATA = {
               "2026-12-06"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -28931,8 +28945,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 942,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -29058,7 +29072,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.0,
         "absoluteHeat": 51.4,
         "activityIndex": 51.5,
@@ -29067,7 +29081,7 @@ window.INDEX_DATA = {
         "relativeHeat": 50.6,
         "heatTier": "市场中段",
         "percentile": 51.7,
-        "robustZ": 0.058,
+        "robustZ": 0.057,
         "reliability": 45.8,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -29088,7 +29102,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 50.6,
-        "rawFinalHeat": 53.5,
+        "rawFinalHeat": 53.7,
         "rawAbsoluteHeat": 51.4,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -29099,7 +29113,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 50.3,
         "previousFinalHeat": 54.4
       },
-      "activityHeat": 53.5,
+      "activityHeat": 53.7,
       "emotion": null,
       "emotionN": 0
     },
@@ -29144,7 +29158,7 @@ window.INDEX_DATA = {
         "attention": 51.2,
         "heat": 50.9
       },
-      "heat": 52.8,
+      "heat": 53.0,
       "direction": 51.4,
       "metrics": {
         "recentPosts": 75,
@@ -29242,7 +29256,7 @@ window.INDEX_DATA = {
               "platformCount": 1,
               "maskedDirectionRaw": 47.8,
               "evidenceWeight": 0.365,
-              "candidateShrunkDirection": 53.3
+              "candidateShrunkDirection": 53.2
             },
             "novice": {
               "available": true,
@@ -29251,7 +29265,7 @@ window.INDEX_DATA = {
               "platformCount": 3,
               "maskedDirectionRaw": 53.6,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 54.6
+              "candidateShrunkDirection": 54.5
             },
             "retail": {
               "available": true,
@@ -29910,10 +29924,10 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 56.0,
+            "optimism": 55.7,
             "fomo": 51.8,
             "newcomer": 38.6,
-            "intensity": 59.9,
+            "intensity": 59.8,
             "attention": 48.8,
             "panic": 11.3,
             "heat": 51.0
@@ -29987,12 +30001,12 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 63.4,
-            "fomo": 31.6,
+            "fomo": 31.8,
             "newcomer": 78.1,
-            "intensity": 70.6,
+            "intensity": 70.2,
             "attention": 43.8,
             "panic": 0.0,
-            "heat": 52.0
+            "heat": 51.9
           },
           "raw": {
             "net": 0.2543099758404746,
@@ -30045,8 +30059,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -30078,8 +30092,8 @@ window.INDEX_DATA = {
               "2026-09-18"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -30110,8 +30124,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 944,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -30145,8 +30159,8 @@ window.INDEX_DATA = {
               "2026-11-18"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -30176,8 +30190,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 932,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -30201,8 +30215,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -30233,8 +30247,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 943,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -30360,7 +30374,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 50.9,
         "absoluteHeat": 51.1,
         "activityIndex": 51.2,
@@ -30369,7 +30383,7 @@ window.INDEX_DATA = {
         "relativeHeat": 49.5,
         "heatTier": "市场中段",
         "percentile": 48.3,
-        "robustZ": -0.058,
+        "robustZ": -0.057,
         "reliability": 38.3,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -30390,7 +30404,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 49.5,
-        "rawFinalHeat": 52.8,
+        "rawFinalHeat": 53.0,
         "rawAbsoluteHeat": 51.1,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -30401,7 +30415,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 52.4,
         "previousFinalHeat": 55.8
       },
-      "activityHeat": 52.8,
+      "activityHeat": 53.0,
       "emotion": null,
       "emotionN": 0
     },
@@ -30438,7 +30452,7 @@ window.INDEX_DATA = {
         "composite": 49
       },
       "signals": {
-        "optimism": 51.1,
+        "optimism": 51.0,
         "fomo": 50.7,
         "panic": 8.4,
         "newcomer": 49.1,
@@ -30446,8 +30460,8 @@ window.INDEX_DATA = {
         "attention": 51.0,
         "heat": 50.8
       },
-      "heat": 52.3,
-      "direction": 51.1,
+      "heat": 52.5,
+      "direction": 51.0,
       "metrics": {
         "recentPosts": 353,
         "recent7Posts": 510,
@@ -30960,11 +30974,11 @@ window.INDEX_DATA = {
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 55.5,
+              "optimism": 55.4,
               "fomo": 60.9,
               "panic": 22.6,
               "newcomer": 51.4,
-              "intensity": 64.0,
+              "intensity": 63.9,
               "attention": 53.3
             },
             "sina": {
@@ -31174,7 +31188,7 @@ window.INDEX_DATA = {
           "name": "东方财富股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 57.2,
+            "optimism": 57.1,
             "fomo": 71.0,
             "newcomer": 58.8,
             "intensity": 72.7,
@@ -31250,10 +31264,10 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 57.0,
-            "fomo": 31.6,
+            "optimism": 57.2,
+            "fomo": 31.8,
             "newcomer": 38.1,
-            "intensity": 50.3,
+            "intensity": 50.2,
             "attention": 35.1,
             "panic": 11.7,
             "heat": 38.3
@@ -31351,8 +31365,8 @@ window.INDEX_DATA = {
               "2026-09-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -31385,8 +31399,8 @@ window.INDEX_DATA = {
               "2026-09-20"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -31419,8 +31433,8 @@ window.INDEX_DATA = {
               "2026-09-16"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -31456,8 +31470,8 @@ window.INDEX_DATA = {
               "2026-11-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -31488,8 +31502,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -31524,8 +31538,8 @@ window.INDEX_DATA = {
               "2026-11-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -31548,8 +31562,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -31589,8 +31603,8 @@ window.INDEX_DATA = {
               "2026-10-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -31625,8 +31639,8 @@ window.INDEX_DATA = {
               "2026-11-22"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -31752,7 +31766,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 50.8,
         "absoluteHeat": 51.0,
         "activityIndex": 51.0,
@@ -31782,7 +31796,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 48.9,
-        "rawFinalHeat": 52.3,
+        "rawFinalHeat": 52.5,
         "rawAbsoluteHeat": 51.0,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -31793,7 +31807,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 47.9,
         "previousFinalHeat": 52.7
       },
-      "activityHeat": 52.3,
+      "activityHeat": 52.5,
       "emotion": null,
       "emotionN": 0
     },
@@ -31838,7 +31852,7 @@ window.INDEX_DATA = {
         "attention": 51.3,
         "heat": 49.0
       },
-      "heat": 51.9,
+      "heat": 52.1,
       "direction": 50.5,
       "metrics": {
         "recentPosts": 241,
@@ -31936,7 +31950,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 58.1,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 56.9
+              "candidateShrunkDirection": 57.0
             },
             "novice": {
               "available": true,
@@ -32352,7 +32366,7 @@ window.INDEX_DATA = {
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 52.7,
+              "optimism": 52.6,
               "fomo": 43.4,
               "panic": 20.7,
               "newcomer": 53.7,
@@ -32360,15 +32374,15 @@ window.INDEX_DATA = {
               "attention": 51.5
             },
             "sina": {
-              "optimism": 49.7,
-              "fomo": 50.3,
+              "optimism": 49.8,
+              "fomo": 50.4,
               "panic": 3.1,
               "newcomer": 48.9,
               "intensity": 50.4,
               "attention": 51.7
             },
             "ths": {
-              "optimism": 48.0,
+              "optimism": 47.9,
               "fomo": 41.4,
               "panic": 3.6,
               "newcomer": 43.8,
@@ -32607,10 +32621,10 @@ window.INDEX_DATA = {
             "optimism": 69.4,
             "fomo": 56.6,
             "newcomer": 38.6,
-            "intensity": 61.2,
+            "intensity": 61.1,
             "attention": 39.1,
             "panic": 0.0,
-            "heat": 49.8
+            "heat": 49.7
           },
           "raw": {
             "net": 0.4209706668887227,
@@ -32680,13 +32694,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 49.1,
-            "fomo": 64.7,
+            "optimism": 49.2,
+            "fomo": 64.9,
             "newcomer": 38.1,
-            "intensity": 54.3,
+            "intensity": 54.2,
             "attention": 45.8,
             "panic": 31.4,
-            "heat": 52.5
+            "heat": 52.4
           },
           "raw": {
             "net": -0.0065557834687092476,
@@ -32742,8 +32756,8 @@ window.INDEX_DATA = {
               "2026-11-01"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -32780,8 +32794,8 @@ window.INDEX_DATA = {
               "2026-10-21"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -32811,8 +32825,8 @@ window.INDEX_DATA = {
               "2026-09-21"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -32844,8 +32858,8 @@ window.INDEX_DATA = {
               "2026-12-02"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -32880,8 +32894,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -32923,8 +32937,8 @@ window.INDEX_DATA = {
               "2026-11-13"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -32951,8 +32965,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -32978,8 +32992,8 @@ window.INDEX_DATA = {
               "2026-12-12"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -33006,8 +33020,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -33033,8 +33047,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -33160,7 +33174,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.0,
         "absoluteHeat": 50.7,
         "activityIndex": 51.3,
@@ -33190,7 +33204,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 48.2,
-        "rawFinalHeat": 51.9,
+        "rawFinalHeat": 52.1,
         "rawAbsoluteHeat": 50.7,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -33201,7 +33215,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 42.2,
         "previousFinalHeat": 48.8
       },
-      "activityHeat": 51.9,
+      "activityHeat": 52.1,
       "emotion": null,
       "emotionN": 0
     },
@@ -33239,14 +33253,14 @@ window.INDEX_DATA = {
       },
       "signals": {
         "optimism": 51.3,
-        "fomo": 50.5,
+        "fomo": 50.6,
         "panic": 8.6,
         "newcomer": 49.5,
         "intensity": 48.9,
         "attention": 51.0,
         "heat": 50.1
       },
-      "heat": 51.6,
+      "heat": 51.8,
       "direction": 51.3,
       "metrics": {
         "recentPosts": 243,
@@ -33344,7 +33358,7 @@ window.INDEX_DATA = {
               "platformCount": 3,
               "maskedDirectionRaw": 50.0,
               "evidenceWeight": 0.447,
-              "candidateShrunkDirection": 51.3
+              "candidateShrunkDirection": 51.2
             },
             "novice": {
               "available": true,
@@ -33353,7 +33367,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 51.5,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 51.8
+              "candidateShrunkDirection": 51.7
             },
             "retail": {
               "available": true,
@@ -33362,7 +33376,7 @@ window.INDEX_DATA = {
               "platformCount": 4,
               "maskedDirectionRaw": 55.5,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 54.4
+              "candidateShrunkDirection": 54.3
             }
           }
         },
@@ -33761,7 +33775,7 @@ window.INDEX_DATA = {
           "channelSignals": {
             "eastmoney": {
               "optimism": 53.8,
-              "fomo": 54.1,
+              "fomo": 54.2,
               "panic": 17.3,
               "newcomer": 48.1,
               "intensity": 48.6,
@@ -33777,7 +33791,7 @@ window.INDEX_DATA = {
             },
             "ths": {
               "optimism": 50.3,
-              "fomo": 48.9,
+              "fomo": 49.3,
               "panic": 14.3,
               "newcomer": 52.7,
               "intensity": 47.6,
@@ -33785,7 +33799,7 @@ window.INDEX_DATA = {
             },
             "taoguba": {
               "optimism": 50.4,
-              "fomo": 49.3,
+              "fomo": 49.4,
               "panic": 2.5,
               "newcomer": 47.7,
               "intensity": 49.8,
@@ -34012,7 +34026,7 @@ window.INDEX_DATA = {
           "name": "同花顺板块社区",
           "activityEligible": false,
           "signals": {
-            "optimism": 50.8,
+            "optimism": 50.4,
             "fomo": 48.7,
             "newcomer": 58.8,
             "intensity": 46.1,
@@ -34053,7 +34067,7 @@ window.INDEX_DATA = {
             "optimism": 47.6,
             "fomo": 39.1,
             "newcomer": 38.6,
-            "intensity": 44.3,
+            "intensity": 44.2,
             "attention": 44.8,
             "panic": 0.0,
             "heat": 42.0
@@ -34088,8 +34102,8 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 69.0,
-            "fomo": 47.5,
+            "optimism": 69.2,
+            "fomo": 47.7,
             "newcomer": 38.1,
             "intensity": 44.4,
             "attention": 27.7,
@@ -34147,8 +34161,8 @@ window.INDEX_DATA = {
               "2026-11-20"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -34180,8 +34194,8 @@ window.INDEX_DATA = {
               "2026-11-12"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -34214,8 +34228,8 @@ window.INDEX_DATA = {
               "2026-11-30"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -34252,8 +34266,8 @@ window.INDEX_DATA = {
               "2026-11-17"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -34303,8 +34317,8 @@ window.INDEX_DATA = {
               "2026-10-29"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -34347,8 +34361,8 @@ window.INDEX_DATA = {
               "2026-10-27"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -34371,8 +34385,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 941,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -34399,8 +34413,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -34426,8 +34440,8 @@ window.INDEX_DATA = {
               "2026-12-12"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -34455,8 +34469,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -34582,7 +34596,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 50.1,
         "absoluteHeat": 50.8,
         "activityIndex": 51.0,
@@ -34612,7 +34626,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 47.7,
-        "rawFinalHeat": 51.6,
+        "rawFinalHeat": 51.8,
         "rawAbsoluteHeat": 50.8,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -34623,7 +34637,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 45.8,
         "previousFinalHeat": 51.3
       },
-      "activityHeat": 51.6,
+      "activityHeat": 51.8,
       "emotion": null,
       "emotionN": 0
     },
@@ -34668,7 +34682,7 @@ window.INDEX_DATA = {
         "attention": 51.0,
         "heat": 49.9
       },
-      "heat": 51.5,
+      "heat": 51.7,
       "direction": 49.8,
       "metrics": {
         "recentPosts": 150,
@@ -35200,7 +35214,7 @@ window.INDEX_DATA = {
             "ths": {
               "optimism": 50.4,
               "fomo": 54.2,
-              "panic": 26.2,
+              "panic": 26.4,
               "newcomer": 47.0,
               "intensity": 51.6,
               "attention": 50.0
@@ -35435,12 +35449,12 @@ window.INDEX_DATA = {
           "activityEligible": false,
           "signals": {
             "optimism": 49.3,
-            "fomo": 52.6,
+            "fomo": 53.0,
             "newcomer": 40.7,
             "intensity": 51.2,
             "attention": 46.7,
             "panic": 32.6,
-            "heat": 48.7
+            "heat": 48.8
           },
           "raw": {
             "net": 0.04228910548846994,
@@ -35473,12 +35487,12 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 45.6,
-            "fomo": 31.6,
+            "fomo": 31.8,
             "newcomer": 62.1,
             "intensity": 47.5,
             "attention": 31.1,
             "panic": 0.0,
-            "heat": 40.0
+            "heat": 40.1
           },
           "raw": {
             "net": -0.1350521022619938,
@@ -35574,8 +35588,8 @@ window.INDEX_DATA = {
               "2026-11-23"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -35612,8 +35626,8 @@ window.INDEX_DATA = {
               "2026-10-14"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -35644,8 +35658,8 @@ window.INDEX_DATA = {
               "2026-10-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -35691,8 +35705,8 @@ window.INDEX_DATA = {
               "2026-10-31"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 949,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -35736,8 +35750,8 @@ window.INDEX_DATA = {
               "2026-10-20"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -35766,8 +35780,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 929,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -35800,8 +35814,8 @@ window.INDEX_DATA = {
               "2026-11-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -35927,7 +35941,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.9,
         "absoluteHeat": 50.7,
         "activityIndex": 51.0,
@@ -35957,7 +35971,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 47.6,
-        "rawFinalHeat": 51.5,
+        "rawFinalHeat": 51.7,
         "rawAbsoluteHeat": 50.7,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -35968,7 +35982,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 44.2,
         "previousFinalHeat": 50.2
       },
-      "activityHeat": 51.5,
+      "activityHeat": 51.7,
       "emotion": null,
       "emotionN": 0
     },
@@ -36013,7 +36027,7 @@ window.INDEX_DATA = {
         "attention": 50.0,
         "heat": 51.9
       },
-      "heat": 50.5,
+      "heat": 50.7,
       "direction": 51.8,
       "metrics": {
         "recentPosts": 109,
@@ -36778,12 +36792,12 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 50.4,
-            "fomo": 47.5,
+            "fomo": 47.6,
             "newcomer": 45.8,
             "intensity": 44.4,
             "attention": 52.6,
             "panic": 16.5,
-            "heat": 48.0
+            "heat": 48.1
           },
           "raw": {
             "net": 0.018090321175888015,
@@ -36818,10 +36832,10 @@ window.INDEX_DATA = {
             "optimism": 44.2,
             "fomo": 42.2,
             "newcomer": 38.6,
-            "intensity": 46.6,
+            "intensity": 46.5,
             "attention": 36.0,
             "panic": 0.0,
-            "heat": 40.9
+            "heat": 40.8
           },
           "raw": {
             "net": -0.06325701980685625,
@@ -36878,8 +36892,8 @@ window.INDEX_DATA = {
               "2026-11-05"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -36911,8 +36925,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -36946,8 +36960,8 @@ window.INDEX_DATA = {
               "2026-10-27"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -36975,8 +36989,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 916,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -37010,8 +37024,8 @@ window.INDEX_DATA = {
               "2026-11-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 935,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -37046,8 +37060,8 @@ window.INDEX_DATA = {
               "2026-11-17"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 935,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -37078,8 +37092,8 @@ window.INDEX_DATA = {
               "2026-12-02"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 935,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -37205,7 +37219,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.9,
         "absoluteHeat": 50.5,
         "activityIndex": 50.0,
@@ -37235,7 +37249,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 46.1,
-        "rawFinalHeat": 50.5,
+        "rawFinalHeat": 50.7,
         "rawAbsoluteHeat": 50.5,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -37246,7 +37260,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 44.9,
         "previousFinalHeat": 50.7
       },
-      "activityHeat": 50.5,
+      "activityHeat": 50.7,
       "emotion": null,
       "emotionN": 0
     },
@@ -37285,13 +37299,13 @@ window.INDEX_DATA = {
       "signals": {
         "optimism": 50.3,
         "fomo": 48.5,
-        "panic": 11.0,
+        "panic": 11.1,
         "newcomer": 50.4,
         "intensity": 48.4,
         "attention": 50.6,
         "heat": 49.4
       },
-      "heat": 50.1,
+      "heat": 50.3,
       "direction": 50.3,
       "metrics": {
         "recentPosts": 231,
@@ -37389,7 +37403,7 @@ window.INDEX_DATA = {
               "platformCount": 1,
               "maskedDirectionRaw": 47.3,
               "evidenceWeight": 0.204,
-              "candidateShrunkDirection": 48.0
+              "candidateShrunkDirection": 47.9
             },
             "novice": {
               "available": true,
@@ -37407,7 +37421,7 @@ window.INDEX_DATA = {
               "platformCount": 3,
               "maskedDirectionRaw": 52.0,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 50.7
+              "candidateShrunkDirection": 50.6
             }
           }
         },
@@ -37823,7 +37837,7 @@ window.INDEX_DATA = {
             "ths": {
               "optimism": 52.4,
               "fomo": 47.5,
-              "panic": 23.2,
+              "panic": 23.5,
               "newcomer": 54.9,
               "intensity": 43.9,
               "attention": 50.0
@@ -38057,7 +38071,7 @@ window.INDEX_DATA = {
           "name": "同花顺板块社区",
           "activityEligible": false,
           "signals": {
-            "optimism": 53.0,
+            "optimism": 52.2,
             "fomo": 39.2,
             "newcomer": 55.2,
             "intensity": 33.9,
@@ -38095,13 +38109,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 42.2,
-            "fomo": 31.6,
+            "optimism": 42.6,
+            "fomo": 31.8,
             "newcomer": 38.1,
             "intensity": 39.9,
             "attention": 31.2,
             "panic": 0.0,
-            "heat": 34.5
+            "heat": 34.6
           },
           "raw": {
             "net": -0.17013316051454125,
@@ -38133,13 +38147,13 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 47.3,
-            "fomo": 50.3,
+            "optimism": 47.2,
+            "fomo": 50.5,
             "newcomer": 38.6,
-            "intensity": 50.2,
+            "intensity": 50.1,
             "attention": 36.0,
             "panic": 0.0,
-            "heat": 44.2
+            "heat": 44.3
           },
           "raw": {
             "net": -0.019959319408981546,
@@ -38197,8 +38211,8 @@ window.INDEX_DATA = {
               "2026-09-18"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "page_cap_reached_before_third_trading_day",
             "paginationMode": "page"
           }
@@ -38227,8 +38241,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -38256,8 +38270,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -38292,8 +38306,8 @@ window.INDEX_DATA = {
               "2026-11-27"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -38342,8 +38356,8 @@ window.INDEX_DATA = {
               "2026-09-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -38371,8 +38385,8 @@ window.INDEX_DATA = {
               "2026-11-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -38399,8 +38413,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -38428,8 +38442,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -38459,8 +38473,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 952,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -38491,8 +38505,8 @@ window.INDEX_DATA = {
               "2026-11-29"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 951,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -38618,7 +38632,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.4,
         "absoluteHeat": 50.3,
         "activityIndex": 50.6,
@@ -38627,7 +38641,7 @@ window.INDEX_DATA = {
         "relativeHeat": 45.6,
         "heatTier": "市场中段",
         "percentile": 31.7,
-        "robustZ": -0.371,
+        "robustZ": -0.37,
         "reliability": 48.8,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -38648,7 +38662,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 45.6,
-        "rawFinalHeat": 50.1,
+        "rawFinalHeat": 50.3,
         "rawAbsoluteHeat": 50.3,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -38659,7 +38673,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 45.7,
         "previousFinalHeat": 51.2
       },
-      "activityHeat": 50.1,
+      "activityHeat": 50.3,
       "emotion": null,
       "emotionN": 0
     },
@@ -38704,7 +38718,7 @@ window.INDEX_DATA = {
         "attention": 50.1,
         "heat": 51.2
       },
-      "heat": 49.8,
+      "heat": 50.0,
       "direction": 51.4,
       "metrics": {
         "recentPosts": 167,
@@ -39433,7 +39447,7 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 46.5,
-            "fomo": 40.3,
+            "fomo": 40.4,
             "newcomer": 39.5,
             "intensity": 52.2,
             "attention": 54.3,
@@ -39549,7 +39563,7 @@ window.INDEX_DATA = {
             "optimism": 70.5,
             "fomo": 79.4,
             "newcomer": 38.1,
-            "intensity": 71.0,
+            "intensity": 70.9,
             "attention": 41.1,
             "panic": 0.0,
             "heat": 59.6
@@ -39613,8 +39627,8 @@ window.INDEX_DATA = {
               "2026-09-17"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -39645,8 +39659,8 @@ window.INDEX_DATA = {
               "2026-11-13"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 935,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -39677,8 +39691,8 @@ window.INDEX_DATA = {
               "2026-11-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 935,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -39709,8 +39723,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -39750,8 +39764,8 @@ window.INDEX_DATA = {
               "2026-11-13"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -39776,8 +39790,8 @@ window.INDEX_DATA = {
               "2026-12-13"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 916,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -39806,8 +39820,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -39842,8 +39856,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -39873,8 +39887,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -40000,7 +40014,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.2,
         "absoluteHeat": 50.4,
         "activityIndex": 50.1,
@@ -40009,7 +40023,7 @@ window.INDEX_DATA = {
         "relativeHeat": 45.1,
         "heatTier": "市场中段",
         "percentile": 25.0,
-        "robustZ": -0.437,
+        "robustZ": -0.436,
         "reliability": 44.2,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -40030,7 +40044,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 45.1,
-        "rawFinalHeat": 49.8,
+        "rawFinalHeat": 50.0,
         "rawAbsoluteHeat": 50.4,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -40041,7 +40055,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 44.9,
         "previousFinalHeat": 50.7
       },
-      "activityHeat": 49.8,
+      "activityHeat": 50.0,
       "emotion": null,
       "emotionN": 0
     },
@@ -40086,7 +40100,7 @@ window.INDEX_DATA = {
         "attention": 50.2,
         "heat": 49.8
       },
-      "heat": 49.4,
+      "heat": 49.6,
       "direction": 49.7,
       "metrics": {
         "recentPosts": 149,
@@ -40611,7 +40625,7 @@ window.INDEX_DATA = {
               "fomo": 49.4,
               "panic": 1.4,
               "newcomer": 49.9,
-              "intensity": 49.1,
+              "intensity": 49.0,
               "attention": 52.1
             },
             "ths": {
@@ -40927,13 +40941,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 48.1,
-            "fomo": 52.6,
+            "optimism": 48.4,
+            "fomo": 52.7,
             "newcomer": 56.9,
-            "intensity": 38.8,
+            "intensity": 38.6,
             "attention": 43.5,
             "panic": 0.0,
-            "heat": 47.0
+            "heat": 47.1
           },
           "raw": {
             "net": -0.015802570602776837,
@@ -40990,8 +41004,8 @@ window.INDEX_DATA = {
               "2026-10-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -41027,8 +41041,8 @@ window.INDEX_DATA = {
               "2026-09-16"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -41061,8 +41075,8 @@ window.INDEX_DATA = {
               "2026-11-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 940,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -41095,8 +41109,8 @@ window.INDEX_DATA = {
               "2026-11-30"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -41124,8 +41138,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -41162,8 +41176,8 @@ window.INDEX_DATA = {
               "2026-11-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -41186,8 +41200,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 923,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -41217,8 +41231,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -41246,8 +41260,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -41276,8 +41290,8 @@ window.INDEX_DATA = {
               "2026-12-06"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 939,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -41403,7 +41417,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.8,
         "absoluteHeat": 50.1,
         "activityIndex": 50.2,
@@ -41433,7 +41447,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 44.5,
-        "rawFinalHeat": 49.4,
+        "rawFinalHeat": 49.6,
         "rawAbsoluteHeat": 50.1,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -41444,7 +41458,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 49.6,
         "previousFinalHeat": 54.0
       },
-      "activityHeat": 49.4,
+      "activityHeat": 49.6,
       "emotion": null,
       "emotionN": 0
     },
@@ -41489,7 +41503,7 @@ window.INDEX_DATA = {
         "attention": 49.1,
         "heat": 51.6
       },
-      "heat": 48.9,
+      "heat": 49.1,
       "direction": 51.1,
       "metrics": {
         "recentPosts": 77,
@@ -41595,7 +41609,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 59.0,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 56.8
+              "candidateShrunkDirection": 56.9
             },
             "retail": {
               "available": true,
@@ -41604,7 +41618,7 @@ window.INDEX_DATA = {
               "platformCount": 3,
               "maskedDirectionRaw": 53.8,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 53.4
+              "candidateShrunkDirection": 53.5
             }
           }
         },
@@ -42226,12 +42240,12 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 44.6,
-            "fomo": 55.2,
+            "fomo": 55.3,
             "newcomer": 32.5,
             "intensity": 53.6,
             "attention": 40.7,
             "panic": 10.5,
-            "heat": 47.0
+            "heat": 47.1
           },
           "raw": {
             "net": -0.028206394250663812,
@@ -42301,7 +42315,7 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 59.7,
+            "optimism": 59.8,
             "fomo": 60.1,
             "newcomer": 38.6,
             "intensity": 54.9,
@@ -42339,13 +42353,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 49.5,
-            "fomo": 31.6,
+            "optimism": 50.0,
+            "fomo": 31.8,
             "newcomer": 38.1,
             "intensity": 28.9,
             "attention": 27.7,
             "panic": 0.0,
-            "heat": 30.7
+            "heat": 30.8
           },
           "raw": {
             "net": 0.0,
@@ -42400,8 +42414,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -42432,8 +42446,8 @@ window.INDEX_DATA = {
               "2026-12-06"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -42471,8 +42485,8 @@ window.INDEX_DATA = {
               "2026-09-22"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -42528,8 +42542,8 @@ window.INDEX_DATA = {
               "2026-01-05"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 933,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -42564,8 +42578,8 @@ window.INDEX_DATA = {
               "2026-11-08"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 930,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -42599,8 +42613,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 913,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -42628,8 +42642,8 @@ window.INDEX_DATA = {
               "2026-12-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 933,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -42658,8 +42672,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 933,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -42693,8 +42707,8 @@ window.INDEX_DATA = {
               "2026-10-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 933,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -42820,7 +42834,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.6,
         "absoluteHeat": 49.7,
         "activityIndex": 49.1,
@@ -42829,7 +42843,7 @@ window.INDEX_DATA = {
         "relativeHeat": 43.8,
         "heatTier": "市场中段",
         "percentile": 15.0,
-        "robustZ": -0.774,
+        "robustZ": -0.773,
         "reliability": 35.2,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -42850,7 +42864,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 43.8,
-        "rawFinalHeat": 48.9,
+        "rawFinalHeat": 49.1,
         "rawAbsoluteHeat": 49.7,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -42861,7 +42875,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 40.9,
         "previousFinalHeat": 48.0
       },
-      "activityHeat": 48.9,
+      "activityHeat": 49.1,
       "emotion": null,
       "emotionN": 0
     },
@@ -42906,7 +42920,7 @@ window.INDEX_DATA = {
         "attention": 50.1,
         "heat": 49.0
       },
-      "heat": 48.8,
+      "heat": 49.0,
       "direction": 49.8,
       "metrics": {
         "recentPosts": 135,
@@ -43436,7 +43450,7 @@ window.INDEX_DATA = {
               "attention": 50.9
             },
             "ths": {
-              "optimism": 49.2,
+              "optimism": 49.0,
               "fomo": 45.3,
               "panic": 2.9,
               "newcomer": 44.5,
@@ -43635,7 +43649,7 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 47.9,
-            "fomo": 41.7,
+            "fomo": 41.8,
             "newcomer": 42.3,
             "intensity": 63.2,
             "attention": 54.1,
@@ -43672,7 +43686,7 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 64.1,
+            "optimism": 64.0,
             "fomo": 39.8,
             "newcomer": 38.6,
             "intensity": 55.8,
@@ -43711,9 +43725,9 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 49.0,
-            "fomo": 31.6,
+            "fomo": 31.8,
             "newcomer": 54.7,
-            "intensity": 47.0,
+            "intensity": 46.9,
             "attention": 41.4,
             "panic": 0.0,
             "heat": 41.9
@@ -43813,8 +43827,8 @@ window.INDEX_DATA = {
               "2026-10-31"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -43843,8 +43857,8 @@ window.INDEX_DATA = {
               "2026-12-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -43874,8 +43888,8 @@ window.INDEX_DATA = {
               "2026-11-25"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 948,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -43910,8 +43924,8 @@ window.INDEX_DATA = {
               "2026-11-29"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -43957,8 +43971,8 @@ window.INDEX_DATA = {
               "2026-10-31"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -43982,8 +43996,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 927,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -44009,8 +44023,8 @@ window.INDEX_DATA = {
               "2026-12-12"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "anonymous_page_cap_lower_bound",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -44050,8 +44064,8 @@ window.INDEX_DATA = {
               "2026-11-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -44081,8 +44095,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -44208,7 +44222,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.0,
         "absoluteHeat": 49.8,
         "activityIndex": 50.1,
@@ -44217,7 +44231,7 @@ window.INDEX_DATA = {
         "relativeHeat": 43.7,
         "heatTier": "市场中段",
         "percentile": 18.3,
-        "robustZ": -0.578,
+        "robustZ": -0.577,
         "reliability": 43.9,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -44238,7 +44252,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 43.7,
-        "rawFinalHeat": 48.8,
+        "rawFinalHeat": 49.0,
         "rawAbsoluteHeat": 49.8,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -44249,7 +44263,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 41.8,
         "previousFinalHeat": 48.6
       },
-      "activityHeat": 48.8,
+      "activityHeat": 49.0,
       "emotion": null,
       "emotionN": 0
     },
@@ -44286,7 +44300,7 @@ window.INDEX_DATA = {
         "composite": 51
       },
       "signals": {
-        "optimism": 51.8,
+        "optimism": 51.7,
         "fomo": 51.5,
         "panic": 7.7,
         "newcomer": 52.2,
@@ -44294,8 +44308,8 @@ window.INDEX_DATA = {
         "attention": 48.9,
         "heat": 51.1
       },
-      "heat": 48.4,
-      "direction": 51.8,
+      "heat": 48.6,
+      "direction": 51.7,
       "metrics": {
         "recentPosts": 177,
         "recent7Posts": 275,
@@ -44807,8 +44821,8 @@ window.INDEX_DATA = {
           },
           "channelSignals": {
             "eastmoney": {
-              "optimism": 53.4,
-              "fomo": 47.6,
+              "optimism": 53.3,
+              "fomo": 47.7,
               "panic": 14.7,
               "newcomer": 52.4,
               "intensity": 54.9,
@@ -45097,10 +45111,10 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 61.7,
+            "optimism": 61.6,
             "fomo": 30.6,
             "newcomer": 38.6,
-            "intensity": 55.3,
+            "intensity": 55.2,
             "attention": 31.7,
             "panic": 0.0,
             "heat": 38.3
@@ -45135,8 +45149,8 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 49.5,
-            "fomo": 31.6,
+            "optimism": 50.0,
+            "fomo": 31.8,
             "newcomer": 38.1,
             "intensity": 74.2,
             "attention": 32.1,
@@ -45194,8 +45208,8 @@ window.INDEX_DATA = {
               "2026-11-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 937,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -45225,8 +45239,8 @@ window.INDEX_DATA = {
               "2026-11-24"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 937,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -45257,8 +45271,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 937,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -45290,8 +45304,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -45338,8 +45352,8 @@ window.INDEX_DATA = {
               "2026-10-31"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -45362,8 +45376,8 @@ window.INDEX_DATA = {
               "2026-12-15"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 917,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -45393,8 +45407,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -45432,8 +45446,8 @@ window.INDEX_DATA = {
               "2026-09-10"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -45559,7 +45573,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 51.1,
         "absoluteHeat": 49.4,
         "activityIndex": 48.9,
@@ -45568,7 +45582,7 @@ window.INDEX_DATA = {
         "relativeHeat": 43.1,
         "heatTier": "市场中段",
         "percentile": 11.7,
-        "robustZ": -0.878,
+        "robustZ": -0.877,
         "reliability": 35.9,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -45589,7 +45603,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 43.1,
-        "rawFinalHeat": 48.4,
+        "rawFinalHeat": 48.6,
         "rawAbsoluteHeat": 49.4,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -45600,7 +45614,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 44.2,
         "previousFinalHeat": 50.3
       },
-      "activityHeat": 48.4,
+      "activityHeat": 48.6,
       "emotion": null,
       "emotionN": 0
     },
@@ -45645,7 +45659,7 @@ window.INDEX_DATA = {
         "attention": 49.3,
         "heat": 48.0
       },
-      "heat": 47.7,
+      "heat": 47.9,
       "direction": 49.0,
       "metrics": {
         "recentPosts": 165,
@@ -45743,7 +45757,7 @@ window.INDEX_DATA = {
               "platformCount": 3,
               "maskedDirectionRaw": 43.0,
               "evidenceWeight": 0.5,
-              "candidateShrunkDirection": 45.0
+              "candidateShrunkDirection": 45.1
             },
             "novice": {
               "available": true,
@@ -45752,7 +45766,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 47.0,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 47.0
+              "candidateShrunkDirection": 47.1
             },
             "retail": {
               "available": true,
@@ -46487,13 +46501,13 @@ window.INDEX_DATA = {
           "name": "新浪股吧",
           "activityEligible": true,
           "signals": {
-            "optimism": 49.5,
-            "fomo": 31.6,
+            "optimism": 50.0,
+            "fomo": 31.8,
             "newcomer": 38.1,
             "intensity": 28.9,
             "attention": 27.7,
             "panic": 0.0,
-            "heat": 30.7
+            "heat": 30.8
           },
           "raw": {
             "net": 0.0,
@@ -46552,8 +46566,8 @@ window.INDEX_DATA = {
               "2026-09-16"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -46590,8 +46604,8 @@ window.INDEX_DATA = {
               "2026-11-16"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -46623,8 +46637,8 @@ window.INDEX_DATA = {
               "2026-11-19"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 947,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -46657,8 +46671,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -46682,8 +46696,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 936,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -46713,8 +46727,8 @@ window.INDEX_DATA = {
               "2026-12-07"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -46749,8 +46763,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -46778,8 +46792,8 @@ window.INDEX_DATA = {
               "2026-11-23"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -46905,7 +46919,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 48.0,
         "absoluteHeat": 49.0,
         "activityIndex": 49.3,
@@ -46914,7 +46928,7 @@ window.INDEX_DATA = {
         "relativeHeat": 42.1,
         "heatTier": "市场中段",
         "percentile": 8.3,
-        "robustZ": -0.931,
+        "robustZ": -0.93,
         "reliability": 38.4,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -46935,7 +46949,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 42.1,
-        "rawFinalHeat": 47.7,
+        "rawFinalHeat": 47.9,
         "rawAbsoluteHeat": 49.0,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -46946,7 +46960,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 43.2,
         "previousFinalHeat": 49.6
       },
-      "activityHeat": 47.7,
+      "activityHeat": 47.9,
       "emotion": null,
       "emotionN": 0
     },
@@ -46991,7 +47005,7 @@ window.INDEX_DATA = {
         "attention": 48.5,
         "heat": 49.4
       },
-      "heat": 47.6,
+      "heat": 47.8,
       "direction": 50.7,
       "metrics": {
         "recentPosts": 115,
@@ -47088,7 +47102,7 @@ window.INDEX_DATA = {
               "platformCount": 1,
               "maskedDirectionRaw": 50.0,
               "evidenceWeight": 0.129,
-              "candidateShrunkDirection": 55.0
+              "candidateShrunkDirection": 54.9
             },
             "novice": {
               "available": true,
@@ -47097,7 +47111,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 52.1,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 53.4
+              "candidateShrunkDirection": 53.3
             },
             "retail": {
               "available": true,
@@ -47106,7 +47120,7 @@ window.INDEX_DATA = {
               "platformCount": 2,
               "maskedDirectionRaw": 52.7,
               "evidenceWeight": 0.65,
-              "candidateShrunkDirection": 53.8
+              "candidateShrunkDirection": 53.7
             }
           }
         },
@@ -47729,7 +47743,7 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 48.2,
-            "fomo": 37.0,
+            "fomo": 37.1,
             "newcomer": 41.7,
             "intensity": 52.7,
             "attention": 48.6,
@@ -47766,7 +47780,7 @@ window.INDEX_DATA = {
           "name": "同花顺板块社区",
           "activityEligible": false,
           "signals": {
-            "optimism": 55.7,
+            "optimism": 55.5,
             "fomo": 43.5,
             "newcomer": 72.1,
             "intensity": 41.8,
@@ -47868,8 +47882,8 @@ window.INDEX_DATA = {
               "2026-10-31"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 937,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -47898,8 +47912,8 @@ window.INDEX_DATA = {
               "2026-12-04"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -47933,8 +47947,8 @@ window.INDEX_DATA = {
               "2026-10-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 938,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -47958,8 +47972,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 920,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -47988,8 +48002,8 @@ window.INDEX_DATA = {
               "2026-12-08"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 920,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -48018,8 +48032,8 @@ window.INDEX_DATA = {
               "2026-12-01"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 937,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -48134,7 +48148,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.4,
         "absoluteHeat": 48.7,
         "activityIndex": 48.5,
@@ -48143,7 +48157,7 @@ window.INDEX_DATA = {
         "relativeHeat": 42.0,
         "heatTier": "市场中段",
         "percentile": 1.7,
-        "robustZ": -1.132,
+        "robustZ": -1.13,
         "reliability": 33.7,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -48164,7 +48178,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 42.0,
-        "rawFinalHeat": 47.6,
+        "rawFinalHeat": 47.8,
         "rawAbsoluteHeat": 48.7,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -48175,7 +48189,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 41.9,
         "previousFinalHeat": 48.6
       },
-      "activityHeat": 47.6,
+      "activityHeat": 47.8,
       "emotion": null,
       "emotionN": 0
     },
@@ -48214,13 +48228,13 @@ window.INDEX_DATA = {
       "signals": {
         "optimism": 49.8,
         "fomo": 47.6,
-        "panic": 11.5,
+        "panic": 11.6,
         "newcomer": 50.1,
         "intensity": 49.8,
         "attention": 49.1,
         "heat": 49.0
       },
-      "heat": 47.0,
+      "heat": 47.2,
       "direction": 49.8,
       "metrics": {
         "recentPosts": 128,
@@ -48318,7 +48332,7 @@ window.INDEX_DATA = {
               "platformCount": 1,
               "maskedDirectionRaw": 35.5,
               "evidenceWeight": 0.183,
-              "candidateShrunkDirection": 50.0
+              "candidateShrunkDirection": 49.9
             },
             "novice": {
               "available": true,
@@ -48738,7 +48752,7 @@ window.INDEX_DATA = {
               "fomo": 52.0,
               "panic": 15.8,
               "newcomer": 55.7,
-              "intensity": 51.4,
+              "intensity": 51.3,
               "attention": 45.9
             },
             "sina": {
@@ -48750,9 +48764,9 @@ window.INDEX_DATA = {
               "attention": 50.0
             },
             "ths": {
-              "optimism": 47.3,
+              "optimism": 47.1,
               "fomo": 38.6,
-              "panic": 27.6,
+              "panic": 27.9,
               "newcomer": 45.9,
               "intensity": 47.9,
               "attention": 50.0
@@ -48949,7 +48963,7 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 52.5,
-            "fomo": 56.3,
+            "fomo": 56.4,
             "newcomer": 66.1,
             "intensity": 55.3,
             "attention": 47.7,
@@ -49024,8 +49038,8 @@ window.INDEX_DATA = {
           "name": "淘股吧",
           "activityEligible": false,
           "signals": {
-            "optimism": 56.0,
-            "fomo": 50.4,
+            "optimism": 55.9,
+            "fomo": 50.6,
             "newcomer": 38.6,
             "intensity": 52.5,
             "attention": 33.2,
@@ -49063,12 +49077,12 @@ window.INDEX_DATA = {
           "activityEligible": true,
           "signals": {
             "optimism": 86.8,
-            "fomo": 31.6,
+            "fomo": 31.8,
             "newcomer": 38.1,
             "intensity": 75.3,
             "attention": 27.7,
             "panic": 0.0,
-            "heat": 42.3
+            "heat": 42.4
           },
           "raw": {
             "net": 0.8772337851930156,
@@ -49135,8 +49149,8 @@ window.INDEX_DATA = {
               "2026-09-14"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -49169,8 +49183,8 @@ window.INDEX_DATA = {
               "2026-11-09"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -49203,8 +49217,8 @@ window.INDEX_DATA = {
               "2026-10-16"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "page"
           }
@@ -49254,8 +49268,8 @@ window.INDEX_DATA = {
               "2026-05-29"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_trading_day_reached",
             "paginationMode": "cursor"
           }
@@ -49279,8 +49293,8 @@ window.INDEX_DATA = {
               "2026-12-14"
             ],
             "thirdTradingDayReached": false,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 934,
             "coverageStatus": "non_chronological_hot_feed",
             "paginationMode": "last_score_cursor_bounded"
           }
@@ -49311,8 +49325,8 @@ window.INDEX_DATA = {
               "2026-12-03"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 946,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -49352,8 +49366,8 @@ window.INDEX_DATA = {
               "2026-11-26"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -49380,8 +49394,8 @@ window.INDEX_DATA = {
               "2026-12-11"
             ],
             "thirdTradingDayReached": true,
-            "freshFetchedNow": true,
-            "cacheAge": 0,
+            "freshFetchedNow": false,
+            "cacheAge": 945,
             "coverageStatus": "third_day_reached",
             "paginationMode": "anonymous_initial_page_only"
           }
@@ -49507,7 +49521,7 @@ window.INDEX_DATA = {
       "heatModel": {
         "version": "sector_community_heat_v4_company_equal",
         "status": "applied",
-        "marketAnchor": 53.1,
+        "marketAnchor": 53.3,
         "legacyEmotionHeat": 49.0,
         "absoluteHeat": 49.1,
         "activityIndex": 49.1,
@@ -49516,7 +49530,7 @@ window.INDEX_DATA = {
         "relativeHeat": 41.1,
         "heatTier": "圈层偏窄",
         "percentile": 5.0,
-        "robustZ": -0.94,
+        "robustZ": -0.939,
         "reliability": 42.1,
         "rankEligible": true,
         "dispersionGate": 1.0,
@@ -49537,7 +49551,7 @@ window.INDEX_DATA = {
           "finalAbsolute": 0.35
         },
         "rawRelativeHeat": 41.1,
-        "rawFinalHeat": 47.0,
+        "rawFinalHeat": 47.2,
         "rawAbsoluteHeat": 49.1,
         "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
         "temporalAlpha": 1.0,
@@ -49548,7 +49562,7 @@ window.INDEX_DATA = {
         "previousRelativeHeat": 42.2,
         "previousFinalHeat": 48.9
       },
-      "activityHeat": 47.0,
+      "activityHeat": 47.2,
       "emotion": null,
       "emotionN": 0
     }
@@ -100596,16 +100610,16 @@ window.INDEX_DATA = {
       "novice": 54,
       "retail": 55,
       "composite": 54,
-      "heat": 53.1,
-      "direction": 50.3,
+      "heat": 53.3,
+      "direction": 50.0,
       "signals": {
-        "optimism": 50.3,
+        "optimism": 50.0,
         "fomo": 49.4,
-        "panic": 9.1,
+        "panic": 10.6,
         "newcomer": 50.1,
-        "intensity": 51.5,
+        "intensity": 52.6,
         "attention": 53.3,
-        "heat": 53.1,
+        "heat": 53.3,
         "breadth": 68.8
       },
       "sectors": [
@@ -100634,23 +100648,23 @@ window.INDEX_DATA = {
           ],
           "available": true,
           "scores": {
-            "baoma": 58,
+            "baoma": 57,
             "novice": 57,
             "retail": 60,
             "composite": 58
           },
           "signals": {
             "optimism": 54.3,
-            "fomo": 57.2,
+            "fomo": 56.8,
             "panic": 13.2,
             "newcomer": 52.5,
-            "intensity": 55.4,
+            "intensity": 55.3,
             "attention": 56.9,
-            "heat": 56.0
+            "heat": 55.8
           },
-          "heat": 65.0,
-          "legacyHeat": 56.0,
-          "absoluteHeat": 56.7,
+          "heat": 65.2,
+          "legacyHeat": 55.8,
+          "absoluteHeat": 56.6,
           "relativeHeat": 66.6,
           "heatRank": 3,
           "heatTier": "明显升温",
@@ -100681,13 +100695,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 56.9,
             "volumeFactor": 56.9,
-            "relativeLatent": 56.8,
+            "relativeLatent": 56.7,
             "heatTier": "明显升温",
             "percentile": 95.0,
-            "robustZ": 2.334,
+            "robustZ": 2.318,
             "reliability": 55.8,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -100695,8 +100709,8 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 66.6,
-            "rawFinalHeat": 65.0,
-            "rawAbsoluteHeat": 56.7,
+            "rawFinalHeat": 65.2,
+            "rawAbsoluteHeat": 56.6,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
             "temporalGapDays": 1,
@@ -100752,21 +100766,21 @@ window.INDEX_DATA = {
             "composite": 57
           },
           "signals": {
-            "optimism": 50.9,
-            "fomo": 55.2,
-            "panic": 20.9,
+            "optimism": 51.5,
+            "fomo": 52.7,
+            "panic": 18.0,
             "newcomer": 51.0,
-            "intensity": 55.0,
+            "intensity": 56.0,
             "attention": 58.5,
-            "heat": 55.5
+            "heat": 55.0
           },
-          "heat": 66.1,
-          "legacyHeat": 55.5,
-          "absoluteHeat": 57.8,
+          "heat": 66.2,
+          "legacyHeat": 55.0,
+          "absoluteHeat": 57.6,
           "relativeHeat": 67.9,
           "heatRank": 1,
           "heatTier": "明显升温",
-          "direction": 50.9,
+          "direction": 51.5,
           "coverage": 96.6,
           "confidence": 97,
           "samplePosts": 903,
@@ -100793,13 +100807,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 58.5,
             "volumeFactor": 58.5,
-            "relativeLatent": 58.1,
+            "relativeLatent": 58.0,
             "heatTier": "明显升温",
             "percentile": 98.3,
-            "robustZ": 2.881,
+            "robustZ": 2.846,
             "reliability": 57.0,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -100807,8 +100821,8 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 67.9,
-            "rawFinalHeat": 66.1,
-            "rawAbsoluteHeat": 57.8,
+            "rawFinalHeat": 66.2,
+            "rawAbsoluteHeat": 57.6,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
             "temporalGapDays": 1,
@@ -100865,14 +100879,14 @@ window.INDEX_DATA = {
           },
           "signals": {
             "optimism": 52.0,
-            "fomo": 52.3,
-            "panic": 11.8,
+            "fomo": 52.1,
+            "panic": 11.9,
             "newcomer": 52.9,
-            "intensity": 54.3,
+            "intensity": 54.2,
             "attention": 54.8,
             "heat": 53.6
           },
-          "heat": 61.8,
+          "heat": 62.0,
           "legacyHeat": 53.6,
           "absoluteHeat": 54.5,
           "relativeHeat": 62.4,
@@ -100905,13 +100919,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 54.8,
             "volumeFactor": 54.8,
             "relativeLatent": 54.6,
             "heatTier": "明显升温",
             "percentile": 81.7,
-            "robustZ": 1.419,
+            "robustZ": 1.418,
             "reliability": 53.3,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -100919,7 +100933,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 62.4,
-            "rawFinalHeat": 61.8,
+            "rawFinalHeat": 62.0,
             "rawAbsoluteHeat": 54.5,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -100980,14 +100994,14 @@ window.INDEX_DATA = {
             "fomo": 54.7,
             "panic": 11.8,
             "newcomer": 52.0,
-            "intensity": 54.2,
+            "intensity": 54.1,
             "attention": 53.4,
             "heat": 53.8
           },
-          "heat": 59.5,
+          "heat": 59.7,
           "legacyHeat": 53.8,
           "absoluteHeat": 53.5,
-          "relativeHeat": 59.2,
+          "relativeHeat": 59.1,
           "heatRank": 7,
           "heatTier": "明显升温",
           "direction": 52.1,
@@ -101017,21 +101031,21 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 53.4,
             "volumeFactor": 53.4,
             "relativeLatent": 53.5,
             "heatTier": "明显升温",
             "percentile": 75.0,
-            "robustZ": 0.925,
+            "robustZ": 0.924,
             "reliability": 52.2,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
             "crossSectionMAD": 1.35,
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
-            "rawRelativeHeat": 59.2,
-            "rawFinalHeat": 59.5,
+            "rawRelativeHeat": 59.1,
+            "rawFinalHeat": 59.7,
             "rawAbsoluteHeat": 53.5,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101096,7 +101110,7 @@ window.INDEX_DATA = {
             "attention": 56.4,
             "heat": 53.2
           },
-          "heat": 65.2,
+          "heat": 65.4,
           "legacyHeat": 53.2,
           "absoluteHeat": 55.6,
           "relativeHeat": 67.2,
@@ -101129,13 +101143,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 56.4,
             "volumeFactor": 56.4,
             "relativeLatent": 55.9,
             "heatTier": "明显升温",
             "percentile": 91.7,
-            "robustZ": 1.973,
+            "robustZ": 1.971,
             "reliability": 61.1,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -101143,7 +101157,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 67.2,
-            "rawFinalHeat": 65.2,
+            "rawFinalHeat": 65.4,
             "rawAbsoluteHeat": 55.6,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101200,21 +101214,21 @@ window.INDEX_DATA = {
             "composite": 55
           },
           "signals": {
-            "optimism": 50.2,
+            "optimism": 50.3,
             "fomo": 48.4,
             "panic": 14.7,
             "newcomer": 50.7,
-            "intensity": 52.6,
+            "intensity": 52.7,
             "attention": 56.0,
             "heat": 52.1
           },
-          "heat": 62.5,
+          "heat": 62.7,
           "legacyHeat": 52.1,
           "absoluteHeat": 55.0,
           "relativeHeat": 63.4,
           "heatRank": 5,
           "heatTier": "明显升温",
-          "direction": 50.2,
+          "direction": 50.3,
           "coverage": 100.0,
           "confidence": 100,
           "samplePosts": 699,
@@ -101241,13 +101255,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 56.0,
             "volumeFactor": 56.0,
             "relativeLatent": 55.4,
             "heatTier": "明显升温",
             "percentile": 85.0,
-            "robustZ": 1.758,
+            "robustZ": 1.756,
             "reliability": 51.6,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -101255,7 +101269,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 63.4,
-            "rawFinalHeat": 62.5,
+            "rawFinalHeat": 62.7,
             "rawAbsoluteHeat": 55.0,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101316,11 +101330,11 @@ window.INDEX_DATA = {
             "fomo": 52.1,
             "panic": 10.7,
             "newcomer": 52.6,
-            "intensity": 53.7,
+            "intensity": 53.6,
             "attention": 52.2,
             "heat": 52.6
           },
-          "heat": 55.5,
+          "heat": 55.7,
           "legacyHeat": 52.6,
           "absoluteHeat": 52.3,
           "relativeHeat": 53.4,
@@ -101353,7 +101367,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 52.2,
             "volumeFactor": 52.2,
             "relativeLatent": 52.3,
@@ -101367,7 +101381,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 53.4,
-            "rawFinalHeat": 55.5,
+            "rawFinalHeat": 55.7,
             "rawAbsoluteHeat": 52.3,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101424,21 +101438,21 @@ window.INDEX_DATA = {
             "composite": 53
           },
           "signals": {
-            "optimism": 50.2,
-            "fomo": 51.1,
-            "panic": 14.4,
+            "optimism": 49.9,
+            "fomo": 51.0,
+            "panic": 15.6,
             "newcomer": 49.5,
-            "intensity": 52.5,
+            "intensity": 53.0,
             "attention": 53.6,
-            "heat": 52.0
+            "heat": 52.1
           },
-          "heat": 59.3,
-          "legacyHeat": 52.0,
+          "heat": 59.5,
+          "legacyHeat": 52.1,
           "absoluteHeat": 53.2,
           "relativeHeat": 59.0,
           "heatRank": 8,
           "heatTier": "明显升温",
-          "direction": 50.2,
+          "direction": 49.9,
           "coverage": 100.0,
           "confidence": 100,
           "samplePosts": 690,
@@ -101465,13 +101479,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 53.6,
             "volumeFactor": 53.6,
             "relativeLatent": 53.4,
             "heatTier": "明显升温",
             "percentile": 71.7,
-            "robustZ": 0.882,
+            "robustZ": 0.888,
             "reliability": 54.5,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -101479,7 +101493,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 59.0,
-            "rawFinalHeat": 59.3,
+            "rawFinalHeat": 59.5,
             "rawAbsoluteHeat": 53.2,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101499,118 +101513,6 @@ window.INDEX_DATA = {
             },
             "previousRelativeHeat": 58.3,
             "previousFinalHeat": 59.9,
-            "usesMarketPrice": false,
-            "formalPersonaScoresChanged": false,
-            "rankEligible": true
-          },
-          "catalogVersion": "3"
-        },
-        {
-          "key": "telecom_network",
-          "name": "通信设备与运营",
-          "parentKey": "technology",
-          "parentName": "科技与数字经济",
-          "description": "观察运营商、无线与有线网络设备及骨干传输；不包含数据中心光模块主题。",
-          "representativeCompanies": [
-            {
-              "code": "600941",
-              "name": "中国移动",
-              "role": "综合通信运营商"
-            },
-            {
-              "code": "000063",
-              "name": "中兴通讯",
-              "role": "通信网络设备"
-            },
-            {
-              "code": "600498",
-              "name": "烽火通信",
-              "role": "光通信系统设备"
-            }
-          ],
-          "available": true,
-          "scores": {
-            "baoma": 52,
-            "novice": 52,
-            "retail": 54,
-            "composite": 53
-          },
-          "signals": {
-            "optimism": 49.3,
-            "fomo": 51.1,
-            "panic": 13.9,
-            "newcomer": 50.2,
-            "intensity": 54.3,
-            "attention": 51.9,
-            "heat": 52.0
-          },
-          "heat": 54.9,
-          "legacyHeat": 52.0,
-          "absoluteHeat": 51.9,
-          "relativeHeat": 52.6,
-          "heatRank": 13,
-          "heatTier": "市场中段",
-          "direction": 49.3,
-          "coverage": 93.2,
-          "confidence": 93,
-          "samplePosts": 538,
-          "platformCount": 4,
-          "sourceCount": 8,
-          "fairness": {
-            "modelVersion": "channel_equal_four_seats_v1",
-            "reliabilityPercent": 34.2,
-            "confidenceLabel": "中",
-            "weightedCompanyCoverage": 0.766667,
-            "rankEligible": true,
-            "stabilityBand": {
-              "type": "leave_one_channel_out",
-              "low": 51.0,
-              "high": 54.0,
-              "maxDelta": 2.0,
-              "isStatisticalConfidenceInterval": false
-            },
-            "flags": [
-              "low_reliability",
-              "ths_attention_disabled"
-            ]
-          },
-          "heatModel": {
-            "version": "sector_community_heat_v4_company_equal",
-            "status": "applied",
-            "marketAnchor": 53.1,
-            "activityIndex": 51.9,
-            "volumeFactor": 51.9,
-            "relativeLatent": 51.9,
-            "heatTier": "市场中段",
-            "percentile": 58.3,
-            "robustZ": 0.266,
-            "reliability": 46.1,
-            "dispersionGate": 1.0,
-            "crossSectionMedian": 51.29,
-            "crossSectionMAD": 1.35,
-            "crossSectionP90P10": 6.28,
-            "noiseFloor": 1.732,
-            "rawRelativeHeat": 52.6,
-            "rawFinalHeat": 54.9,
-            "rawAbsoluteHeat": 51.9,
-            "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
-            "temporalAlpha": 1.0,
-            "temporalGapDays": 1,
-            "temporalEffectiveAlpha": 1.0,
-            "relativeDailyCap": 20.0,
-            "finalDailyCap": 25.0,
-            "weights": {
-              "absoluteAttention": 0.75,
-              "absoluteEmotion": 0.25,
-              "volumeActivity": 0.75,
-              "volumeAttention": 0.25,
-              "relativeVolume": 0.85,
-              "relativeEmotion": 0.15,
-              "finalRelative": 0.65,
-              "finalAbsolute": 0.35
-            },
-            "previousRelativeHeat": 49.2,
-            "previousFinalHeat": 53.6,
             "usesMarketPrice": false,
             "formalPersonaScoresChanged": false,
             "rankEligible": true
@@ -101656,7 +101558,7 @@ window.INDEX_DATA = {
             "attention": 51.2,
             "heat": 50.9
           },
-          "heat": 52.8,
+          "heat": 53.0,
           "legacyHeat": 50.9,
           "absoluteHeat": 51.1,
           "relativeHeat": 49.5,
@@ -101689,13 +101591,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.2,
             "volumeFactor": 51.2,
             "relativeLatent": 51.2,
             "heatTier": "市场中段",
             "percentile": 48.3,
-            "robustZ": -0.058,
+            "robustZ": -0.057,
             "reliability": 38.3,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -101703,7 +101605,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 49.5,
-            "rawFinalHeat": 52.8,
+            "rawFinalHeat": 53.0,
             "rawAbsoluteHeat": 51.1,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101764,11 +101666,11 @@ window.INDEX_DATA = {
             "fomo": 47.0,
             "panic": 12.9,
             "newcomer": 48.8,
-            "intensity": 51.6,
+            "intensity": 51.5,
             "attention": 56.2,
             "heat": 51.2
           },
-          "heat": 64.9,
+          "heat": 65.1,
           "legacyHeat": 51.2,
           "absoluteHeat": 55.0,
           "relativeHeat": 66.9,
@@ -101801,13 +101703,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 56.2,
             "volumeFactor": 56.2,
             "relativeLatent": 55.5,
             "heatTier": "明显升温",
             "percentile": 88.3,
-            "robustZ": 1.773,
+            "robustZ": 1.771,
             "reliability": 63.5,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -101815,7 +101717,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 66.9,
-            "rawFinalHeat": 64.9,
+            "rawFinalHeat": 65.1,
             "rawAbsoluteHeat": 55.0,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101880,7 +101782,7 @@ window.INDEX_DATA = {
             "attention": 50.0,
             "heat": 51.9
           },
-          "heat": 50.5,
+          "heat": 50.7,
           "legacyHeat": 51.9,
           "absoluteHeat": 50.5,
           "relativeHeat": 46.1,
@@ -101914,7 +101816,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 50.0,
             "volumeFactor": 50.0,
             "relativeLatent": 50.3,
@@ -101928,7 +101830,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 46.1,
-            "rawFinalHeat": 50.5,
+            "rawFinalHeat": 50.7,
             "rawAbsoluteHeat": 50.5,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -101948,6 +101850,118 @@ window.INDEX_DATA = {
             },
             "previousRelativeHeat": 44.9,
             "previousFinalHeat": 50.7,
+            "usesMarketPrice": false,
+            "formalPersonaScoresChanged": false,
+            "rankEligible": true
+          },
+          "catalogVersion": "3"
+        },
+        {
+          "key": "telecom_network",
+          "name": "通信设备与运营",
+          "parentKey": "technology",
+          "parentName": "科技与数字经济",
+          "description": "观察运营商、无线与有线网络设备及骨干传输；不包含数据中心光模块主题。",
+          "representativeCompanies": [
+            {
+              "code": "600941",
+              "name": "中国移动",
+              "role": "综合通信运营商"
+            },
+            {
+              "code": "000063",
+              "name": "中兴通讯",
+              "role": "通信网络设备"
+            },
+            {
+              "code": "600498",
+              "name": "烽火通信",
+              "role": "光通信系统设备"
+            }
+          ],
+          "available": true,
+          "scores": {
+            "baoma": 52,
+            "novice": 52,
+            "retail": 53,
+            "composite": 52
+          },
+          "signals": {
+            "optimism": 49.6,
+            "fomo": 50.4,
+            "panic": 13.1,
+            "newcomer": 50.2,
+            "intensity": 54.3,
+            "attention": 51.9,
+            "heat": 51.8
+          },
+          "heat": 55.0,
+          "legacyHeat": 51.8,
+          "absoluteHeat": 51.9,
+          "relativeHeat": 52.5,
+          "heatRank": 13,
+          "heatTier": "市场中段",
+          "direction": 49.6,
+          "coverage": 93.2,
+          "confidence": 93,
+          "samplePosts": 538,
+          "platformCount": 4,
+          "sourceCount": 8,
+          "fairness": {
+            "modelVersion": "channel_equal_four_seats_v1",
+            "reliabilityPercent": 34.2,
+            "confidenceLabel": "中",
+            "weightedCompanyCoverage": 0.766667,
+            "rankEligible": true,
+            "stabilityBand": {
+              "type": "leave_one_channel_out",
+              "low": 51.0,
+              "high": 54.0,
+              "maxDelta": 2.0,
+              "isStatisticalConfidenceInterval": false
+            },
+            "flags": [
+              "low_reliability",
+              "ths_attention_disabled"
+            ]
+          },
+          "heatModel": {
+            "version": "sector_community_heat_v4_company_equal",
+            "status": "applied",
+            "marketAnchor": 53.3,
+            "activityIndex": 51.9,
+            "volumeFactor": 51.9,
+            "relativeLatent": 51.9,
+            "heatTier": "市场中段",
+            "percentile": 58.3,
+            "robustZ": 0.253,
+            "reliability": 46.1,
+            "dispersionGate": 1.0,
+            "crossSectionMedian": 51.29,
+            "crossSectionMAD": 1.35,
+            "crossSectionP90P10": 6.28,
+            "noiseFloor": 1.732,
+            "rawRelativeHeat": 52.5,
+            "rawFinalHeat": 55.0,
+            "rawAbsoluteHeat": 51.9,
+            "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
+            "temporalAlpha": 1.0,
+            "temporalGapDays": 1,
+            "temporalEffectiveAlpha": 1.0,
+            "relativeDailyCap": 20.0,
+            "finalDailyCap": 25.0,
+            "weights": {
+              "absoluteAttention": 0.75,
+              "absoluteEmotion": 0.25,
+              "volumeActivity": 0.75,
+              "volumeAttention": 0.25,
+              "relativeVolume": 0.85,
+              "relativeEmotion": 0.15,
+              "finalRelative": 0.65,
+              "finalAbsolute": 0.35
+            },
+            "previousRelativeHeat": 49.2,
+            "previousFinalHeat": 53.6,
             "usesMarketPrice": false,
             "formalPersonaScoresChanged": false,
             "rankEligible": true
@@ -101985,21 +101999,21 @@ window.INDEX_DATA = {
             "composite": 52
           },
           "signals": {
-            "optimism": 49.9,
+            "optimism": 49.8,
             "fomo": 47.7,
-            "panic": 8.7,
+            "panic": 8.6,
             "newcomer": 52.9,
             "intensity": 48.4,
             "attention": 54.0,
             "heat": 50.5
           },
-          "heat": 59.1,
+          "heat": 59.3,
           "legacyHeat": 50.5,
           "absoluteHeat": 53.1,
           "relativeHeat": 58.7,
           "heatRank": 9,
           "heatTier": "明显升温",
-          "direction": 49.9,
+          "direction": 49.8,
           "coverage": 100.0,
           "confidence": 100,
           "samplePosts": 626,
@@ -102026,13 +102040,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 54.0,
             "volumeFactor": 54.0,
             "relativeLatent": 53.5,
             "heatTier": "明显升温",
             "percentile": 78.3,
-            "robustZ": 0.931,
+            "robustZ": 0.93,
             "reliability": 48.1,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -102040,7 +102054,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 58.7,
-            "rawFinalHeat": 59.1,
+            "rawFinalHeat": 59.3,
             "rawAbsoluteHeat": 53.1,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102099,13 +102113,13 @@ window.INDEX_DATA = {
           "signals": {
             "optimism": 50.5,
             "fomo": 50.7,
-            "panic": 9.3,
+            "panic": 9.2,
             "newcomer": 49.7,
             "intensity": 51.4,
             "attention": 51.5,
             "heat": 51.0
           },
-          "heat": 53.5,
+          "heat": 53.7,
           "legacyHeat": 51.0,
           "absoluteHeat": 51.4,
           "relativeHeat": 50.6,
@@ -102138,13 +102152,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.5,
             "volumeFactor": 51.5,
             "relativeLatent": 51.4,
             "heatTier": "市场中段",
             "percentile": 51.7,
-            "robustZ": 0.058,
+            "robustZ": 0.057,
             "reliability": 45.8,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -102152,7 +102166,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 50.6,
-            "rawFinalHeat": 53.5,
+            "rawFinalHeat": 53.7,
             "rawAbsoluteHeat": 51.4,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102213,11 +102227,11 @@ window.INDEX_DATA = {
             "fomo": 51.0,
             "panic": 15.2,
             "newcomer": 51.4,
-            "intensity": 51.6,
+            "intensity": 51.5,
             "attention": 52.8,
             "heat": 51.7
           },
-          "heat": 56.9,
+          "heat": 57.1,
           "legacyHeat": 51.7,
           "absoluteHeat": 52.5,
           "relativeHeat": 55.5,
@@ -102250,7 +102264,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 52.8,
             "volumeFactor": 52.8,
             "relativeLatent": 52.6,
@@ -102264,7 +102278,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 55.5,
-            "rawFinalHeat": 56.9,
+            "rawFinalHeat": 57.1,
             "rawAbsoluteHeat": 52.5,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102329,7 +102343,7 @@ window.INDEX_DATA = {
             "attention": 51.9,
             "heat": 50.9
           },
-          "heat": 54.4,
+          "heat": 54.6,
           "legacyHeat": 50.9,
           "absoluteHeat": 51.6,
           "relativeHeat": 51.9,
@@ -102362,7 +102376,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.9,
             "volumeFactor": 51.9,
             "relativeLatent": 51.7,
@@ -102376,7 +102390,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 51.9,
-            "rawFinalHeat": 54.4,
+            "rawFinalHeat": 54.6,
             "rawAbsoluteHeat": 51.6,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102441,7 +102455,7 @@ window.INDEX_DATA = {
             "attention": 51.3,
             "heat": 49.0
           },
-          "heat": 51.9,
+          "heat": 52.1,
           "legacyHeat": 49.0,
           "absoluteHeat": 50.7,
           "relativeHeat": 48.2,
@@ -102474,7 +102488,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.3,
             "volumeFactor": 51.3,
             "relativeLatent": 51.0,
@@ -102488,7 +102502,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 48.2,
-            "rawFinalHeat": 51.9,
+            "rawFinalHeat": 52.1,
             "rawAbsoluteHeat": 50.7,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102545,7 +102559,7 @@ window.INDEX_DATA = {
             "composite": 51
           },
           "signals": {
-            "optimism": 51.8,
+            "optimism": 51.7,
             "fomo": 51.5,
             "panic": 7.7,
             "newcomer": 52.2,
@@ -102553,13 +102567,13 @@ window.INDEX_DATA = {
             "attention": 48.9,
             "heat": 51.1
           },
-          "heat": 48.4,
+          "heat": 48.6,
           "legacyHeat": 51.1,
           "absoluteHeat": 49.4,
           "relativeHeat": 43.1,
           "heatRank": 27,
           "heatTier": "市场中段",
-          "direction": 51.8,
+          "direction": 51.7,
           "coverage": 89.8,
           "confidence": 90,
           "samplePosts": 266,
@@ -102586,13 +102600,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 48.9,
             "volumeFactor": 48.9,
             "relativeLatent": 49.2,
             "heatTier": "市场中段",
             "percentile": 11.7,
-            "robustZ": -0.878,
+            "robustZ": -0.877,
             "reliability": 35.9,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -102600,7 +102614,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 43.1,
-            "rawFinalHeat": 48.4,
+            "rawFinalHeat": 48.6,
             "rawAbsoluteHeat": 49.4,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102665,7 +102679,7 @@ window.INDEX_DATA = {
             "attention": 50.1,
             "heat": 51.2
           },
-          "heat": 49.8,
+          "heat": 50.0,
           "legacyHeat": 51.2,
           "absoluteHeat": 50.4,
           "relativeHeat": 45.1,
@@ -102698,13 +102712,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 50.1,
             "volumeFactor": 50.1,
             "relativeLatent": 50.3,
             "heatTier": "市场中段",
             "percentile": 25.0,
-            "robustZ": -0.437,
+            "robustZ": -0.436,
             "reliability": 44.2,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -102712,7 +102726,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 45.1,
-            "rawFinalHeat": 49.8,
+            "rawFinalHeat": 50.0,
             "rawAbsoluteHeat": 50.4,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102777,7 +102791,7 @@ window.INDEX_DATA = {
             "attention": 49.1,
             "heat": 51.6
           },
-          "heat": 48.9,
+          "heat": 49.1,
           "legacyHeat": 51.6,
           "absoluteHeat": 49.7,
           "relativeHeat": 43.8,
@@ -102810,13 +102824,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 49.1,
             "volumeFactor": 49.1,
             "relativeLatent": 49.5,
             "heatTier": "市场中段",
             "percentile": 15.0,
-            "robustZ": -0.774,
+            "robustZ": -0.773,
             "reliability": 35.2,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -102824,7 +102838,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 43.8,
-            "rawFinalHeat": 48.9,
+            "rawFinalHeat": 49.1,
             "rawAbsoluteHeat": 49.7,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -102882,14 +102896,14 @@ window.INDEX_DATA = {
           },
           "signals": {
             "optimism": 51.3,
-            "fomo": 50.5,
+            "fomo": 50.6,
             "panic": 8.6,
             "newcomer": 49.5,
             "intensity": 48.9,
             "attention": 51.0,
             "heat": 50.1
           },
-          "heat": 51.6,
+          "heat": 51.8,
           "legacyHeat": 50.1,
           "absoluteHeat": 50.8,
           "relativeHeat": 47.7,
@@ -102922,7 +102936,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.0,
             "volumeFactor": 51.0,
             "relativeLatent": 50.9,
@@ -102936,7 +102950,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 47.7,
-            "rawFinalHeat": 51.6,
+            "rawFinalHeat": 51.8,
             "rawAbsoluteHeat": 50.8,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103001,7 +103015,7 @@ window.INDEX_DATA = {
             "attention": 50.2,
             "heat": 49.8
           },
-          "heat": 49.4,
+          "heat": 49.6,
           "legacyHeat": 49.8,
           "absoluteHeat": 50.1,
           "relativeHeat": 44.5,
@@ -103034,7 +103048,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 50.2,
             "volumeFactor": 50.2,
             "relativeLatent": 50.1,
@@ -103048,7 +103062,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 44.5,
-            "rawFinalHeat": 49.4,
+            "rawFinalHeat": 49.6,
             "rawAbsoluteHeat": 50.1,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103107,13 +103121,13 @@ window.INDEX_DATA = {
           "signals": {
             "optimism": 49.8,
             "fomo": 47.6,
-            "panic": 11.5,
+            "panic": 11.6,
             "newcomer": 50.1,
             "intensity": 49.8,
             "attention": 49.1,
             "heat": 49.0
           },
-          "heat": 47.0,
+          "heat": 47.2,
           "legacyHeat": 49.0,
           "absoluteHeat": 49.1,
           "relativeHeat": 41.1,
@@ -103146,13 +103160,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 49.1,
             "volumeFactor": 49.1,
             "relativeLatent": 49.1,
             "heatTier": "圈层偏窄",
             "percentile": 5.0,
-            "robustZ": -0.94,
+            "robustZ": -0.939,
             "reliability": 42.1,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -103160,7 +103174,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 41.1,
-            "rawFinalHeat": 47.0,
+            "rawFinalHeat": 47.2,
             "rawAbsoluteHeat": 49.1,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103217,7 +103231,7 @@ window.INDEX_DATA = {
             "composite": 49
           },
           "signals": {
-            "optimism": 51.1,
+            "optimism": 51.0,
             "fomo": 50.7,
             "panic": 8.4,
             "newcomer": 49.1,
@@ -103225,13 +103239,13 @@ window.INDEX_DATA = {
             "attention": 51.0,
             "heat": 50.8
           },
-          "heat": 52.3,
+          "heat": 52.5,
           "legacyHeat": 50.8,
           "absoluteHeat": 51.0,
           "relativeHeat": 48.9,
           "heatRank": 17,
           "heatTier": "市场中段",
-          "direction": 51.1,
+          "direction": 51.0,
           "coverage": 96.6,
           "confidence": 97,
           "samplePosts": 503,
@@ -103258,7 +103272,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.0,
             "volumeFactor": 51.0,
             "relativeLatent": 51.0,
@@ -103272,7 +103286,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 48.9,
-            "rawFinalHeat": 52.3,
+            "rawFinalHeat": 52.5,
             "rawAbsoluteHeat": 51.0,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103337,7 +103351,7 @@ window.INDEX_DATA = {
             "attention": 52.5,
             "heat": 51.2
           },
-          "heat": 55.7,
+          "heat": 55.9,
           "legacyHeat": 51.2,
           "absoluteHeat": 52.2,
           "relativeHeat": 53.8,
@@ -103370,13 +103384,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 52.5,
             "volumeFactor": 52.5,
             "relativeLatent": 52.3,
             "heatTier": "市场中段",
             "percentile": 65.0,
-            "robustZ": 0.433,
+            "robustZ": 0.432,
             "reliability": 40.3,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -103384,7 +103398,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 53.8,
-            "rawFinalHeat": 55.7,
+            "rawFinalHeat": 55.9,
             "rawAbsoluteHeat": 52.2,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103449,7 +103463,7 @@ window.INDEX_DATA = {
             "attention": 48.5,
             "heat": 49.4
           },
-          "heat": 47.6,
+          "heat": 47.8,
           "legacyHeat": 49.4,
           "absoluteHeat": 48.7,
           "relativeHeat": 42.0,
@@ -103483,13 +103497,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 48.5,
             "volumeFactor": 48.5,
             "relativeLatent": 48.6,
             "heatTier": "市场中段",
             "percentile": 1.7,
-            "robustZ": -1.132,
+            "robustZ": -1.13,
             "reliability": 33.7,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -103497,7 +103511,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 42.0,
-            "rawFinalHeat": 47.6,
+            "rawFinalHeat": 47.8,
             "rawAbsoluteHeat": 48.7,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103562,7 +103576,7 @@ window.INDEX_DATA = {
             "attention": 51.0,
             "heat": 49.9
           },
-          "heat": 51.5,
+          "heat": 51.7,
           "legacyHeat": 49.9,
           "absoluteHeat": 50.7,
           "relativeHeat": 47.6,
@@ -103595,7 +103609,7 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 51.0,
             "volumeFactor": 51.0,
             "relativeLatent": 50.8,
@@ -103609,7 +103623,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 47.6,
-            "rawFinalHeat": 51.5,
+            "rawFinalHeat": 51.7,
             "rawAbsoluteHeat": 50.7,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103674,7 +103688,7 @@ window.INDEX_DATA = {
             "attention": 50.1,
             "heat": 49.0
           },
-          "heat": 48.8,
+          "heat": 49.0,
           "legacyHeat": 49.0,
           "absoluteHeat": 49.8,
           "relativeHeat": 43.7,
@@ -103707,13 +103721,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 50.1,
             "volumeFactor": 50.1,
             "relativeLatent": 49.9,
             "heatTier": "市场中段",
             "percentile": 18.3,
-            "robustZ": -0.578,
+            "robustZ": -0.577,
             "reliability": 43.9,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -103721,7 +103735,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 43.7,
-            "rawFinalHeat": 48.8,
+            "rawFinalHeat": 49.0,
             "rawAbsoluteHeat": 49.8,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103780,13 +103794,13 @@ window.INDEX_DATA = {
           "signals": {
             "optimism": 50.3,
             "fomo": 48.5,
-            "panic": 11.0,
+            "panic": 11.1,
             "newcomer": 50.4,
             "intensity": 48.4,
             "attention": 50.6,
             "heat": 49.4
           },
-          "heat": 50.1,
+          "heat": 50.3,
           "legacyHeat": 49.4,
           "absoluteHeat": 50.3,
           "relativeHeat": 45.6,
@@ -103819,13 +103833,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 50.6,
             "volumeFactor": 50.6,
             "relativeLatent": 50.4,
             "heatTier": "市场中段",
             "percentile": 31.7,
-            "robustZ": -0.371,
+            "robustZ": -0.37,
             "reliability": 48.8,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -103833,7 +103847,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 45.6,
-            "rawFinalHeat": 50.1,
+            "rawFinalHeat": 50.3,
             "rawAbsoluteHeat": 50.3,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -103898,7 +103912,7 @@ window.INDEX_DATA = {
             "attention": 49.3,
             "heat": 48.0
           },
-          "heat": 47.7,
+          "heat": 47.9,
           "legacyHeat": 48.0,
           "absoluteHeat": 49.0,
           "relativeHeat": 42.1,
@@ -103931,13 +103945,13 @@ window.INDEX_DATA = {
           "heatModel": {
             "version": "sector_community_heat_v4_company_equal",
             "status": "applied",
-            "marketAnchor": 53.1,
+            "marketAnchor": 53.3,
             "activityIndex": 49.3,
             "volumeFactor": 49.3,
             "relativeLatent": 49.1,
             "heatTier": "市场中段",
             "percentile": 8.3,
-            "robustZ": -0.931,
+            "robustZ": -0.93,
             "reliability": 38.4,
             "dispersionGate": 1.0,
             "crossSectionMedian": 51.29,
@@ -103945,7 +103959,7 @@ window.INDEX_DATA = {
             "crossSectionP90P10": 6.28,
             "noiseFloor": 1.732,
             "rawRelativeHeat": 42.1,
-            "rawFinalHeat": 47.7,
+            "rawFinalHeat": 47.9,
             "rawAbsoluteHeat": 49.0,
             "temporalSmoothing": "three_trading_day_signal_with_safety_cap",
             "temporalAlpha": 1.0,
@@ -104005,7 +104019,7 @@ window.INDEX_DATA = {
         "freshSourceRatio": 87.7
       },
       "asOf": "2026-12-15T23:59:59.999999+08:00",
-      "capturedAt": "2026-12-15T15:33:24.250079+08:00",
+      "capturedAt": "2026-12-15T15:49:19.002816+08:00",
       "methodology": "community_text_four_channel_grassroots_three_trading_day_v3",
       "tradingDay": true,
       "calendarMode": "official_sse",
@@ -104014,7 +104028,7 @@ window.INDEX_DATA = {
   ],
   "historyMeta": {
     "schemaVersion": 5,
-    "updatedAt": "2026-12-15T15:33:24.250079+08:00",
+    "updatedAt": "2026-12-15T15:49:19.002816+08:00",
     "startDate": "2026-11-24",
     "endDate": "2026-12-15",
     "count": 16,
@@ -104056,5 +104070,260 @@ window.INDEX_DATA = {
     "representativeCompanyNote": "典型公司仅用于解释板块边界与定位论坛，不是指数成份股或投资推荐"
   },
   "failures": [],
-  "snapshotVersion": "20261215-153324"
+  "llmSample": [
+    {
+      "title": "他不怕你赢多少，就怕你们不来了，一起团结起来远离股市人人有责",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -3,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "劝退股市，带有强烈讽刺"
+    },
+    {
+      "title": "都别来玩，看他自己表演，他就怕你们不来，逼空主力，一起团结起来远离股市人人有责，远离股市吃香喝辣",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -3,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "劝退股市，带有强烈讽刺"
+    },
+    {
+      "title": "大坏，远离这东西！",
+      "platform": "东方财富股吧",
+      "day": "2026-12-15",
+      "direction": -3,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "强烈看空，明确警告远离"
+    },
+    {
+      "title": "你ST吧求求你",
+      "platform": "东方财富股吧",
+      "day": "2026-12-15",
+      "direction": -3,
+      "fear": 2,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "极度负面，暗示公司问题"
+    },
+    {
+      "title": "跌停了，这股就是纯垃圾",
+      "platform": "东方财富股吧",
+      "day": "2026-12-15",
+      "direction": -3,
+      "fear": 2,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "跌停后直接定性为垃圾，情绪强烈"
+    },
+    {
+      "title": "周五就是这么骗我进来的，然后周一跌的杨雄",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 2,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "被骗感，表达失望和亏损"
+    },
+    {
+      "title": "还没倒闭那",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 1,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "悲观情绪，认为公司前景堪忧"
+    },
+    {
+      "title": "套了30万了，我服了",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 2,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "亏损严重，表达极度沮丧"
+    },
+    {
+      "title": "跌到2位数的时候我肯定满仓梭哈",
+      "platform": "东方财富股吧",
+      "day": "2026-12-15",
+      "direction": 2,
+      "fear": 2,
+      "greed": 3,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "计划在低位满仓梭哈"
+    },
+    {
+      "title": "把 新易盛 拉涨停吧，我就原谅我被🐵山活埋的明天了",
+      "platform": "淘股吧",
+      "day": "2026-12-15",
+      "direction": 1,
+      "fear": 2,
+      "greed": 1,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "用夸张语气表达期待"
+    },
+    {
+      "title": "科技牛再次启动，大家准备好拿麻袋装钱吧",
+      "platform": "东方财富股吧",
+      "day": "2026-12-15",
+      "direction": 2,
+      "fear": 0,
+      "greed": 3,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "极度乐观，鼓励满仓"
+    },
+    {
+      "title": "做跟随，413.28建仓，希望别埋我吖",
+      "platform": "东方财富股吧",
+      "day": "2026-12-15",
+      "direction": 1,
+      "fear": 1,
+      "greed": 2,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "建仓并表达不希望亏损的担忧"
+    },
+    {
+      "title": "明天涨停吧！",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": 2,
+      "fear": 0,
+      "greed": 2,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "明确期待涨停，有追涨倾向"
+    },
+    {
+      "title": "起不来了，成交量才1.3万亿，散韭不跟了",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 2,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "成交量低表示不跟进"
+    },
+    {
+      "title": "就滚掉了。害怕重仓被套。真的是被套怕了。 新易盛 ，187.67和188.68各飞掉100",
+      "platform": "淘股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 2,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "表达被套的恐惧和不甘"
+    },
+    {
+      "title": "都打了five 你还要要求什么？把 新易盛 拉涨停吧",
+      "platform": "淘股吧",
+      "day": "2026-12-15",
+      "direction": 2,
+      "fear": 0,
+      "greed": 2,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "要求涨停，情绪偏激"
+    },
+    {
+      "title": "叠加央行9000亿元流动性投放与证监会稳市表态，重点看消费税法落地对汽车、珠宝零售的分化影响，以及算力、电网等“六张网”方向能否借金融监管总",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": 0,
+      "fear": 0,
+      "greed": 0,
+      "persona": "none",
+      "marketing": 1,
+      "reason": "信息堆砌，偏向研报腔"
+    },
+    {
+      "title": "早盘大资金分析：人形机器人单日狂揽 27.44 亿，成为资金第一主线 3 亿元的个股（体量最大的一批）1. 新易盛 ：净流入 5.55 亿，涨 1.40%，",
+      "platform": "淘股吧",
+      "day": "2026-12-15",
+      "direction": 1,
+      "fear": 0,
+      "greed": 0,
+      "persona": "none",
+      "marketing": 1,
+      "reason": "资金数据罗列，偏营销"
+    },
+    {
+      "title": "巨轮智能 5.49 亿主力抢筹，机器人成资金主攻方向 的资金榜数据如下主力净流入前 201. 新易盛 ：5.55 亿，涨 1.40%，属光通信",
+      "platform": "淘股吧",
+      "day": "2026-12-15",
+      "direction": 1,
+      "fear": 0,
+      "greed": 0,
+      "persona": "none",
+      "marketing": 1,
+      "reason": "资金数据罗列，偏营销"
+    },
+    {
+      "title": "收不了红盘走了",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -1,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "表达不满意，情绪平稳"
+    },
+    {
+      "title": "我在卖咋滴",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": 0,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "表达个人状态，无明确情绪倾向"
+    },
+    {
+      "title": "中国科技股是真垃圾，不如买豆浆机啊",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "强烈否定科技股，表达极度失望"
+    },
+    {
+      "title": "来吧，领跌大王沪电股份",
+      "platform": "新浪股吧",
+      "day": "2026-12-15",
+      "direction": -2,
+      "fear": 0,
+      "greed": 0,
+      "persona": "retail",
+      "marketing": 0,
+      "reason": "嘲讽性地指出股票的下跌趋势"
+    }
+  ],
+  "snapshotVersion": "20261215-154919"
 };
