@@ -432,6 +432,26 @@ def main():
         _release_lock()
 
 
+def _load_done_scores():
+    """Load existing scores; preserve and quarantine a malformed store instead of aborting."""
+    if not STORE.exists():
+        return {}
+    try:
+        items = json.loads(STORE.read_text(encoding="utf-8"))
+        if not isinstance(items, list) or any(not isinstance(x, dict) or "id" not in x for x in items):
+            raise ValueError("评分库应为包含 id 字段的 JSON 数组")
+        return {str(x["id"]): x for x in items}
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as e:
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        backup = STORE.with_name(f"{STORE.name}.corrupt-{stamp}")
+        try:
+            STORE.replace(backup)
+            log(f"评分库无法读取，已保留到 {backup.name}，将从空库继续：{e}")
+        except OSError as move_error:
+            log(f"评分库无法读取且无法隔离；本轮按空库继续：{e}; 隔离失败：{move_error}")
+        return {}
+
+
 def _main_inner():
     if not ollama_ok():
         log("Ollama 未运行，跳过 LLM 覆盖层（不影响指数更新）")
@@ -444,9 +464,7 @@ def _main_inner():
         if p["id"] not in seen:
             seen.add(p["id"])
             uniq.append(p)
-    done = {}
-    if STORE.exists():
-        done = {x["id"]: x for x in json.loads(STORE.read_text(encoding="utf-8"))}
+    done = _load_done_scores()
     fresh = [p for p in uniq if p["id"] not in done]
     MAX = 300  # 每轮最多打 300 条（约10分钟），其余下轮继续
     todo = fresh[:MAX]
