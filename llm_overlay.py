@@ -433,7 +433,7 @@ def main():
 
 
 def _load_done_scores():
-    """Load existing scores; preserve and quarantine a malformed store instead of aborting."""
+    """Load existing scores; return None if a malformed store cannot be quarantined."""
     if not STORE.exists():
         return {}
     try:
@@ -442,13 +442,18 @@ def _load_done_scores():
             raise ValueError("评分库应为包含 id 字段的 JSON 数组")
         return {str(x["id"]): x for x in items}
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as e:
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         backup = STORE.with_name(f"{STORE.name}.corrupt-{stamp}")
+        suffix = 1
+        while backup.exists():
+            backup = STORE.with_name(f"{STORE.name}.corrupt-{stamp}-{suffix}")
+            suffix += 1
         try:
             STORE.replace(backup)
             log(f"评分库无法读取，已保留到 {backup.name}，将从空库继续：{e}")
         except OSError as move_error:
-            log(f"评分库无法读取且无法隔离；本轮按空库继续：{e}; 隔离失败：{move_error}")
+            log(f"评分库无法读取且无法隔离；为保护原库，中止本轮评分：{e}; 隔离失败：{move_error}")
+            return None
         return {}
 
 
@@ -465,6 +470,8 @@ def _main_inner():
             seen.add(p["id"])
             uniq.append(p)
     done = _load_done_scores()
+    if done is None:
+        return 1
     fresh = [p for p in uniq if p["id"] not in done]
     MAX = 300  # 每轮最多打 300 条（约10分钟），其余下轮继续
     todo = fresh[:MAX]
